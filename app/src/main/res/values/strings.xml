@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wren</string>
+    <string name="controls_name">Wren Controls</string>
+    <string name="controls_description">Lets Wren see what is on your screen and tap, type and scroll for you when you ask it to do something. Wren sends what it sees to Claude, Anthropic\'s AI model, only while a session you started is running. You can stop it at any time with the Stop button.</string>
+    <string name="controls_summary">Lets Wren use your phone for you</string>
+    <string name="widget_description">Talk to Wren from your home screen</string>
+    <string name="stop">Stop</string>
+    <string name="deny">Don\'t allow</string>
+</resources>
