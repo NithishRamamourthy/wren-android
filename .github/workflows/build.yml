@@ -19,8 +19,6 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Restore signing key
@@ -38,6 +36,7 @@ jobs:
         env:
           WREN_KEYSTORE_PASSWORD: ${{ secrets.WREN_KEYSTORE_PASSWORD }}
         run: |
+          echo "Android SDK: $ANDROID_HOME"; ls "$ANDROID_HOME/platforms" || true
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
           cp app/build/outputs/apk/release/app-release.apk "Wren-0.1.${{ github.run_number }}.apk"
