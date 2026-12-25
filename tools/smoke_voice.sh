@@ -3,6 +3,8 @@
 # accessibility service: smoke_voice.sh <folder for the pictures and the log>. Switched off, Wren must not have used the
 # microphone; switched on, the keyword helper must run on Android, hear words in the model's own recordings, and rest
 # with the screen off. The emulator has no sound, so nobody says "Hey Wren" here: that takes a phone.
+# The emulator's own processor is x86_64, and ONNX Runtime crashes under its translation of arm64 programs. So the
+# helper and its libraries are put in as x86_64 programs, built from the same source: everything else is as on a phone.
 set -uo pipefail
 out=$1 pkg=dev.nithish.wren
 cd "$(dirname "$0")/.."
@@ -31,13 +33,18 @@ echo "Fetching sherpa-onnx's libraries and the keyword model, as Wren does"
 V=$(text Parakeet SHERPA) base=https://github.com/k2-fsa/sherpa-onnx/releases/download
 model=$base/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01.tar.bz2
 export ONPHONE_DIR=$T/op
-check "libraries" OK "$(bash linux/onphone-get stt-lib "$base/v$V/sherpa-onnx-v$V-android.tar.bz2" "$(text Parakeet LIB_SHA)" "$V" 2>&1 | tail -1)"
+curl -sSfL -o "$T/libs.tar.bz2" "$base/v$V/sherpa-onnx-v$V-android.tar.bz2"
+check "libraries" OK "$(bash linux/onphone-get stt-lib "file://$T/libs.tar.bz2" "$(text Parakeet LIB_SHA)" "$V" 2>&1 | tail -1)"
 check "model" OK "$(bash linux/onphone-get wake-model "$model" "$(text WakeWord MODEL_SHA)" 2>&1 | tail -1)"
 mkdir "$T/x"; curl -sSfL "$model" | tar xj -C "$T/x" --strip-components=1
 python3 -I - "$T/x/test_wavs/1.wav" "$T/words.raw" <<'P'
 import sys, wave
 w = wave.open(sys.argv[1]); open(sys.argv[2], "wb").write(w.readframes(w.getnframes()) + b"\0" * 32000)
 P
+
+mkdir "$T/x86"; tar xjf "$T/libs.tar.bz2" -C "$T/x86" --strip-components=3 ./jniLibs/x86_64/libsherpa-onnx-c-api.so ./jniLibs/x86_64/libonnxruntime.so
+ndk=$(ls -d "$ANDROID_HOME"/ndk/27.* | sort -V | tail -1)
+"$ndk"/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android30-clang -O2 -Ithird_party/sherpa-onnx -o "$T/wake-x86" native/wake.c -ldl -lm || exit 1
 
 adb shell am force-stop $pkg
 data=/data/data/$pkg
@@ -54,9 +61,13 @@ adb shell "chown -R $own:$own $data/no_backup $data/shared_prefs $data/files/cha
 
 echo "The helper itself, on Android"
 lib=$(adb shell pm path $pkg | head -1 | tr -d '\r' | sed 's/^package://; s#/base.apk$#/lib/arm64#')
-helper() { adb shell "$lib/libwrenwake.so $data/no_backup/wake $V 0.05 \"$1\" $data/no_backup/parakeet/lib < /data/local/tmp/words.raw 2>&1" | tr -d '\r' | paste -sd' '; }
-check "it hears the two words that are in a recording" "READY $V WAKE WAKE" "$(helper '$(cat /data/local/tmp/test_keywords.txt)')"
-check "and no \"Hey Wren\", which isn't" "READY $V" "$(helper $'\u2581HE Y \u2581W RE N')"
+helper() { adb shell "$lib/libwrenwake.so $data/no_backup/wake $1 0.05 \"$2\" $data/no_backup/parakeet/lib < /data/local/tmp/words.raw 2>&1" | tr -d '\r' | paste -sd' '; }
+echo "     as in the APK, translated: $(helper 0 A)"
+adb push "$T/wake-x86" /data/local/tmp/wake-x86 >/dev/null; adb push "$T/x86/." $data/no_backup/parakeet/lib/ >/dev/null
+adb shell "cat /data/local/tmp/wake-x86 > $lib/libwrenwake.so; chown -R $own:$own $data/no_backup; chmod -R 700 $data/no_backup; restorecon -R $data"
+check "it hears the two words that are in a recording" "READY $V WAKE WAKE" "$(helper "$V" '$(cat /data/local/tmp/test_keywords.txt)')"
+check "and no \"Hey Wren\", which isn't" "READY $V" "$(helper "$V" $'\u2581HE Y \u2581W RE N')"
+check "another version of the libraries is refused" "ERROR sherpa-onnx $V is not 0" "$(helper 0 A)"
 
 echo "Switched on"
 control on
@@ -90,12 +101,16 @@ adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 1
 
 adb logcat -d > "$out/logcat-voice.txt"
 # the pictures, small, in the log too: for whoever can read that but not download the files
-if command -v convert >/dev/null; then
-  for p in 92-voice-settings 93-hey-wren-settings 94-hands-free 95-hands-free-later; do
-    echo "PICTURE $p $(convert "$out/$p.png" -resize 400x -quality 35 jpg:- | base64 -w0)"
-  done
-fi
+python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --break-system-packages pillow
+python3 - "$out" <<'P'
+import base64, io, sys
+from PIL import Image
+for n in ("92-voice-settings", "93-hey-wren-settings", "94-hands-free", "95-hands-free-later"):
+    m = Image.open(f"{sys.argv[1]}/{n}.png").convert("RGB"); m.thumbnail((420, 940))
+    b = io.BytesIO(); m.save(b, "JPEG", quality=40)
+    print("PICTURE", n, base64.b64encode(b.getvalue()).decode())
+P
 if adb logcat -d -b crash | grep -A25 "Process: $pkg" > "$out/crashes-voice.txt"; then echo "── Wren crashed"; head -80 "$out/crashes-voice.txt"; exit 1; fi
-if [ $failed = 1 ]; then grep -iE "wren|AudioRecord|AudioPolicy|AudioFlinger" "$out/logcat-voice.txt" | tail -60 | cut -c1-220; adb shell dumpsys audio | grep -iA12 "recording activity" | cut -c1-220 | head -40; fi
+if [ $failed = 1 ]; then grep -iE "wren|AudioRecord|AudioPolicy|AudioFlinger" "$out/logcat-voice.txt" | grep -vE "ImeTracker|WindowManager|AudioFlinger: mixer" | tail -60 | cut -c1-220; adb shell dumpsys audio | grep -iA12 "recording activity" | cut -c1-220 | head -40; fi
 [ $failed = 0 ] && echo "No crash, all as expected"
 exit $failed
