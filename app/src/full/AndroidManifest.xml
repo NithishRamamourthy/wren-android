@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
+<!-- What the full Wren (github and fdroid) adds to app/src/main/AndroidManifest.xml, the manifest Wren Code also
+     uses. Entries are only ever added (tools/manifest.py on the phone, Gradle's merger in CI), so an entry forgotten
+     here goes missing from the full Wren, where the checks see it, and never reaches Wren Code.
+     Every activity, service and receiver under app/src/full and app/src/screen has its entry here, and none in the
+     main manifest: an activity started without an entry crashes, and Wren Code would declare a class it doesn't
+     have. Wren MCP, which compiles app/src/screen too, has a manifest of its own. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Background mode only: never asked of the user; Wren's own adb grants it when they pair it with Wireless
+         debugging, so Wren can switch Wireless debugging on again after a restart of the phone, and put phone
+         control's service back in Android's list when Android drops it. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- Android 16 Live Updates: the "Wren is using your phone" chip in the status bar -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Developer mode: open the installer for apps the agent builds (install_apk) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <queries>
+        <!-- the home app, to fold the bubble panel when Recents or Home opens -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+
+    <application>
+        <!-- Phone control. The class keeps its name, so the user's accessibility switch survives updates. -->
+        <service
+            android:name=".WrenService"
+            android:exported="true"
+            android:label="@string/service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_config" />
+        </service>
+
+        <!-- The buttons on the hidden bubble's notice, the control chip and a paused task's notice. A notice an
+             earlier version posted, before CoreNotice took the buttons of Wren's work, still sends those here, and
+             HiddenNotice passes them on. -->
+        <receiver
+            android:name=".HiddenNotice"
+            android:exported="false" />
+
+        <!-- Wren's own ways in: the Quick Settings tile and the home-screen widget -->
+        <service
+            android:name=".StartTile"
+            android:exported="true"
+            android:icon="@drawable/ic_wren"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".StartWidget"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <activity
+            android:name=".RoutinesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".StepsActivity"
+            android:exported="false" />
+
+        <!-- Settings → Experience → Background mode: pairing with Wireless debugging, the helper's state -->
+        <activity
+            android:name=".BackgroundActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <!-- A scheduled task that needs the screen, with "Wake the phone for this task" on -->
+        <activity
+            android:name=".WakeActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:taskAffinity="" />
+
+        <receiver
+            android:name=".Updates"
+            android:exported="false" />
+    </application>
+</manifest>

@@ -1,0 +1,104 @@
+# Buddy's features in Wren
+
+Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, and where it stands in Wren 0.2.0.
+
+**In** means the code is in the app and compiles. **None of it has been used on a real phone yet:** there was no phone where this was made. What was tested without one, an emulator included, is at the end. The [guide](GUIDE.md) says how to use each.
+
+## Agents
+
+| Feature | Wren | Notes |
+|---|---|---|
+| Claude Code, on your own Claude plan or an API key | In | See [Signing in to Claude](#signing-in-to-claude) |
+| Codex, on a ChatGPT plan or key | In | |
+| OpenCode, with free models and no account | In | |
+| Antigravity, Grok, Copilot, Mistral Vibe, Muse Code | In | Each with its own maker's sign-in |
+| Pi and Hermes | In, without a Claude plan | Each with an API key, a ChatGPT plan (Pi also a Copilot plan) or a service you add. Buddy also offers a Claude plan here; Anthropic keeps that to its own apps |
+| Auto: free agents one after the other | In | |
+| OpenRouter sign-in, other services, API keys | In | |
+| Models, effort levels, usage and limits | In | |
+| Remote Control and Codex sessions from another device | In | |
+
+## Using the phone
+
+| Feature | Wren | Notes |
+|---|---|---|
+| Read the screen, tap, type, scroll, open apps, screenshots | In | |
+| Double tap | Added | From Wren 0.1; Buddy doesn't have it |
+| Floating bubble, steps shown as they happen, Stop | In | With Wren's bird |
+| Approve, deny or change cards, enforced by the app | In | |
+| Ask before every tap | Added | From Wren 0.1: Settings → Safety and approvals |
+| Permissions for each app, safety reviewer, money apps on a hard limit | In | |
+| Never types passwords, codes or card details | In | |
+| "Show me how": points at each step | In | |
+| Notification rules, replies with a countdown | In | |
+| Background mode on a hidden screen (Wireless debugging) | In | |
+| Approved `adb shell` commands | In | |
+| Calls, texts, calendar, location, clipboard, alarms | In | Calls and texts are off until you turn them on |
+| Assistant gesture, headset button, sharing, home shortcuts | In | |
+| Quick Settings tile and home-screen widget | Added | From Wren 0.1 |
+
+## Working in chats
+
+| Feature | Wren | Notes |
+|---|---|---|
+| Chats with search, archive, incognito, attachments, formulas | In | |
+| Teams of agents | In | |
+| Background browser | In | |
+| Routines and scheduled tasks, also on events | In | |
+| Voice in and out, Parakeet on the phone, live voice | In | |
+| Skills and MCP servers | In | |
+| Cost of a run | Added | From Wren 0.1, for Claude Code on your own Anthropic API key |
+| Backup and restore, storage, themes, setup guide | In | Wren starts on its own violet. A backup made by Buddy isn't read |
+| 20 languages | In | What Wren adds itself (tile, widget, update messages) is in English only |
+
+## Linux, files and computers
+
+| Feature | Wren | Notes |
+|---|---|---|
+| Linux tools, terminal, project folders, file browser | In | |
+| Building Android apps on the phone and installing them | In | |
+| Chats in a computer's browser over Tailscale | In | |
+| Commands on a computer over SSH, approved first | In | |
+| SSH from Termux | In | |
+| Phone tools as a local MCP server, with a token | In | On its own ports, so Wren and Buddy can be installed side by side |
+| The stdio bridge (`mcp-bridge/`) | Partly | Run from a clone of this repository. Buddy's is on npm; publishing Wren's is a choice for its owner |
+
+## Models without a cloud
+
+| Feature | Wren | Notes |
+|---|---|---|
+| Gemma 4 and Qwen3.5 on the phone (llama.cpp) | In | |
+| Qwen4 35B-A3B on the phone (Buddy Engine) | In | A 31 GB download. Buddy tested it on one phone, a Snapdragon 8 Gen 3 with 16 GB |
+| Your own server: Ollama, LM Studio, llama.cpp | In | |
+
+## Updating
+
+| Feature | Wren | Notes |
+|---|---|---|
+| Checks for updates and updates itself | Differently | From this repository. While it is private, through the GitHub sign-in in Wren. It needs one signing key for all versions: see the [README](../README.md#signing) |
+
+## Left out
+
+| Feature | Why |
+|---|---|
+| Buddy Code and Buddy MCP | Two more apps, made for Google Play's rules. Everything they do is in the full app |
+| The F-Droid build, Obtainium instructions | They need a public repository |
+| Pasting a Claude `setup-token`, a Claude plan in Pi and Hermes, reading Claude's sign-in code off the screen | Anthropic's terms: a Claude plan is for Claude Code's own sign-in, and other apps may not collect it |
+| Reporting problems to Buddy's makers, its website and its MCP listings | They are Buddy's. "Report a problem" opens an issue in this repository |
+| The model benchmark | A tool for Buddy's website, not part of the app |
+
+## Signing in to Claude
+
+Wren installs Anthropic's own Claude Code, unmodified, with Anthropic's installer, and you sign in to it on Anthropic's page with your Claude plan. Wren doesn't see or keep that sign-in. Anthropic's [legal page for Claude Code](https://code.claude.com/docs/en/legal-and-compliance), read on 25 December 2026, allows a person to use their own plan this way, also where another app runs Claude Code. It doesn't allow an app's maker to offer a Claude sign-in of their own, to pass plan credentials on, or to run Claude Code for other people without Anthropic's commercial terms. So: fine for your own phone; read that page again before giving Wren to others.
+
+With no Claude plan either, OpenCode's free models work with no account.
+
+## What was tested without a phone
+
+- The whole app compiles, and the tests in `tools/run_tests.sh` pass: the approval rules, the shell guard, what each agent's recorded output turns into, limits and retries, drafts, voice, notices, teams, the page for other devices, the strings in all 20 languages.
+- The workflow builds the APK and checks that its native programs, assets and licences are inside.
+- In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 35 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
+
+## What needs a phone
+
+Everything on screen: installing an agent and signing in, the accessibility service, taps and typing in real apps, the bubble, background mode, notifications, voice, the browser, models on the phone, the tile and the widget.

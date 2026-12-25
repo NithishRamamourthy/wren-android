@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Voice input's own rules on a computer: when the microphone's loudness says the user stopped talking (EndOfSpeech),
+# which words Claude Code's screen holds while it takes dictation (ClaudePrompt), and the composer mic's rules
+# (MicRules), and the words before a pause that the phone's recognizer forgets (HeardWords).
+#   tools/voice-test.sh     needs a JDK (javac and java, 8 or newer)
+set -eu
+cd "$(dirname "$0")/.."
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+J=app/src/main/java/dev/nithish/wren
+javac -encoding UTF-8 -d "$out" $J/EndOfSpeech.java $J/ClaudePrompt.java $J/MicRules.java $J/HeardWords.java tools/VoiceTest.java
+java -cp "$out" dev.nithish.wren.VoiceTest
