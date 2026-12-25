@@ -439,13 +439,13 @@
     <string name="hub_still_waiting">Wciąż czekam na odpowiedź modelu…</string>
     <string name="hub_still_reading_local">Wciąż czyta… Model na twoim komputerze może potrzebować kilku minut, zwłaszcza na pierwszą odpowiedź.</string>
     <string name="hub_no_answer">Model nie odpowiedział. Może być zajęty: spróbuj ponownie albo wybierz inny model u góry czatu.</string>
-    <string name="hub_helper_gone">To uruchomienie zostało przerwane: pomocnik uruchamiający agenta w Linuksie Wren\'ego przestał działać. Wyślij wiadomość ponownie.</string>
+    <string name="hub_helper_gone">To uruchomienie zostało przerwane: pomocnik uruchamiający agenta w Linuksie Wrena przestał działać. Wyślij wiadomość ponownie.</string>
     <string name="hub_helper_killed">Android zakończył procesy agenta. Niektóre telefony zatrzymują procesy aplikacji w tle, gdy jest ich dużo, na przykład przy kilku podagentach. Aby mogły działać: Ustawienia → System → Opcje programisty → Wyłącz ograniczenia procesów podrzędnych.</string>
     <string name="hub_stopping">Zatrzymuję…</string>
     <string name="hub_stopped">Zatrzymano.</string>
-    <string name="hub_interrupted">Android zamknął Wren\'ego, gdy agent pracował, więc przerwał.</string>
+    <string name="hub_interrupted">Android zamknął Wrena, gdy agent pracował, więc przerwał.</string>
     <string name="hub_resume_message">Kontynuuj od miejsca, w którym przerwałeś</string>
-    <string name="chat_interrupted">Android zamknął Wren\'ego, gdy %1$s nad tym pracował. Kontynuuj sprawdza, co zrobiono, i idzie dalej.</string>
+    <string name="chat_interrupted">Android zamknął Wrena, gdy %1$s nad tym pracował. Kontynuuj sprawdza, co zrobiono, i idzie dalej.</string>
     <string name="chat_interrupted_continue">Kontynuuj</string>
     <string name="chat_interrupted_dismiss">Odrzuć</string>
     <string name="hub_agent_stopped">%1$s przerwał pracę.</string>
@@ -767,12 +767,12 @@
     <string name="settings_bubble_sub">Pokazywanie dymka, działanie dotknięcia, rozmiar panelu</string>
     <string name="settings_voice_sub">Wejście i wyjście głosowe, języki, głos na żywo, czytanie odpowiedzi na głos</string>
     <string name="settings_safety">Bezpieczeństwo i zgody</string>
-    <string name="settings_safety_sub">Uprawnienia aplikacji, reguły powiadomień, narzędzia Linuksa, ekrany Wren\'ego</string>
+    <string name="settings_safety_sub">Uprawnienia aplikacji, reguły powiadomień, narzędzia Linuksa, ekrany Wrena</string>
     <string name="settings_background">Tło i automatyzacja</string>
     <string name="settings_background_sub">Tryb w tle, zaplanowane zadania, przeglądarka w tle</string>
     <string name="settings_tools">Narzędzia i połączenia</string>
     <string name="settings_tools_sub">Serwery MCP, umiejętności, narzędzia telefonu dla innych terminali, Remote Control, SSH</string>
-    <string name="settings_appearance_sub">Jasny lub ciemny, kolor akcentu, powierzchnia, wygląd Wren\'ego</string>
+    <string name="settings_appearance_sub">Jasny lub ciemny, kolor akcentu, powierzchnia, wygląd Wrena</string>
     <string name="settings_about">Kopia zapasowa i informacje</string>
     <string name="settings_about_sub">Kopia i przenoszenie, pamięć, aktualizacje, przewodnik, Sprawdź Wren</string>
 
@@ -816,10 +816,10 @@
     <string name="setup_accent">Kolor akcentu</string>
     <string name="setup_surface">Tło</string>
     <string name="setup_surface_note">Ciepły to oryginalny odcień Wren. Czarny (czysta czerń) działa tylko w trybie ciemnym.</string>
-    <string name="setup_face">Wygląd Wren\'ego</string>
+    <string name="setup_face">Wygląd Wrena</string>
     <string name="setup_face_wren">Oryginalny</string>
     <string name="setup_face_picture">Twój obrazek</string>
-    <string name="setup_face_note">Najlepiej sprawdzi się PNG lub WebP z przezroczystym tłem. Pojawia się na dymku i obok odpowiedzi Wren\'ego.</string>
+    <string name="setup_face_note">Najlepiej sprawdzi się PNG lub WebP z przezroczystym tłem. Pojawia się na dymku i obok odpowiedzi Wrena.</string>
     <string name="setup_face_change">Wybierz inny obrazek</string>
     <string name="setup_face_unreadable">Nie udało się odczytać tego obrazka. Spróbuj PNG lub WebP.</string>
     <string name="setup_custom_colour">Własny kolor</string>
@@ -827,7 +827,7 @@
     <string name="setup_thinking_open_info">Pokazuje cały tok myślenia agenta, a nie tylko pierwsze wiersze. Kliknij go, aby zwinąć.</string>
     <string name="setup_mirror">Serwer pobierania</string>
     <string name="setup_mirror_default">Domyślny</string>
-    <string name="setup_mirror_info">Skąd pobierane są Linux Wren\'ego, jego pakiety i agenci instalowani przez npm (Codex, OpenCode). Zostaw Domyślny, chyba że u Ciebie instalacje się nie udają albo trwają bardzo długo. Z innym serwerem Linux Wren\'ego korzysta też z serwerów DNS Twojej sieci.</string>
+    <string name="setup_mirror_info">Skąd pobierane są Linux Wrena, jego pakiety i agenci instalowani przez npm (Codex, OpenCode). Zostaw Domyślny, chyba że u Ciebie instalacje się nie udają albo trwają bardzo długo. Z innym serwerem Linux Wrena korzysta też z serwerów DNS Twojej sieci.</string>
     <string name="setup_mirror_default_sub">Własne serwery Alpine i npm</string>
     <string name="setup_mirror_china">Chiny kontynentalne</string>
     <string name="setup_mirror_russia">Rosja</string>
@@ -964,7 +964,7 @@
     <string name="setup_dev_mode">Narzędzia Linux w nowych czatach</string>
     <string name="setup_dev_mode_info">Z narzędziami Linux agent może uruchamiać polecenia, instalować pakiety i edytować pliki w ~/.wren/work, by tworzyć aplikacje. Nowe czaty dostają to ustawienie; każdy czat może je zmienić pod swoim tytułem.</string>
     <string name="setup_agents_tap">Pozwól agentom klikać ekrany Wren</string>
-    <string name="setup_agents_tap_info">Do testowania Wren\'ego z agentem (na przykład Claude Code w Termuksie z narzędziami telefonu). Agenci mogą wtedy używać listy czatów, czatu i tego ekranu Ustawień. Wszystko, co decyduje o tym, co im wolno, pozostaje twoje: dymek, karty zatwierdzania, narzędzia Linux, opcje czatu i harmonogramy oraz ekrany uprawnień aplikacji, kluczy, reguł, umiejętności, trybu w tle i kopii zapasowej.</string>
+    <string name="setup_agents_tap_info">Do testowania Wrena z agentem (na przykład Claude Code w Termuksie z narzędziami telefonu). Agenci mogą wtedy używać listy czatów, czatu i tego ekranu Ustawień. Wszystko, co decyduje o tym, co im wolno, pozostaje twoje: dymek, karty zatwierdzania, narzędzia Linux, opcje czatu i harmonogramy oraz ekrany uprawnień aplikacji, kluczy, reguł, umiejętności, trybu w tle i kopii zapasowej.</string>
     <string name="setup_dev_mode_warning">Najlepiej zostaw to wyłączone i włączaj narzędzia Linux tylko w czatach, które ich potrzebują. Gdy są włączone, złośliwa wiadomość lub strona na ekranie może próbować nakłonić agenta do uruchomienia poleceń. Karty zatwierdzenia nadal chronią wysyłanie, publikowanie, kupowanie i usuwanie.</string>
 
     <!-- Settings screen: footer links. -->
@@ -1282,7 +1282,7 @@
     <string name="rules_need_app">Najpierw wybierz aplikację.</string>
     <string name="rules_need_instruction">Napisz, co ma zrobić Wren.</string>
     <string name="rules_access_title">Zezwolić na dostęp do powiadomień?</string>
-    <string name="rules_access_what">Wren sprawdza każde nowe powiadomienie pod kątem twoich reguł. Agenci mogą też czytać powiadomienia widoczne w danej chwili, na przykład gdy pytasz, co przyszło. Ten dostęp pozwala też Wren\'emu widzieć, co jest odtwarzane, wstrzymać to i wznowić.</string>
+    <string name="rules_access_what">Wren sprawdza każde nowe powiadomienie pod kątem twoich reguł. Agenci mogą też czytać powiadomienia widoczne w danej chwili, na przykład gdy pytasz, co przyszło. Ten dostęp pozwala też Wrenowi widzieć, co jest odtwarzane, wstrzymać to i wznowić.</string>
     <string name="rules_access_data">Gdy pasuje reguła, aplikacja, nadawca i treść powiadomienia trafiają razem z twoją instrukcją do agenta wskazanego w regule. Agent, który czyta twoje powiadomienia, dostaje to samo z każdego z nich. Agenci przesyłają to do swojej usługi AI. Żadnych innych powiadomień Wren nie zapisuje ani nie wysyła.</string>
     <string name="rules_access_reply">Wren może odpowiedzieć przyciskiem Odpowiedz w powiadomieniu. Najpierw pyta ciebie, chyba że wybierzesz dla reguły „Odliczanie” lub „Nie pytaj”.</string>
     <string name="rules_chat_shown">🔔 %1$s · %2$s: %3$s\n⚡ %4$s</string>
@@ -1454,7 +1454,7 @@
     <string name="skills_need_all">Dodaj opis i instrukcje.</string>
     <string name="skills_added">Dodano /%1$s.</string>
     <string name="skills_need_name">Nadaj mu nazwę.</string>
-    <string name="skills_wrens">Ten skill jest częścią Wren\'ego i aktualizuje się razem z nim.</string>
+    <string name="skills_wrens">Ten skill jest częścią Wrena i aktualizuje się razem z nim.</string>
     <string name="skills_use">Używaj tego skilla</string>
     <string name="skills_use_info">Wyłączony: pozostaje zapisany, ale żaden agent go nie dostaje.</string>
     <string name="skills_off">Wyłączony</string>
@@ -1540,7 +1540,7 @@
     <string name="mcp_import">Importuj listę</string>
     <string name="mcp_export">Kopiuj listę</string>
     <string name="mcp_exported">Skopiowano, bez kluczy.</string>
-    <string name="mcp_note">Te narzędzia działają poza twoim telefonem, więc karty zatwierdzania Wren\'ego ich nie obejmują: dodawaj tylko serwery, którym ufasz. Nie są używane, gdy działa reguła powiadomień.</string>
+    <string name="mcp_note">Te narzędzia działają poza twoim telefonem, więc karty zatwierdzania Wrena ich nie obejmują: dodawaj tylko serwery, którym ufasz. Nie są używane, gdy działa reguła powiadomień.</string>
     <string name="mcp_name_hint">Nazwa (litery i cyfry)</string>
     <string name="mcp_url_hint">Adres (https://…/mcp)</string>
     <string name="mcp_key_hint">Klucz lub token (opcjonalnie)</string>
@@ -1713,7 +1713,7 @@
     <string name="onphone_untested_title">Wypróbować %1$s na tym telefonie?</string>
     <string name="onphone_untested_chip">Na razie sprawdzony tylko na telefonach ze Snapdragonem 8 Gen 3. Z procesorem tego telefonu może się nie uruchomić albo działać wolno. Jeśli spróbujesz, daj znać na GitHubie, jak poszło.</string>
     <string name="onphone_untested_memory">Na razie sprawdzony tylko na telefonach z 16 GB pamięci. Przy mniejszej może się nie uruchomić albo działać wolno. Jeśli spróbujesz, daj znać na GitHubie, jak poszło.</string>
-    <string name="onphone_note_qwen4">Od Alibaba. Dużo większy i wolniejszy od pozostałych, do dłuższych zadań, np. budowania aplikacji. Działa na własnym silniku Wren\'ego.</string>
+    <string name="onphone_note_qwen4">Od Alibaba. Dużo większy i wolniejszy od pozostałych, do dłuższych zadań, np. budowania aplikacji. Działa na własnym silniku Wrena.</string>
     <string name="onphone_note_qwen_4b">Od Alibaba. Większy i mniej więcej o połowę wolniejszy od 2B.</string>
     <string name="hub_still_reading_phone">Nadal pracuje… Model na tym telefonie potrzebuje chwili, zwłaszcza przy pierwszej odpowiedzi.</string>
     <string name="onphone_too_hot">Telefon jest teraz za gorący, by uruchomić model. Daj mu kilka minut na ostygnięcie i spróbuj ponownie.</string>
@@ -1809,7 +1809,7 @@
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">Rutyny</string>
     <string name="shortcut_talk">Mów</string>
-    <string name="shortcut_talk_long">Rozmawiaj z Wrenm</string>
+    <string name="shortcut_talk_long">Rozmawiaj z Wrenem</string>
     <string name="shortcut_bubble">Dymek</string>
     <string name="shortcut_bubble_long">Pokaż dymek</string>
     <string name="hub_tool_routine">Przegląda rutyny</string>
@@ -1900,7 +1900,7 @@
     <string name="cmd_sheet_ended">Ten czat teraz nie pracuje.</string>
     <string name="cmd_sheet_processes">Działa pod %1$s</string>
     <string name="cmd_sheet_loading">Sprawdzam…</string>
-    <string name="cmd_sheet_no_agent">%1$s nie działa teraz w Linuksie Wren\'ego.</string>
+    <string name="cmd_sheet_no_agent">%1$s nie działa teraz w Linuksie Wrena.</string>
     <string name="cmd_sheet_none">Pod %1$s nic teraz nie działa.</string>
     <string name="cmd_sheet_proc_line">pid %1$d · czas działania %2$s · CPU %3$s</string>
     <string name="cmd_sheet_proc_line_idle">pid %1$d · czas działania %2$s</string>
@@ -1910,7 +1910,7 @@
     <string name="cmd_sheet_stop_title">Zatrzymać ten proces?</string>
     <string name="cmd_sheet_stop_text">Zatrzyma się razem ze wszystkim, co uruchomił. %1$s pracuje dalej i zobaczy, że polecenie się nie powiodło.</string>
     <string name="walk_button">Skonfiguruj brakujące (%1$d)</string>
-    <string name="walk_step">%1$s (%2$d z %3$d): zezwól, potem wróć do Wren\'ego</string>
+    <string name="walk_step">%1$s (%2$d z %3$d): zezwól, potem wróć do Wrena</string>
     <string name="walk_all_set">Wszystko gotowe</string>
     <string name="walk_left_title">Nadal brakuje</string>
     <string name="walk_left_text">Te są nadal wyłączone: %1$s. Wren działa bez nich, ale może mniej.</string>
@@ -1933,7 +1933,7 @@
     <string name="schedule_wifi_location">Zezwól na lokalizację, aby wybrać sieć: Android pokazuje nazwy sieci Wi-Fi tylko aplikacjom z dostępem do lokalizacji.</string>
     <string name="schedule_wifi_named_note">To wymaga trybu w tle. Bez niego Android ukrywa nazwę sieci, gdy Wren nie jest otwarty, i to się nie uruchomi.</string>
     <string name="schedule_bt_any">Dowolne urządzenie</string>
-    <string name="schedule_bt_allow">Zezwól na urządzenia w pobliżu: tylko z tym uprawnieniem Android informuje Wren\'ego o urządzeniach Bluetooth.</string>
+    <string name="schedule_bt_allow">Zezwól na urządzenia w pobliżu: tylko z tym uprawnieniem Android informuje Wrena o urządzeniach Bluetooth.</string>
     <string name="schedule_bt_none">Brak sparowanych urządzeń.</string>
     <string name="schedule_unlock_from">Najwcześniejsza godzina</string>
     <string name="schedule_unlock_from_info">Odblokowanie przed tą godziną się nie liczy, więc zerknięcie na telefon w nocy nie zużywa uruchomienia z danego dnia.</string>
@@ -2420,12 +2420,12 @@
     <string name="signin_remote_opencode">Na dowolnym urządzeniu otwórz link poniżej, zaloguj się do OpenCode i zatwierdź kod. Wren dokończy sam.</string>
     <string name="signin_opencode_sign_out">Wyloguj z OpenCode</string>
     <string name="signin_opencode_sign_out_title">Wylogować z OpenCode?</string>
-    <string name="signin_opencode_sign_out_text">Modele Zen oraz modele Go bez klucza Go przestaną działać w Wrenm, dopóki nie zalogujesz się ponownie. Darmowe modele zostają. To usuwa też konto OpenCode dodane w terminalu.</string>
+    <string name="signin_opencode_sign_out_text">Modele Zen oraz modele Go bez klucza Go przestaną działać w Wrenem, dopóki nie zalogujesz się ponownie. Darmowe modele zostają. To usuwa też konto OpenCode dodane w terminalu.</string>
     <string name="signin_opencode_sign_out_failed">Wylogowanie się nie zakończyło. %1$s</string>
     <string name="go_key_add">Dodaj klucz OpenCode Go</string>
     <string name="go_key_change">Zmień klucz OpenCode Go</string>
     <string name="go_key_title">Klucz OpenCode Go</string>
-    <string name="go_key_info">Wklej klucz API ze swojej OpenCode Console. Wren przekazuje go do OpenCode, który trzyma go w Linuksie Wren\'ego: modele Go działają tylko przez sam OpenCode. Wren nie trzyma kopii, a kopie zapasowe go pomijają.</string>
+    <string name="go_key_info">Wklej klucz API ze swojej OpenCode Console. Wren przekazuje go do OpenCode, który trzyma go w Linuksie Wrena: modele Go działają tylko przez sam OpenCode. Wren nie trzyma kopii, a kopie zapasowe go pomijają.</string>
     <string name="go_key_hint">Twój klucz OpenCode</string>
     <string name="go_key_wrong">To nie wygląda na klucz.</string>
     <string name="go_key_saving">Przekazywanie klucza do OpenCode…</string>
