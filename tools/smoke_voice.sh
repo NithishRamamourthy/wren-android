@@ -16,7 +16,11 @@ helpers() { adb shell ps -A -o ARGS 2>/dev/null | grep -c "[l]ibwrenwake.so"; }
 until_helpers() { for _ in $(seq 30); do [ "$(helpers)" = "$1" ] && break; sleep 1; done; helpers; }
 recorded() { adb shell dumpsys audio | grep -c "rec .*$pkg"; }
 text() { sed -n "s/.*$2 = \"\([^\"]*\)\";.*/\1/p" "$J/$1.java" | head -1; }
-screen() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml; }
+# (not uiautomator to read the screen: it takes every accessibility service away while it looks)
+control() { # on|off
+  if [ "$1" = on ]; then adb shell settings put secure enabled_accessibility_services $pkg/$pkg.WrenService; adb shell settings put secure accessibility_enabled 1
+  else adb shell settings delete secure enabled_accessibility_services >/dev/null; fi
+}
 
 adb root >/dev/null; adb wait-for-device
 adb logcat -c; adb logcat -b crash -c
@@ -50,32 +54,34 @@ adb shell "chown -R $own:$own $data/no_backup $data/shared_prefs $data/files/cha
 
 echo "The helper itself, on Android"
 lib=$(adb shell pm path $pkg | head -1 | tr -d '\r' | sed 's/^package://; s#/base.apk$#/lib/arm64#')
-helper() { adb shell "LD_LIBRARY_PATH=$data/no_backup/parakeet/lib:/system/lib64 $lib/libwrenwake.so $data/no_backup/wake $V 0.05 \"$1\" < /data/local/tmp/words.raw 2>&1" | tr -d '\r' | paste -sd' '; }
+helper() { adb shell "$lib/libwrenwake.so $data/no_backup/wake $V 0.05 \"$1\" $data/no_backup/parakeet/lib < /data/local/tmp/words.raw 2>&1" | tr -d '\r' | paste -sd' '; }
 check "it hears the two words that are in a recording" "READY $V WAKE WAKE" "$(helper '$(cat /data/local/tmp/test_keywords.txt)')"
 check "and no \"Hey Wren\", which isn't" "READY $V" "$(helper $'\u2581HE Y \u2581W RE N')"
 
 echo "Switched on"
-adb shell settings put secure enabled_accessibility_services $pkg/$pkg.WrenService
-adb shell settings put secure accessibility_enabled 1
+control on
 adb shell am start -W -n $pkg/.SetupActivity --es page voice | grep -E "Error|Exception"
 check "Wren listens for it" 1 "$(until_helpers 1)"
 sleep 2; shot 92-voice-settings
 [ "$(recorded)" -gt 0 ] && echo "ok   Android counts its microphone" || { echo "FAIL Android shows no microphone of Wren's"; failed=1; }
-for i in 1 2 3 4 5; do
-  adb shell input swipe 540 1800 540 600 300; sleep 1
-  screen > "$T/ui.xml"; grep -q "Hey Wren" "$T/ui.xml" && break
-done
+for _ in 1 2 3 4 5 6; do adb shell input swipe 540 1800 540 500 300; done; sleep 1
 shot 93-hey-wren-settings
-grep -oE 'text="[^"]*(Hey Wren|Hands-free|Resting)[^"]*"' "$T/ui.xml" | head
+check "it goes on" 1 "$(helpers)"
+echo "What the helper said: $(adb shell cat $data/cache/wake.log 2>/dev/null | tail -3)"
 adb shell input keyevent SLEEP
 check "with the screen off it rests" 0 "$(until_helpers 0)"
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard
 check "and is back when the phone is used" 1 "$(until_helpers 1)"
 
-echo "A hands-free chat"
+echo "Phone control off and on again, then a hands-free chat (the old bubble must not get in its way)"
+control off
+check "without phone control it rests" 0 "$(until_helpers 0)"
+control on
+check "with it, it listens again" 1 "$(until_helpers 1)"
 adb shell am start -W -n $pkg/.ChatActivity --es id smoke --es listen hands | grep -E "Error|Exception"
 sleep 1; shot 94-hands-free
-for _ in 1 2 3 4 5 6; do adb shell dumpsys notification --noredact | grep -o "Hands-free chat with [A-Za-z ]*" | head -1; sleep 1; done | sort -u
+said=$(for _ in 1 2 3; do adb shell dumpsys notification --noredact | grep -o "Hands-free chat with [A-Za-z ]*" | head -1; sleep 1; done | sort -u)
+check "it starts, with its notification" "Hands-free chat with Claude Code" "$said"
 sleep 5; shot 95-hands-free-later
 adb logcat -d | grep -iE "toast|Hands-free" | grep -i "$pkg\|hands" | tail -3
 adb shell input keyevent SLEEP; sleep 3
@@ -83,6 +89,13 @@ check "the screen off ends it" 0 "$(adb shell dumpsys notification --noredact | 
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 1
 
 adb logcat -d > "$out/logcat-voice.txt"
+# the pictures, small, in the log too: for whoever can read that but not download the files
+if command -v convert >/dev/null; then
+  for p in 92-voice-settings 93-hey-wren-settings 94-hands-free 95-hands-free-later; do
+    echo "PICTURE $p $(convert "$out/$p.png" -resize 400x -quality 35 jpg:- | base64 -w0)"
+  done
+fi
 if adb logcat -d -b crash | grep -A25 "Process: $pkg" > "$out/crashes-voice.txt"; then echo "── Wren crashed"; head -80 "$out/crashes-voice.txt"; exit 1; fi
+if [ $failed = 1 ]; then grep -iE "wren|AudioRecord|AudioPolicy|AudioFlinger" "$out/logcat-voice.txt" | tail -60 | cut -c1-220; adb shell dumpsys audio | grep -iA12 "recording activity" | cut -c1-220 | head -40; fi
 [ $failed = 0 ] && echo "No crash, all as expected"
 exit $failed

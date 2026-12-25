@@ -1,8 +1,9 @@
-// "Hey Wren", heard on the phone itself: loads sherpa-onnx's C API, which Wren downloads at runtime and finds through
-// LD_LIBRARY_PATH, and a small keyword model, then looks for the keywords in the sound on stdin until that closes.
+// "Hey Wren", heard on the phone itself: loads sherpa-onnx's C API, which Wren downloads at runtime, and
+// a small keyword model, then looks for the keywords in the sound on stdin until that closes.
 // Started by dev.nithish.wren.WakeWord as its own process. Build: native/build.sh -> libwrenwake.so (a program)
-//   usage: libwrenwake.so <model dir> <sherpa-onnx version it was built against> <threshold> <keywords>
+//   usage: libwrenwake.so <model dir> <sherpa-onnx version it was built against> <threshold> <keywords> [library dir]
 //          keywords: one a line, each as the model's tokens with spaces between them
+//          library dir: where libsherpa-onnx-c-api.so and libonnxruntime.so are; without it, LD_LIBRARY_PATH says
 //   in:  16-bit little-endian mono PCM at 16 kHz, without an end; the end of stdin ends it (so it ends when Wren does)
 //   out: "READY <sherpa-onnx version>" once, then "WAKE" each time a keyword is heard;
 //        "ERROR <why>" and exit 1 when it can't go on. sherpa-onnx's and ONNX Runtime's own messages go to stderr.
@@ -32,7 +33,14 @@
 int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     if (argc < 5) { printf("ERROR usage: wake <model dir> <sherpa-onnx version> <threshold> <keywords>\n"); return 2; }
-    void *h = dlopen("libsherpa-onnx-c-api.so", RTLD_NOW);
+    // by their full paths, so that it doesn't hang on LD_LIBRARY_PATH: ONNX Runtime first, which the other one needs
+    char lib[4096] = "libsherpa-onnx-c-api.so";
+    if (argc > 5) {
+        snprintf(lib, sizeof lib, "%s/libonnxruntime.so", argv[5]);
+        dlopen(lib, RTLD_NOW | RTLD_GLOBAL);
+        snprintf(lib, sizeof lib, "%s/libsherpa-onnx-c-api.so", argv[5]);
+    }
+    void *h = dlopen(lib, RTLD_NOW);
     if (!h) { printf("ERROR %s\n", dlerror()); return 1; }
     // the version first: the structs below must be the ones this program was built with, or it may crash
     SYM(SherpaOnnxGetVersionStr)

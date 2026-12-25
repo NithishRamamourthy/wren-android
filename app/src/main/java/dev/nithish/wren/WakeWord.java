@@ -266,6 +266,7 @@ final class WakeWord {
             n.other = othersRecord(audio, h);
             n.alsoLocked = Prefs.wakeLocked(app);
             n.unlockedOnly = Prefs.assistUnlockedOnly(app);
+            if (held() && !WakeRules.whileLocked(n.alsoLocked, n.unlockedOnly)) hold(false); // ("only when unlocked" came on)
         }
         rest = WakeRules.rest(n);
         if (rest == WakeRules.Rest.NONE) {
@@ -368,7 +369,7 @@ final class WakeWord {
             try {
                 File log = new File(app.getCacheDir(), "wake.log");
                 ProcessBuilder pb = new ProcessBuilder(app.getApplicationInfo().nativeLibraryDir + "/libwrenwake.so",
-                        dir(app).getAbsolutePath(), Parakeet.SHERPA, THRESHOLD, KEYWORDS).redirectError(log);
+                        dir(app).getAbsolutePath(), Parakeet.SHERPA, THRESHOLD, KEYWORDS, Parakeet.libDir(app).getAbsolutePath()).redirectError(log);
                 pb.environment().put("LD_LIBRARY_PATH", Parakeet.libDir(app).getAbsolutePath() + ":/system/lib64");
                 final Process p = pb.start();
                 helper = p;

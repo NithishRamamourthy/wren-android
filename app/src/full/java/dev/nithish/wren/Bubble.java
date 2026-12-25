@@ -170,6 +170,9 @@ final class Bubble extends Cards implements ChatHub.Listener {
             }
         }
         if (hub != null) hub.removeListener(this);
+        // (phone control switched off and on again has a new bubble: this one can't show a window any more)
+        if (liveUi != null) LiveTalk.removeUi(liveUi);
+        showWaves(false);
         if (thumbWatching != null) Browser.unwatch(thumbWatching, thumb);
         thumbWatching = null;
         backgroundPoll = null;
@@ -806,7 +809,8 @@ final class Bubble extends Cards implements ChatHub.Listener {
         liveBar.setVisibility(View.GONE);
         panel.addView(liveBar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
-        LiveTalk.addUi(new CodexLive.Ui() {
+        if (liveUi != null) LiveTalk.removeUi(liveUi); // (the panel is built again: a new look)
+        liveUi = new CodexLive.Ui() {
             @Override
             public void onLevel(float level) {
                 if (LiveTalk.on(sessions.current)) liveBar.level(level);
@@ -825,8 +829,11 @@ final class Bubble extends Cards implements ChatHub.Listener {
                 else paintLive(); // ended: the composer comes back at once
                 paintHands();
             }
-        });
+        };
+        LiveTalk.addUi(liveUi);
     }
+
+    private CodexLive.Ui liveUi;
 
     private LinearLayout composer;
     private VoiceBar voiceBar;
@@ -2184,7 +2191,12 @@ final class Bubble extends Cards implements ChatHub.Listener {
         p.gravity = Gravity.TOP | Gravity.START;
         p.x = Math.max(0, Math.min(screen().width() - w, loc[0] + face.getWidth() / 2 - w / 2));
         p.y = loc[1] + face.getHeight() + dp(8);
-        wm.addView(waves, p);
+        try {
+            wm.addView(waves, p);
+        } catch (RuntimeException e) { // (phone control is going: no window can come up any more)
+            waves = null;
+            return;
+        }
         root.removeCallbacks(wavesWatch);
         root.postDelayed(wavesWatch, 1500); // (the recognizer gets a moment to start)
     }

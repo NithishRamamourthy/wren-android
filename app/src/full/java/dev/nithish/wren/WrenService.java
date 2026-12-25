@@ -378,6 +378,7 @@ public class WrenService extends ScreenService {
 
     @Override
     void disconnected() {
+        HandsFree.end(null); // (it hears through this service)
         WrenCore.get().disconnected(this);
         WakeWord.sync(this); // (it needs this service)
     }
