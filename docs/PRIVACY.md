@@ -1,12 +1,12 @@
 # Wren privacy policy
 
-*Last updated: 22 December 2026*
+*Last updated: 25 December 2026*
 
-Wren is an open-source Android app (Apache 2.0) by Hamdi Ghorbel. It lets an AI agent of your choice (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot, Pi, Mistral Vibe, Muse Code or Hermes) use your phone's apps for you. This policy is for the Wren app from GitHub and F-Droid (`dev.nithish.wren`). It explains what data Wren handles. The source code is public at https://github.com/ghorbelhamdi/buddy-android, so every statement here can be checked.
+Wren is an Android app by Nithish Ramamourthy, built on Buddy by Hamdi Ghorbel (Apache 2.0), whose privacy policy this is adapted from. It lets an AI agent of your choice (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot, Pi, Mistral Vibe, Muse Code or Hermes) use your phone's apps for you. This page explains what data Wren (`dev.nithish.wren`) handles, and the code in this repository shows it.
 
 ## Wren has no servers
 
-Wren doesn't run any servers or analytics. It doesn't collect, store, sell or share your data with us or with advertisers, and it shows no ads.
+Wren doesn't run any servers or analytics. It doesn't collect, store, sell or share your data with its makers or with advertisers, and it shows no ads.
 
 ## Accessibility service
 
@@ -44,7 +44,7 @@ The agent runs inside the app and talks directly to its own provider. What you t
 - **Pi:** the provider you connect to it (for example Anthropic, OpenAI or GitHub), under that account or API key. See that provider's policy, and https://pi.dev
 - **Mistral Vibe:** Mistral AI, under your Mistral account or key. See https://legal.mistral.ai/terms/privacy-policy
 - **Muse Code:** Meta, under your Meta account or key. See https://www.facebook.com/privacy/policy
-- **Hermes:** the provider you connect to it (ChatGPT, Claude or a service you added), under that account or key. See that provider's policy.
+- **Hermes:** the provider you connect to it (ChatGPT or a service you added), under that account or key. See that provider's policy.
 
 You sign in with these services yourself; Wren never sees your passwords. Their own privacy policies apply to what they receive. A service or model server you add yourself gets the same data in place of the agent's own.
 
@@ -70,7 +70,7 @@ Your chats, settings, sign-ins and the agent's files are stored only in Wren's p
 
 ## Downloads
 
-To set up an agent, Wren downloads a small Linux system from Alpine Linux (dl-cdn.alpinelinux.org) and the agent from its official source (Anthropic, OpenAI, Google, xAI, Meta, GitHub, PyPI or npm); for Antigravity also a system library from Debian (deb.debian.org or snapshot.debian.org). When you download a model on this phone or Parakeet for voice input, Wren fetches it from Hugging Face (huggingface.co) and the program that runs it from GitHub (llama.cpp's or sherpa-onnx's release). These downloads don't include any of your personal data. The version of Wren from GitHub also asks GitHub (api.github.com) about once a day whether a newer version is out; F-Droid updates its version itself. About once a day, on a network that isn't metered, Wren also asks npm (registry.npmjs.org) and GitHub (github.com) for the newest version of some of the agents you installed, to tell you about updates. They see your IP address and which agent is asked about.
+To set up an agent, Wren downloads a small Linux system from Alpine Linux (dl-cdn.alpinelinux.org) and the agent from its official source (Anthropic, OpenAI, Google, xAI, Meta, GitHub, PyPI or npm); for Antigravity also a system library from Debian (deb.debian.org or snapshot.debian.org). When you download a model on this phone or Parakeet for voice input, Wren fetches it from Hugging Face (huggingface.co) and the program that runs it from GitHub (llama.cpp's or sherpa-onnx's release). These downloads don't include any of your personal data. Wren also asks GitHub (api.github.com) about once a day whether a newer version is out, through your own GitHub sign-in when its repository is private. About once a day, on a network that isn't metered, Wren also asks npm (registry.npmjs.org) and GitHub (github.com) for the newest version of some of the agents you installed, to tell you about updates. They see your IP address and which agent is asked about.
 
 ## Permissions
 
@@ -85,7 +85,7 @@ Every permission Wren asks for, why, and what happens without it:
 - **Keep awake (`WAKE_LOCK`):** while a notification rule's or a scheduled task's run works, so it can finish with the screen off.
 - **Battery optimization exemption (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`):** lets the setup screen ask Android not to stop Wren in the background. If you say no, Android may stop it, and rules or scheduled tasks may run late or not at all.
 - **Exact alarms and start at boot (`SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`):** scheduled tasks run on time, and are set again after a restart. Without exact alarms they run a few minutes late.
-- **Install apps (`REQUEST_INSTALL_PACKAGES`, GitHub version only):** installing a Wren update when you tap Update, and an app an agent built when you ask it to. Android's installer asks you each time. Without it, you install those yourself.
+- **Install apps (`REQUEST_INSTALL_PACKAGES`):** installing a Wren update when you tap Update, and an app an agent built when you ask it to. Android's installer asks you each time. Without it, you install those yourself.
 - **Location (`ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`):** the location tool, described above, and starting a scheduled task on a Wi-Fi network you name, as Android shows network names only with it. Never in the background for agents. Without it, neither works.
 - **Calendar (`READ_CALENDAR`):** reading your events when an agent needs them. Without it, agents can't.
 - **Bluetooth (`BLUETOOTH_CONNECT`, and `BLUETOOTH` up to Android 11):** starting a scheduled task when a device you pick connects.
@@ -102,4 +102,4 @@ Wren is not directed at children under 13.
 
 ## Changes and contact
 
-Changes to this policy are published in this file, with their history in the repository. Questions: open an issue at https://github.com/ghorbelhamdi/buddy-android/issues or email duoboard.support@gmail.com.
+Changes to this policy are published in this file, with their history in the repository. Questions: open an issue at https://github.com/NithishRamamourthy/wren-android/issues.

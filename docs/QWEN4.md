@@ -9,7 +9,7 @@ Wren can run **Qwen4 35B-A3B** on the phone itself. Nothing you type or show it 
 | **Phone** | Tested on a Snapdragon 8 Gen 3 with 16 GB of memory only. Others can try it: Wren says so before the download |
 | **Storage** | 31 GB, and half a GB to spare |
 | **Memory** | About 6 GB while it runs |
-| **Wren** | 2.9.0 or newer from [GitHub](https://github.com/ghorbelhamdi/buddy-android/releases/latest). F-Droid's version comes without Qwen4 |
+| **Wren** | 0.2.0 or newer |
 | **OpenCode** | Installed in Wren: it's the agent that works with on-phone models. Its free install is in Settings → Agents and models |
 
 ## Set it up
@@ -60,8 +60,8 @@ On the phone above, it reads about 55 tokens a second (58 at best) and writes 9 
 
 To remove it, tap **Remove** on its card in Models on this phone. A download that was stopped has its own button there.
 
-**Tried it on another phone?** [Tell us how it went](https://github.com/ghorbelhamdi/buddy-android/issues/new), with the phone, its chip and memory, and the speed the card showed. It helps whether it worked or not.
+**Tried it on another phone?** [Write down how it went](https://github.com/NithishRamamourthy/wren-android/issues/new), with the phone, its chip and memory, and the speed the card showed. It helps whether it worked or not.
 
 ## How it works
 
-Qwen4 35B-A3B is made of many small parts ("experts"), and each word needs only a few of them. [Buddy Engine](https://github.com/ghorbelhamdi/buddy-engine) runs the rest of the model on the phone's GPU, keeps the most used experts in memory and reads the others from storage as they're needed. That's how a 31 GB model runs in about 6 GB. It's open source, and can be used without Wren.
+Qwen4 35B-A3B is made of many small parts ("experts"), and each word needs only a few of them. [Buddy Engine](https://github.com/ghorbelhamdi/buddy-engine), by Hamdi Ghorbel, runs the rest of the model on the phone's GPU, keeps the most used experts in memory and reads the others from storage as they're needed. That's how a 31 GB model runs in about 6 GB. It's open source, and can be used without Wren. The speeds on this page are Buddy's own measurements; nobody has measured them in Wren yet.
