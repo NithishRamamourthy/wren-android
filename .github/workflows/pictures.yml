@@ -17,7 +17,13 @@ jobs:
         run: |
           gh run download 51762357674 -n smoke -D smoke
           mkdir out; cd smoke
-          for f in *.png; do convert "$f" -resize 460x -quality 80 "../out/${f%.png}.jpg"; done
+          python3 -m pip install -q --break-system-packages pillow
+          python3 -c '
+          import glob
+          from PIL import Image
+          for f in glob.glob("*.png"):
+              m = Image.open(f).convert("RGB"); m.thumbnail((460, 1100)); m.save("../out/" + f[:-4] + ".jpg", quality=80)
+          '
           cd ../out; ls
           git init -q; git checkout -q -b readme-pictures-out; git add .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures to look at [skip ci]"
