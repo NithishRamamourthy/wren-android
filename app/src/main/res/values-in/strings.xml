@@ -740,10 +740,6 @@
     <string name="signin_with_chatgpt">Login dengan ChatGPT</string>
     <string name="signin_with_google">Login dengan Google</string>
     <string name="signin_with_grok">Login dengan Grok</string>
-    <string name="signin_token">Gunakan token</string>
-    <string name="signin_token_title">Token Claude Code</string>
-    <string name="signin_token_info">Tempel token yang ditampilkan “claude setup-token” di komputer; awalannya sk-ant-oat. Token ini cukup untuk chat. Input suara dan Remote Control memerlukan login penuh.</string>
-    <string name="signin_token_wrong">Itu bukan token Claude Code. Kunci API (sk-ant-api…) dimasukkan di Setelan → Agen dan model → Tambah koneksi.</string>
     <string name="signin_token_on">Sudah login dengan token: cukup untuk chat. Input suara dan Remote Control memerlukan login penuh.</string>
     <!-- Button (Claude) and the title of the screen it opens: get a link to sign in from another phone or computer. -->
     <string name="signin_other_device">Login di perangkat lain</string>
@@ -757,7 +753,7 @@
     <string name="signin_starting">Memulai login…</string>
     <string name="signin_approve_title">Setujui di browser Anda</string>
     <!-- "Authorize" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_approve_claude">Ketuk Authorize di halaman Claude. Wren akan mengambil kodenya dan kembali dengan sendirinya.</string>
+    <string name="signin_approve_claude">Ketuk Authorize di halaman Claude, lalu Copy Code, dan kembali ke Wren: Wren mengambil kodenya dari papan klip.</string>
     <string name="signin_approve_codex">Login dan izinkan Codex. Lalu kembali ke Wren; prosesnya selesai dengan sendirinya.</string>
     <string name="signin_approve_agy">Login dan izinkan Antigravity. Wren akan mengambil kode yang muncul di halaman dan kembali dengan sendirinya. Jika prosesnya lebih dari satu menit, mulai ulang login.</string>
     <string name="signin_approve_grok">Pastikan halaman menampilkan %1$s, lalu konfirmasi dan login. Wren akan kembali dengan sendirinya.</string>
@@ -796,7 +792,7 @@
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Tempel kode secara manual</string>
     <!-- "Copy Code" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_paste_help">Jika Wren tidak kembali dengan sendirinya: ketuk Copy Code di halaman Claude, lalu tempel di sini.</string>
+    <string name="signin_paste_help">Jika Wren tidak mengambil kodenya dari papan klip, tempel di sini.</string>
     <string name="signin_paste_help_agy">Jika Wren tidak kembali dengan sendirinya: ketuk “Copy to Clipboard” di halaman Antigravity, lalu tempel kodenya di sini.</string>
     <!-- Hint inside the empty text box for the code. Lowercase in English. -->
     <string name="signin_code_hint">kode</string>
@@ -2269,20 +2265,20 @@
     <string name="models_default_copilot">Model default Copilot</string>
     <string name="setup_step_install_copilot">Wren mendownload Linux kecil miliknya sendiri dan %1$s dari GitHub (sekitar 230 MB dengan Node.js).</string>
     <string name="setup_step_signin_copilot">Dengan akun GitHub Anda. Wren menampilkan kode untuk dimasukkan di halaman GitHub, lalu menyelesaikannya dengan sendirinya.</string>
-    <string name="onboarding_brain_pi">Menggunakan paket Claude, ChatGPT, atau GitHub Copilot Anda, atau kunci API, yang Anda hubungkan di layar Pi sendiri.</string>
+    <string name="onboarding_brain_pi">Menggunakan paket ChatGPT, atau GitHub Copilot Anda, atau kunci API, yang Anda hubungkan di layar Pi sendiri.</string>
     <string name="onboarding_agent_sign_in_pi">Hubungkan penyedia di layar Pi sendiri: ketik /login di sana dan pilih paket Anda atau kunci API.</string>
     <string name="onboarding_agent_download_pi">Mendownload sekitar 80 MB, cukup sekali (Linux Wren, Node.js, dan Pi).</string>
-    <string name="signin_install_sub_pi">Menjalankan Pi di dalam Wren dengan penyedia yang Anda hubungkan: paket Claude, ChatGPT, atau GitHub Copilot Anda, atau kunci API.</string>
+    <string name="signin_install_sub_pi">Menjalankan Pi di dalam Wren dengan penyedia yang Anda hubungkan: paket ChatGPT, atau GitHub Copilot Anda, atau kunci API.</string>
     <string name="signin_install_size_pi">Mendownload sekitar 80 MB, cukup sekali: Linux Wren, Node.js, dan Pi. Gunakan Wi-Fi jika bisa.</string>
     <string name="signin_pi_ready">Pi siap</string>
     <string name="signin_pi_connected">Terhubung: %1$s. Pilih model per chat lewat tombol model di bagian atas chat.</string>
     <string name="signin_pi_connect_title">Hubungkan penyedia</string>
-    <string name="signin_pi_connect_text">Pi tidak punya model sendiri. Hubungkan paket Claude, ChatGPT, atau GitHub Copilot Anda, atau kunci API, dan Pi akan memakainya.</string>
-    <string name="signin_pi_connect_note">Masuk di sini dengan paket Claude, ChatGPT, atau GitHub Copilot Anda. Untuk penyedia lain atau kunci API, layar Pi terbuka: ketik %1$s di sana. %2$s di sana menghapus satu.</string>
+    <string name="signin_pi_connect_text">Pi tidak punya model sendiri. Hubungkan paket ChatGPT, atau GitHub Copilot Anda, atau kunci API, dan Pi akan memakainya.</string>
+    <string name="signin_pi_connect_note">Masuk di sini dengan paket ChatGPT, atau GitHub Copilot Anda. Untuk penyedia lain atau kunci API, layar Pi terbuka: ketik %1$s di sana. %2$s di sana menghapus satu.</string>
     <string name="account_tagline_pi">Menggunakan paket atau kunci API yang Anda hubungkan</string>
     <string name="models_default_pi">Model default Pi</string>
     <string name="setup_step_install_pi">Wren mendownload Linux kecil miliknya sendiri dan %1$s (sekitar 80 MB dengan Node.js).</string>
-    <string name="setup_step_signin_pi">Hubungkan penyedia di layar Pi sendiri (/login di sana): paket Claude, ChatGPT, atau GitHub Copilot Anda, atau kunci API.</string>
+    <string name="setup_step_signin_pi">Hubungkan penyedia di layar Pi sendiri (/login di sana): paket ChatGPT, atau GitHub Copilot Anda, atau kunci API.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">Agen mana yang bekerja untuk Anda, dan berjalan di atas apa.</string>
@@ -2349,7 +2345,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">Masuk dengan GitHub</string>
     <string name="conn_pi">Paket Anda, di Pi</string>
-    <string name="conn_pi_sub">Claude, ChatGPT, atau Copilot: masuk dari layar Pi sendiri</string>
+    <string name="conn_pi_sub">ChatGPT, atau Copilot: masuk dari layar Pi sendiri</string>
     <string name="conn_mistral_account">Akun Mistral</string>
     <string name="conn_meta_account">Akun Meta</string>
     <string name="conn_pi_connected">Terhubung: %1$s</string>
@@ -2955,20 +2951,20 @@
     <string name="voice_bar_too_long">Dijeda setelah %1$d menit. Ketuk Lanjutkan untuk meneruskan.</string>
     <string name="account_tagline_hermes">Menggunakan paket atau kunci API yang Anda hubungkan</string>
     <string name="models_default_hermes">Model default Hermes</string>
-    <string name="setup_step_signin_hermes">Masuk dengan paket ChatGPT atau Claude Anda, atau hubungkan penyedia lain atau kunci API.</string>
+    <string name="setup_step_signin_hermes">Masuk dengan paket ChatGPT Anda, atau hubungkan penyedia lain atau kunci API.</string>
     <string name="setup_step_install_hermes">Wren mendownload Linux kecilnya sendiri dan %1$s (sekitar 210 MB dengan Python).</string>
-    <string name="onboarding_brain_hermes">Menggunakan paket ChatGPT atau Claude Anda, atau kunci API. Ia mengingat apa yang dipelajarinya dan membuat skill sendiri.</string>
-    <string name="onboarding_agent_sign_in_hermes">Masuk dengan paket ChatGPT atau Claude Anda, atau hubungkan penyedia lain atau kunci API.</string>
+    <string name="onboarding_brain_hermes">Menggunakan paket ChatGPT Anda, atau kunci API. Ia mengingat apa yang dipelajarinya dan membuat skill sendiri.</string>
+    <string name="onboarding_agent_sign_in_hermes">Masuk dengan paket ChatGPT Anda, atau hubungkan penyedia lain atau kunci API.</string>
     <string name="onboarding_agent_download_hermes">Mendownload sekitar 210 MB, cukup sekali (Linux Wren, Python, dan Hermes).</string>
-    <string name="signin_install_sub_hermes">Menjalankan Hermes di dalam Wren dengan penyedia yang Anda hubungkan: paket ChatGPT atau Claude Anda, atau kunci API.</string>
+    <string name="signin_install_sub_hermes">Menjalankan Hermes di dalam Wren dengan penyedia yang Anda hubungkan: paket ChatGPT Anda, atau kunci API.</string>
     <string name="signin_install_size_hermes">Mendownload sekitar 210 MB, cukup sekali: Linux Wren, Python, dan Hermes. Setelah diinstal, ukurannya sekitar 450 MB, dan penginstalan memakan waktu beberapa menit. Gunakan Wi-Fi jika bisa.</string>
     <string name="signin_hermes_ready">Hermes siap</string>
-    <string name="signin_hermes_connect_text">Hermes tidak punya model sendiri. Masuk dengan paket ChatGPT atau Claude Anda, atau hubungkan kunci API atau penyedia lain, dan Hermes akan menggunakannya.</string>
+    <string name="signin_hermes_connect_text">Hermes tidak punya model sendiri. Masuk dengan paket ChatGPT Anda, atau hubungkan kunci API atau penyedia lain, dan Hermes akan menggunakannya.</string>
     <string name="signin_hermes_other">Penyedia lain (penyiapan Hermes sendiri)</string>
     <string name="signin_hermes_sign_out_text">Hermes keluar dari semua penyedia yang terhubung di dalamnya, dan kunci API mereka dihapus darinya. Memori, skill, dan chatnya tetap ada, begitu juga layanan yang disimpan di Wren.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT dengan kode, di perangkat apa pun</string>
     <string name="conn_hermes">Paket Anda, di Hermes</string>
-    <string name="conn_hermes_sub">ChatGPT, Claude, atau penyedia lain yang didukung Hermes</string>
+    <string name="conn_hermes_sub">ChatGPT, atau penyedia lain yang didukung Hermes</string>
     <string name="work_read">Membaca %1$s</string>
     <string name="work_searched">Mencari \"%1$s\"</string>
     <string name="work_listing">Melihat isi %1$s</string>

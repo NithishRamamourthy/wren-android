@@ -12,7 +12,6 @@ import org.json.JSONObject;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.regex.Pattern;
 
 /**
  * The phone's screen as the core sees it: what reads and uses it for the agents, and what shows Wren over other apps.
@@ -243,19 +242,7 @@ interface ScreenLayer extends ToolProvider {
     }
 
     /**
-     * Looks on the screen for text like p (the code a sign-in page shows) for up to 10 minutes and hands the first to
-     * found. False: it can't look, so the user types the code.
-     */
-    default boolean watchForCode(Pattern p, Consumer<String> found) {
-        return false;
-    }
-
-    default void stopCodeWatch() {
-    }
-
-    /**
-     * As watchForCode, for the agent whose sign-in waits for its code (Account.waiting): the code goes to that account
-     * by itself, and its sign-in screen comes back to the front. False: it can't look, so the user pastes the code.
+     * Looks on the screen for the code Antigravity's sign-in page shows, for up to 10 minutes: it goes to Antigravity by itself, and its sign-in screen comes back to the front. False: it can't look, so the user pastes the code.
      */
     default boolean watchForLoginCode() {
         return false;

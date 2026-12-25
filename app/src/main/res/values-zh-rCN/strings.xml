@@ -740,10 +740,6 @@
     <string name="signin_with_chatgpt">使用 ChatGPT 登录</string>
     <string name="signin_with_google">使用 Google 登录</string>
     <string name="signin_with_grok">使用 Grok 登录</string>
-    <string name="signin_token">使用令牌</string>
-    <string name="signin_token_title">Claude Code 令牌</string>
-    <string name="signin_token_info">粘贴在电脑上运行“claude setup-token”后显示的令牌，它以 sk-ant-oat 开头。令牌可用于对话。语音输入和远程控制需要完整登录。</string>
-    <string name="signin_token_wrong">这不是 Claude Code 令牌。API 密钥（sk-ant-api…）请在“设置 → 智能体与模型 → 添加连接”中添加。</string>
     <string name="signin_token_on">已使用令牌登录：可用于对话。语音输入和远程控制需要完整登录。</string>
     <!-- Button (Claude) and the title of the screen it opens: get a link to sign in from another phone or computer. -->
     <string name="signin_other_device">在其他设备上登录</string>
@@ -757,7 +753,7 @@
     <string name="signin_starting">正在开始登录…</string>
     <string name="signin_approve_title">在浏览器中授权</string>
     <!-- "Authorize" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_approve_claude">在 Claude 页面上点按“Authorize”（授权）。Wren 会自动获取代码并返回。</string>
+    <string name="signin_approve_claude">在 Claude 页面上点按“Authorize”（授权），再点按“Copy Code”（复制代码），然后返回 Wren，它会从剪贴板获取代码。</string>
     <string name="signin_approve_codex">登录并允许 Codex 访问，然后返回 Wren，它会自动完成。</string>
     <string name="signin_approve_agy">登录并允许 Antigravity 访问。Wren 会自动获取页面上显示的代码并返回。如果超过 1 分钟，请重新开始登录。</string>
     <string name="signin_approve_grok">确认页面上显示的是 %1$s，然后确认并登录。Wren 会自动返回。</string>
@@ -796,7 +792,7 @@
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">改为粘贴代码</string>
     <!-- "Copy Code" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_paste_help">如果 Wren 没有自动返回：请在 Claude 页面上点按“Copy Code”（复制代码），然后粘贴到这里。</string>
+    <string name="signin_paste_help">如果 Wren 没有从剪贴板获取代码，请将代码粘贴到这里。</string>
     <string name="signin_paste_help_agy">如果 Wren 没有自动返回：请在 Antigravity 页面上点按“Copy to Clipboard”（复制到剪贴板），然后将代码粘贴到这里。</string>
     <!-- Hint inside the empty text box for the code. Lowercase in English. -->
     <string name="signin_code_hint">代码</string>
@@ -2268,20 +2264,20 @@
     <string name="models_default_copilot">Copilot 的默认模型</string>
     <string name="setup_step_install_copilot">Wren 会下载自带的小型 Linux 和来自 GitHub 的 %1$s（含 Node.js 约 230 MB）。</string>
     <string name="setup_step_signin_copilot">使用你的 GitHub 账号。Wren 会显示一个代码供你在 GitHub 页面上输入，之后自动完成。</string>
-    <string name="onboarding_brain_pi">使用你在 Pi 自己的界面中连接的 Claude、ChatGPT 或 GitHub Copilot 套餐，或 API 密钥。</string>
+    <string name="onboarding_brain_pi">使用你在 Pi 自己的界面中连接的 ChatGPT 或 GitHub Copilot 套餐，或 API 密钥。</string>
     <string name="onboarding_agent_sign_in_pi">在 Pi 自己的界面中连接提供商：在那里输入 /login，然后选择你的套餐或 API 密钥。</string>
     <string name="onboarding_agent_download_pi">需一次性下载约 80 MB（Wren 的 Linux、Node.js 和 Pi）。</string>
-    <string name="signin_install_sub_pi">在 Wren 中通过你连接的提供商运行 Pi：你的 Claude、ChatGPT 或 GitHub Copilot 套餐，或 API 密钥。</string>
+    <string name="signin_install_sub_pi">在 Wren 中通过你连接的提供商运行 Pi：你的 ChatGPT 或 GitHub Copilot 套餐，或 API 密钥。</string>
     <string name="signin_install_size_pi">需一次性下载约 80 MB：Wren 的 Linux、Node.js 和 Pi。建议使用 WLAN。</string>
     <string name="signin_pi_ready">Pi 已就绪</string>
     <string name="signin_pi_connected">已连接：%1$s。可通过对话顶部的模型按钮为每个对话选择模型。</string>
     <string name="signin_pi_connect_title">连接提供商</string>
-    <string name="signin_pi_connect_text">Pi 没有自己的模型。连接你的 Claude、ChatGPT 或 GitHub Copilot 套餐，或 API 密钥，Pi 就会使用它。</string>
-    <string name="signin_pi_connect_note">在这里登录你的 Claude、ChatGPT 或 GitHub Copilot 套餐。其他提供商或 API 密钥会打开 Pi 自己的界面：在那里输入 %1$s。在那里输入 %2$s 可移除。</string>
+    <string name="signin_pi_connect_text">Pi 没有自己的模型。连接你的 ChatGPT 或 GitHub Copilot 套餐，或 API 密钥，Pi 就会使用它。</string>
+    <string name="signin_pi_connect_note">在这里登录你的 ChatGPT 或 GitHub Copilot 套餐。其他提供商或 API 密钥会打开 Pi 自己的界面：在那里输入 %1$s。在那里输入 %2$s 可移除。</string>
     <string name="account_tagline_pi">使用你连接的套餐或 API 密钥</string>
     <string name="models_default_pi">Pi 的默认模型</string>
     <string name="setup_step_install_pi">Wren 会下载自带的小型 Linux 和 %1$s（含 Node.js 约 80 MB）。</string>
-    <string name="setup_step_signin_pi">在 Pi 自己的界面中连接提供商（在那里输入 /login）：你的 Claude、ChatGPT 或 GitHub Copilot 套餐，或 API 密钥。</string>
+    <string name="setup_step_signin_pi">在 Pi 自己的界面中连接提供商（在那里输入 /login）：你的 ChatGPT 或 GitHub Copilot 套餐，或 API 密钥。</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">哪个智能体为你工作，以及它靠什么运行。</string>
@@ -2348,7 +2344,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">使用 GitHub 登录</string>
     <string name="conn_pi">你的套餐，在 Pi 中</string>
-    <string name="conn_pi_sub">Claude、ChatGPT 或 Copilot：在 Pi 自己的界面中登录</string>
+    <string name="conn_pi_sub">ChatGPT 或 Copilot：在 Pi 自己的界面中登录</string>
     <string name="conn_mistral_account">Mistral 账号</string>
     <string name="conn_meta_account">Meta 账号</string>
     <string name="conn_pi_connected">已连接：%1$s</string>
@@ -2954,20 +2950,20 @@
     <string name="voice_bar_too_long">已在 %1$d 分钟后暂停。点按“继续”可接着听写。</string>
     <string name="account_tagline_hermes">使用你连接的套餐或 API 密钥</string>
     <string name="models_default_hermes">Hermes 的默认模型</string>
-    <string name="setup_step_signin_hermes">用你的 ChatGPT 或 Claude 套餐登录，或连接其他提供商或 API 密钥。</string>
+    <string name="setup_step_signin_hermes">用你的 ChatGPT 套餐登录，或连接其他提供商或 API 密钥。</string>
     <string name="setup_step_install_hermes">Wren 会下载它自己的小型 Linux 和 %1$s（含 Python 约 210 MB）。</string>
-    <string name="onboarding_brain_hermes">使用你的 ChatGPT 或 Claude 套餐，或 API 密钥。它会记住学到的东西，并自己创建技能。</string>
-    <string name="onboarding_agent_sign_in_hermes">用你的 ChatGPT 或 Claude 套餐登录，或连接其他提供商或 API 密钥。</string>
+    <string name="onboarding_brain_hermes">使用你的 ChatGPT 套餐，或 API 密钥。它会记住学到的东西，并自己创建技能。</string>
+    <string name="onboarding_agent_sign_in_hermes">用你的 ChatGPT 套餐登录，或连接其他提供商或 API 密钥。</string>
     <string name="onboarding_agent_download_hermes">一次性下载约 210 MB（Wren 的 Linux、Python 和 Hermes）。</string>
-    <string name="signin_install_sub_hermes">在 Wren 中用你连接的提供商运行 Hermes：你的 ChatGPT 或 Claude 套餐，或 API 密钥。</string>
+    <string name="signin_install_sub_hermes">在 Wren 中用你连接的提供商运行 Hermes：你的 ChatGPT 套餐，或 API 密钥。</string>
     <string name="signin_install_size_hermes">一次性下载约 210 MB：Wren 的 Linux、Python 和 Hermes。安装后约占 450 MB，安装需要几分钟。尽量使用 Wi-Fi。</string>
     <string name="signin_hermes_ready">Hermes 已就绪</string>
-    <string name="signin_hermes_connect_text">Hermes 没有自己的模型。用你的 ChatGPT 或 Claude 套餐登录，或连接 API 密钥或其他提供商，Hermes 就会使用它。</string>
+    <string name="signin_hermes_connect_text">Hermes 没有自己的模型。用你的 ChatGPT 套餐登录，或连接 API 密钥或其他提供商，Hermes 就会使用它。</string>
     <string name="signin_hermes_other">其他提供商（Hermes 自己的设置）</string>
     <string name="signin_hermes_sign_out_text">Hermes 会退出其中连接的所有提供商，并删除其中的 API 密钥。它的记忆、技能和聊天会保留，Wren 中保存的服务也会保留。</string>
     <string name="signin_hermes_chatgpt_code">用验证码登录 ChatGPT，任何设备都可以</string>
     <string name="conn_hermes">你的套餐，在 Hermes 中</string>
-    <string name="conn_hermes_sub">ChatGPT、Claude 或 Hermes 支持的其他提供商</string>
+    <string name="conn_hermes_sub">ChatGPT 或 Hermes 支持的其他提供商</string>
     <string name="work_read">读取了 %1$s</string>
     <string name="work_searched">搜索了“%1$s”</string>
     <string name="work_listing">正在查看 %1$s</string>

@@ -177,19 +177,18 @@ final class Account {
         return "vibe".equals(agent);
     }
 
-    /** Hermes's sign-in under way: "claude" or "chatgpt" (its page opens here and comes back by itself). */
-    volatile String hermesVia = "chatgpt";
-
-    /** Signs Hermes in to a plan: "claude" or "chatgpt"; code: ChatGPT with a code for any device, not the page here. */
-    void startHermesLogin(Context c, String plan, boolean code) {
+    /** Signs Hermes in to a ChatGPT plan; code: with a code for any device, not the page here. */
+    void startHermesLogin(Context c, boolean code) {
         if (busy() || login != null) return;
-        hermesVia = plan;
         startLogin(c, code);
     }
 
-    /** Signing in to Claude: Claude Code's own sign-in, or Hermes's. The page ends with a code to bring back. */
+    /**
+     * Signing in to Claude: only ever Claude Code's own sign-in, in the program Anthropic publishes. Anthropic doesn't let
+     * other programs use a Claude plan, so Wren offers it for no other agent. The page ends with a code to bring back.
+     */
     boolean toClaude() {
-        return claude() || hermes() && "claude".equals(hermesVia);
+        return claude();
     }
 
     boolean hermes() {
@@ -476,7 +475,7 @@ final class Account {
                     }
                     JSONObject j = new JSONObject(out.substring(from, to + 1));
                     // signed in = the plan, or a service saved in Wren that it can use (or both)
-                    // a token (in Claude Code's settings, see useToken) signs it in for chats only
+                    // a token (in Claude Code's settings, put there by the user in the terminal) signs it in for chats only
                     token = j.optBoolean("loggedIn") && "oauth_token".equals(j.optString("authMethod"));
                     planIn = j.optBoolean("loggedIn") && !"api_key".equals(j.optString("authMethod")) && !token;
                     apiKey = !Providers.forAgent(agent).isEmpty();
@@ -1079,7 +1078,6 @@ final class Account {
                 version = email = plan = updateNote = updateOutput = updatedTo = "";
                 updateFailed = token = apiKey = viaGh = consoleIn = goIn = goWren = opencodeLoaded = opencode2 = false;
                 consoleLabel = piTypes = "";
-                if (hermes()) hermesVia = "chatgpt";
                 userCode = url = state = null;
                 main.post(() -> {
                     // (new chats would open on an agent that isn't there: they get the next one that is ready)
@@ -1620,9 +1618,9 @@ final class Account {
                         : opencode() ? Linux.builder(app, "opencode", "auth", "login", "opencode", "--method", "device", "--standalone")
                         : muse() ? Linux.builder(app, "/usr/bin/env", "MUSE_NO_AUTO_UPDATE=1", MUSE_BIN, "login")
                         : vibe() ? Linux.builder(app, "/root/bin/wren-vibe", "--wren-sign-in")
-                        // a ChatGPT account, with the same pages as Codex's, or a Claude one, with the same as Claude Code's
+                        // a ChatGPT account, with the same pages as Codex's
                         : hermes() ? Linux.builder(app, "/root/bin/wren-hermes", "--wren-sign-in",
-                                toClaude() ? "claude" : onOtherDevice ? "chatgpt-code" : "chatgpt")
+                                onOtherDevice ? "chatgpt-code" : "chatgpt")
                         : copilot() ? Linux.builder(app, "/bin/sh", "-c", COPILOT_PLAINTEXT + " exec " + COPILOT_BIN
                                 + " login --device-code")
                         : onOtherDevice ? Linux.builder(app, "codex", "login", "--device-auth")
@@ -1750,31 +1748,7 @@ final class Account {
         }
     }
 
-    /** Is this a token `claude setup-token` makes (they start "sk-ant-oat")? An API key isn't. */
-    static boolean looksLikeToken(String t) {
-        return t != null && t.matches("sk-ant-oat[0-9A-Za-z_-]{16,}");
-    }
-
     private static final String CLAUDE_SETTINGS = "f=$HOME/.claude/settings.json; mkdir -p $HOME/.claude; [ -s $f ] || echo '{}' > $f; ";
-
-    /**
-     * Signs Claude Code in with a token from `claude setup-token` (issue #19): Claude Code reads it from the env part of
-     * its own settings file, in chats and in the terminal alike. It lives in Wren's Linux, as the full sign-in's
-     * credentials do.
-     */
-    void useToken(Context c, final String t) {
-        if (!claude() || !looksLikeToken(t)) return;
-        final Context app = c.getApplicationContext();
-        set(Step.CHECKING, "");
-        new Thread(() -> {
-            try {
-                Linux.exec(app, CLAUDE_SETTINGS + "jq --arg t '" + t + "' '.env.CLAUDE_CODE_OAUTH_TOKEN=$t' $f > $f.new"
-                        + " && mv $f.new $f && chmod 600 $f", 60);
-            } catch (Exception ignored) {
-            }
-            refresh(app);
-        }).start();
-    }
 
     /** Could this be an API key? One word of printable characters, long enough: what a paste of the whole key is. */
     static boolean looksLikeKey(String k) {

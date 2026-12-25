@@ -620,10 +620,6 @@
     <string name="signin_with_chatgpt">تسجيل الدخول باستخدام ChatGPT</string>
     <string name="signin_with_google">تسجيل الدخول باستخدام Google</string>
     <string name="signin_with_grok">تسجيل الدخول باستخدام Grok</string>
-    <string name="signin_token">استخدام رمز مميز</string>
-    <string name="signin_token_title">الرمز المميز لـ Claude Code</string>
-    <string name="signin_token_info">الصق الرمز المميز الذي يعرضه الأمر «claude setup-token» على الكمبيوتر؛ يبدأ بـ sk-ant-oat. يكفي للمحادثات. الإدخال الصوتي والتحكم عن بُعد يحتاجان إلى تسجيل الدخول الكامل.</string>
-    <string name="signin_token_wrong">هذا ليس رمزًا مميزًا لـ Claude Code. مفتاح API (sk-ant-api…) مكانه الإعدادات ← الوكلاء والنماذج ← إضافة اتصال.</string>
     <string name="signin_token_on">تم تسجيل الدخول برمز مميز: يكفي للمحادثات. الإدخال الصوتي والتحكم عن بُعد يحتاجان إلى تسجيل الدخول الكامل.</string>
     <string name="signin_other_device">تسجيل الدخول على جهاز آخر</string>
     <string name="signin_with_code">تسجيل الدخول باستخدام رمز</string>
@@ -632,7 +628,7 @@
     <string name="signin_sign_in">تسجيل الدخول</string>
     <string name="signin_starting">جارٍ بدء تسجيل الدخول…</string>
     <string name="signin_approve_title">وافِق في المتصفح</string>
-    <string name="signin_approve_claude">انقر على «Authorize» في صفحة Claude. سيأخذ Wren الرمز ويعود تلقائيًا.</string>
+    <string name="signin_approve_claude">انقر على «Authorize» في صفحة Claude، ثم على «Copy Code»، وارجع إلى Wren: سيأخذ الرمز من الحافظة.</string>
     <string name="signin_approve_codex">سجّل الدخول واسمح لـ Codex. ثم ارجع إلى Wren، وسيُكمل العملية تلقائيًا.</string>
     <string name="signin_approve_agy">سجّل الدخول واسمح لـ Antigravity. سيأخذ Wren الرمز الذي تعرضه الصفحة ويعود تلقائيًا. إذا استغرق الأمر أكثر من دقيقة، فابدأ تسجيل الدخول من جديد.</string>
     <string name="signin_approve_grok">تأكّد من أن الصفحة تعرض %1$s، ثم أكّد وسجّل الدخول. سيعود Wren تلقائيًا.</string>
@@ -660,7 +656,7 @@
 
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">لصق الرمز بدلًا من ذلك</string>
-    <string name="signin_paste_help">إذا لم يعُد Wren تلقائيًا: انقر على «Copy Code» في صفحة Claude، ثم الصق الرمز هنا.</string>
+    <string name="signin_paste_help">إذا لم يأخذ Wren الرمز من الحافظة، فالصقه هنا.</string>
     <string name="signin_paste_help_agy">إذا لم يعُد Wren تلقائيًا: انقر على «Copy to Clipboard» في صفحة Antigravity، ثم الصق الرمز هنا.</string>
     <string name="signin_code_hint">الرمز</string>
     <string name="signin_use_code">استخدام</string>
@@ -1983,20 +1979,20 @@
     <string name="models_default_copilot">النموذج الافتراضي في Copilot</string>
     <string name="setup_step_install_copilot">ينزّل Wren نظام Linux صغيرًا خاصًا به و%1$s من GitHub (نحو 230 ميغابايت مع Node.js).</string>
     <string name="setup_step_signin_copilot">باستخدام حسابك في GitHub. يعرض Wren رمزًا لتُدخله في صفحة GitHub، ثم يُكمل العملية تلقائيًا.</string>
-    <string name="onboarding_brain_pi">يستخدم اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API، تربطه في شاشة Pi نفسها.</string>
+    <string name="onboarding_brain_pi">يستخدم اشتراكك في ChatGPT أو GitHub Copilot، أو مفتاح API، تربطه في شاشة Pi نفسها.</string>
     <string name="onboarding_agent_sign_in_pi">اربط مزوّدًا في شاشة Pi نفسها: اكتب /login هناك واختر اشتراكك أو مفتاح API.</string>
     <string name="onboarding_agent_download_pi">يتم تنزيل نحو 80 ميغابايت مرة واحدة (نظام Linux في Wren وNode.js وPi).</string>
-    <string name="signin_install_sub_pi">يشغّل Pi داخل Wren عبر مزوّد تربطه به: اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API.</string>
+    <string name="signin_install_sub_pi">يشغّل Pi داخل Wren عبر مزوّد تربطه به: اشتراكك في ChatGPT أو GitHub Copilot، أو مفتاح API.</string>
     <string name="signin_install_size_pi">يتم تنزيل نحو 80 ميغابايت مرة واحدة: نظام Linux في Wren وNode.js وPi. استخدم شبكة Wi-Fi إن أمكن.</string>
     <string name="signin_pi_ready">أصبح Pi جاهزًا</string>
     <string name="signin_pi_connected">المزوّدون المرتبطون: %1$s. اختر نموذجًا لكل محادثة من زر النموذج.</string>
     <string name="signin_pi_connect_title">ربط مزوّد</string>
-    <string name="signin_pi_connect_text">ليس لدى Pi نماذج خاصة به. اربط اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API، وسيستخدمه Pi.</string>
-    <string name="signin_pi_connect_note">سجّل الدخول هنا إلى خطة Claude أو ChatGPT أو GitHub Copilot. لمزوّد آخر أو مفتاح API تُفتح شاشة Pi: اكتب %1$s هناك. ‏%2$s هناك يزيل واحداً.</string>
+    <string name="signin_pi_connect_text">ليس لدى Pi نماذج خاصة به. اربط اشتراكك في ChatGPT أو GitHub Copilot، أو مفتاح API، وسيستخدمه Pi.</string>
+    <string name="signin_pi_connect_note">سجّل الدخول هنا إلى خطة ChatGPT أو GitHub Copilot. لمزوّد آخر أو مفتاح API تُفتح شاشة Pi: اكتب %1$s هناك. ‏%2$s هناك يزيل واحداً.</string>
     <string name="account_tagline_pi">يستخدم اشتراكًا أو مفتاح API تربطه به</string>
     <string name="models_default_pi">النموذج الافتراضي في Pi</string>
     <string name="setup_step_install_pi">ينزّل Wren نظام Linux صغيرًا خاصًا به و%1$s (نحو 80 ميغابايت مع Node.js).</string>
-    <string name="setup_step_signin_pi">اربط مزوّدًا في شاشة Pi نفسها (/login هناك): اشتراكك في Claude أو ChatGPT أو GitHub Copilot، أو مفتاح API.</string>
+    <string name="setup_step_signin_pi">اربط مزوّدًا في شاشة Pi نفسها (/login هناك): اشتراكك في ChatGPT أو GitHub Copilot، أو مفتاح API.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">أي وكيل يعمل لصالحك، وعلى ماذا يعمل.</string>
@@ -2068,7 +2064,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">تسجيل الدخول باستخدام GitHub</string>
     <string name="conn_pi">اشتراكك، في Pi</string>
-    <string name="conn_pi_sub">Claude أو ChatGPT أو Copilot: سجّل الدخول من شاشة Pi نفسها</string>
+    <string name="conn_pi_sub">ChatGPT أو Copilot: سجّل الدخول من شاشة Pi نفسها</string>
     <string name="conn_mistral_account">حساب Mistral</string>
     <string name="conn_meta_account">حساب Meta</string>
     <string name="conn_pi_connected">المزوّدون المرتبطون: %1$s</string>
@@ -2729,20 +2725,20 @@
     <string name="voice_bar_too_long">توقف مؤقتًا بعد %1$d دقيقة. انقر على استئناف للمتابعة.</string>
     <string name="account_tagline_hermes">يستخدم اشتراكًا أو مفتاح API تربطه به</string>
     <string name="models_default_hermes">النموذج الافتراضي لـ Hermes</string>
-    <string name="setup_step_signin_hermes">سجّل الدخول باشتراك ChatGPT أو Claude، أو اربط مزوّدًا آخر أو مفتاح API.</string>
+    <string name="setup_step_signin_hermes">سجّل الدخول باشتراك ChatGPT، أو اربط مزوّدًا آخر أو مفتاح API.</string>
     <string name="setup_step_install_hermes">ينزّل Wren نظام Linux صغيرًا خاصًا به و%1$s (نحو 210 ميغابايت مع Python).</string>
-    <string name="onboarding_brain_hermes">يستخدم اشتراك ChatGPT أو Claude، أو مفتاح API. يتذكر ما يتعلمه ويصنع مهاراته الخاصة.</string>
-    <string name="onboarding_agent_sign_in_hermes">سجّل الدخول باشتراك ChatGPT أو Claude، أو اربط مزوّدًا آخر أو مفتاح API.</string>
+    <string name="onboarding_brain_hermes">يستخدم اشتراك ChatGPT، أو مفتاح API. يتذكر ما يتعلمه ويصنع مهاراته الخاصة.</string>
+    <string name="onboarding_agent_sign_in_hermes">سجّل الدخول باشتراك ChatGPT، أو اربط مزوّدًا آخر أو مفتاح API.</string>
     <string name="onboarding_agent_download_hermes">يتم تنزيل نحو 210 ميغابايت مرة واحدة (نظام Linux في Wren وPython وHermes).</string>
-    <string name="signin_install_sub_hermes">يشغّل Hermes داخل Wren مع مزوّد تربطه به: اشتراك ChatGPT أو Claude، أو مفتاح API.</string>
+    <string name="signin_install_sub_hermes">يشغّل Hermes داخل Wren مع مزوّد تربطه به: اشتراك ChatGPT، أو مفتاح API.</string>
     <string name="signin_install_size_hermes">يتم تنزيل نحو 210 ميغابايت مرة واحدة: نظام Linux في Wren وPython وHermes. ويشغل نحو 450 ميغابايت بعد التثبيت، ويستغرق التثبيت عدة دقائق. استخدم شبكة Wi-Fi إن أمكن.</string>
     <string name="signin_hermes_ready">Hermes جاهز</string>
-    <string name="signin_hermes_connect_text">ليس لدى Hermes نماذج خاصة به. سجّل الدخول باشتراك ChatGPT أو Claude، أو اربط مفتاح API أو مزوّدًا آخر، وسيستخدمه Hermes.</string>
+    <string name="signin_hermes_connect_text">ليس لدى Hermes نماذج خاصة به. سجّل الدخول باشتراك ChatGPT، أو اربط مفتاح API أو مزوّدًا آخر، وسيستخدمه Hermes.</string>
     <string name="signin_hermes_other">مزوّد آخر (إعداد Hermes نفسه)</string>
     <string name="signin_hermes_sign_out_text">يُسجَّل خروج Hermes من كل المزوّدين المرتبطين فيه، وتُزال مفاتيح API الخاصة بهم منه. تبقى ذاكرته ومهاراته ومحادثاته، وكذلك الخدمات المحفوظة في Wren.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT برمز، على أي جهاز</string>
     <string name="conn_hermes">اشتراكك، في Hermes</string>
-    <string name="conn_hermes_sub">ChatGPT أو Claude أو مزوّد آخر يعمل معه Hermes</string>
+    <string name="conn_hermes_sub">ChatGPT أو مزوّد آخر يعمل معه Hermes</string>
     <string name="work_read">قرأ %1$s</string>
     <string name="work_searched">بحث عن «%1$s»</string>
     <string name="work_listing">يتصفح %1$s</string>

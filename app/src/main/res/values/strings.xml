@@ -59,7 +59,7 @@
     <!-- Under "Copilot" (GitHub Copilot CLI) in the agent choice. GitHub, Copilot and Copilot Free stay as they are. -->
     <string name="onboarding_brain_copilot">Uses your GitHub Copilot plan (Copilot Free works too).</string>
     <!-- Under "Pi" (the Pi coding agent, pi.dev) in the agent choice. Pi, Claude, ChatGPT, GitHub Copilot stay as they are. -->
-    <string name="onboarding_brain_pi">Uses your Claude, ChatGPT or GitHub Copilot plan, or an API key, which you connect in Pi\'s own screen.</string>
+    <string name="onboarding_brain_pi">Uses your ChatGPT or GitHub Copilot plan, or an API key, which you connect in Pi\'s own screen.</string>
     <!-- The option that installs both Claude Code and Codex. -->
     <string name="onboarding_brain_both">Install both; pick per chat. Claude Code stays the default.</string>
     <!-- Small lowercase tag next to "Claude Code". Keep very short. -->
@@ -836,7 +836,7 @@
     <string name="signin_install_sub_agy">Runs Google\'s Antigravity CLI inside Wren on your Google account: its free plan, or Google AI Pro or Ultra.</string>
     <string name="signin_install_sub_grok">Runs xAI\'s Grok Build inside Wren on your Grok account (signing in with Google or X works).</string>
     <string name="signin_install_sub_copilot">Runs GitHub Copilot CLI inside Wren on your GitHub Copilot plan (Copilot Free works too).</string>
-    <string name="signin_install_sub_pi">Runs Pi inside Wren on a provider you connect: your Claude, ChatGPT or GitHub Copilot plan, or an API key.</string>
+    <string name="signin_install_sub_pi">Runs Pi inside Wren on a provider you connect: your ChatGPT or GitHub Copilot plan, or an API key.</string>
     <!-- "Wren's Linux" = the small Linux system Wren installs inside the app. -->
     <string name="signin_install_size_claude">Downloads about 370 MB once: Wren\'s Linux and Claude Code from Anthropic. Use Wi-Fi if you can.</string>
     <string name="signin_install_size_opencode">Downloads about 300 MB once: Wren\'s Linux, Node.js and OpenCode. Use Wi-Fi if you can.</string>
@@ -869,14 +869,6 @@
     <string name="signin_with_grok">Sign in with Grok</string>
     <string name="signin_with_github">Sign in with GitHub</string>
     <!-- Button (Claude) and the title of the screen it opens: get a link to sign in from another phone or computer. -->
-    <!-- Button on Claude Code's sign-in screen: sign in by pasting a token instead. Keep short. -->
-    <string name="signin_token">Use a token</string>
-    <!-- Title of its sheet. -->
-    <string name="signin_token_title">Claude Code token</string>
-    <!-- "claude setup-token" is a command and "sk-ant-oat" the start of the token: keep both as they are. -->
-    <string name="signin_token_info">Paste the token that “claude setup-token” prints on a computer; it starts with sk-ant-oat. It covers chats. Voice input and Remote Control need the full sign-in.</string>
-    <!-- Under the field when what was pasted isn't such a token. "Agents and models" and "Add a connection" are Wren's settings page and its button (settings_agents, agents_add). -->
-    <string name="signin_token_wrong">That\'s not a Claude Code token. An API key (sk-ant-api…) goes under Settings → Agents and models → Add a connection.</string>
     <!-- On the signed-in screen when it's a token. -->
     <string name="signin_token_on">Signed in with a token: it covers chats. Voice input and Remote Control need the full sign-in.</string>
     <string name="signin_other_device">Sign in on another device</string>
@@ -890,7 +882,7 @@
     <string name="signin_starting">Starting sign-in…</string>
     <string name="signin_approve_title">Approve in your browser</string>
     <!-- "Authorize" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_approve_claude">Tap Authorize on the Claude page. Wren picks up the code and comes back by itself.</string>
+    <string name="signin_approve_claude">Tap Authorize on the Claude page, then Copy Code, and come back to Wren: it takes the code from the clipboard.</string>
     <string name="signin_approve_codex">Sign in and allow Codex. Then come back to Wren; it finishes by itself.</string>
     <string name="signin_approve_agy">Sign in and allow Antigravity. Wren picks up the code the page shows and comes back by itself. If it takes over a minute, start again.</string>
     <!-- %1$s = the one-time code shown on Grok's sign-in page, e.g. "ABCD-1234". -->
@@ -931,7 +923,7 @@
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Paste the code instead</string>
     <!-- "Copy Code" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_paste_help">If Wren doesn\'t come back by itself: tap Copy Code on the Claude page, then paste it here.</string>
+    <string name="signin_paste_help">If Wren doesn\'t take the code from the clipboard, paste it here.</string>
     <string name="signin_paste_help_agy">If Wren doesn\'t come back by itself: tap Copy to Clipboard on the Antigravity page, then paste it here.</string>
     <!-- Hint inside the empty text box for the code. Lowercase in English. -->
     <string name="signin_code_hint">code</string>
@@ -975,9 +967,9 @@
     <!-- %1$s = the providers connected to Pi, e.g. "anthropic, github-copilot". -->
     <string name="signin_pi_connected">Connected: %1$s. Pick a model per chat with the model chip.</string>
     <string name="signin_pi_connect_title">Connect a provider</string>
-    <string name="signin_pi_connect_text">Pi has no models of its own. Connect your Claude, ChatGPT or GitHub Copilot plan, or an API key, and Pi uses it.</string>
+    <string name="signin_pi_connect_text">Pi has no models of its own. Connect your ChatGPT or GitHub Copilot plan, or an API key, and Pi uses it.</string>
     <!-- %1$s and %2$s are Pi's own commands (/login, /logout): keep them as they are. -->
-    <string name="signin_pi_connect_note">Sign in here to your Claude, ChatGPT or GitHub Copilot plan. For another provider or an API key, Pi’s own screen opens: type %1$s there. %2$s there removes one.</string>
+    <string name="signin_pi_connect_note">Sign in here to your ChatGPT or GitHub Copilot plan. For another provider or an API key, Pi’s own screen opens: type %1$s there. %2$s there removes one.</string>
     <!-- Button. -->
     <string name="signin_connect_provider">Connect a provider</string>
     <!-- Installed version. %1$s = agent name, %2$s = version number (e.g. "Claude Code 2.1.40."). -->
@@ -1155,7 +1147,7 @@
     <string name="setup_step_signin_codex">With your ChatGPT account. Your browser opens; approve there and Wren comes back by itself.</string>
     <string name="setup_step_signin_grok">With your Grok account. Your browser opens; confirm the code there and Wren comes back by itself.</string>
     <string name="setup_step_signin_copilot">With your GitHub account. Wren shows a code to enter on GitHub\'s page, then finishes by itself.</string>
-    <string name="setup_step_signin_pi">Connect a provider in Pi\'s own screen (/login there): your Claude, ChatGPT or GitHub Copilot plan, or an API key.</string>
+    <string name="setup_step_signin_pi">Connect a provider in Pi\'s own screen (/login there): your ChatGPT or GitHub Copilot plan, or an API key.</string>
     <!-- Button (verb). -->
     <string name="setup_sign_in">Sign in</string>
     <string name="setup_step_background_title">Let Wren run in the background</string>
@@ -2675,7 +2667,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">Sign in with GitHub</string>
     <string name="conn_pi">Your plan, in Pi</string>
-    <string name="conn_pi_sub">Claude, ChatGPT or Copilot: sign in from Pi’s own screen</string>
+    <string name="conn_pi_sub">ChatGPT or Copilot: sign in from Pi’s own screen</string>
     <string name="conn_mistral_account">Mistral account</string>
     <string name="conn_meta_account">Meta account</string>
     <!-- %1$s: what Pi is connected to, e.g. "anthropic" -->
@@ -3358,20 +3350,20 @@
     <!-- Hermes (an AI agent by Nous Research; "Hermes" stays as it is) -->
     <string name="account_tagline_hermes">Uses a plan or API key you connect</string>
     <string name="models_default_hermes">Hermes\'s default model</string>
-    <string name="setup_step_signin_hermes">Sign in with your ChatGPT or Claude plan, or connect another provider or an API key.</string>
+    <string name="setup_step_signin_hermes">Sign in with your ChatGPT plan, or connect another provider or an API key.</string>
     <string name="setup_step_install_hermes">Wren downloads its own small Linux and %1$s (about 210 MB with Python).</string>
-    <string name="onboarding_brain_hermes">Uses your ChatGPT or Claude plan, or an API key. It remembers what it learns and makes skills of its own.</string>
-    <string name="onboarding_agent_sign_in_hermes">Sign in with your ChatGPT or Claude plan, or connect another provider or an API key.</string>
+    <string name="onboarding_brain_hermes">Uses your ChatGPT plan, or an API key. It remembers what it learns and makes skills of its own.</string>
+    <string name="onboarding_agent_sign_in_hermes">Sign in with your ChatGPT plan, or connect another provider or an API key.</string>
     <string name="onboarding_agent_download_hermes">Downloads about 210 MB once (Wren\'s Linux, Python and Hermes).</string>
-    <string name="signin_install_sub_hermes">Runs Hermes inside Wren on a provider you connect: your ChatGPT or Claude plan, or an API key.</string>
+    <string name="signin_install_sub_hermes">Runs Hermes inside Wren on a provider you connect: your ChatGPT plan, or an API key.</string>
     <string name="signin_install_size_hermes">Downloads about 210 MB once: Wren\'s Linux, Python and Hermes. It takes about 450 MB once installed, and the installation takes several minutes. Use Wi-Fi if you can.</string>
     <string name="signin_hermes_ready">Hermes is ready</string>
-    <string name="signin_hermes_connect_text">Hermes has no models of its own. Sign in with your ChatGPT or Claude plan, or connect an API key or another provider, and Hermes uses it.</string>
+    <string name="signin_hermes_connect_text">Hermes has no models of its own. Sign in with your ChatGPT plan, or connect an API key or another provider, and Hermes uses it.</string>
     <string name="signin_hermes_other">Another provider (Hermes\'s own setup)</string>
     <string name="signin_hermes_sign_out_text">Hermes is signed out of every provider connected in it, and their API keys are removed from it. Its memory, skills and chats stay, and so do the services saved in Wren.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT with a code, on any device</string>
     <string name="conn_hermes">Your plan, in Hermes</string>
-    <string name="conn_hermes_sub">ChatGPT, Claude, or another provider Hermes works with</string>
+    <string name="conn_hermes_sub">ChatGPT, or another provider Hermes works with</string>
     <!-- A step of the agent's work in the chat: while it does it, and once it has (see Work) -->
     <string name="work_read">Read %1$s</string>
     <string name="work_searched">Searched for “%1$s”</string>

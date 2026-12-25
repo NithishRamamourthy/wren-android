@@ -464,13 +464,13 @@ public class WrenService extends ScreenService {
         }
     }
 
-    // ---------------------------------------- Claude / Antigravity sign-in (built-in Linux)
+    // ---------------------------------------- Antigravity's sign-in (built-in Linux)
 
     private final Runnable codeWatch = new Runnable() {
         @Override
         public void run() {
             Account acc = Account.waiting();
-            if (acc == null || System.currentTimeMillis() > codeWatchUntil) return;
+            if (acc == null || !acc.agy() || System.currentTimeMillis() > codeWatchUntil) return; // never Claude's
             String code = null;
             try {
                 for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
@@ -491,77 +491,8 @@ public class WrenService extends ScreenService {
         }
     };
 
-    /** While a Claude or Antigravity sign-in waits for its code, look for it on screen (the browser's confirmation page). */
+    /** While an Antigravity sign-in waits for its code, look for it on screen (the browser's confirmation page). */
     private long codeWatchUntil;
-
-    /**
-     * The same for another sign-in (Pi's to Claude, see SignInActivity): the first text on screen that matches, to
-     * found (main thread), for up to 10 minutes or until stopCodeWatch.
-     */
-    private java.util.regex.Pattern otherCode;
-    private java.util.function.Consumer<String> otherFound;
-    private long otherUntil;
-    private final Runnable otherWatch = new Runnable() {
-        @Override
-        public void run() {
-            java.util.regex.Pattern p = otherCode;
-            if (p == null || System.currentTimeMillis() > otherUntil) return;
-            String code = null;
-            try {
-                for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
-                    android.view.accessibility.AccessibilityNodeInfo r = w.getRoot();
-                    if (r == null) continue;
-                    if (getPackageName().contentEquals(String.valueOf(r.getPackageName()))) {
-                        r.recycle();
-                        continue;
-                    }
-                    code = scanFor(p, r, new int[]{0});
-                    r.recycle();
-                    if (code != null) break;
-                }
-            } catch (Exception ignored) {
-            }
-            java.util.function.Consumer<String> f = otherFound;
-            if (code != null && f != null) {
-                otherCode = null;
-                otherFound = null;
-                f.accept(code);
-                return;
-            }
-            main.postDelayed(this, 700);
-        }
-    };
-
-    @Override
-    public boolean watchForCode(java.util.regex.Pattern p, java.util.function.Consumer<String> found) {
-        otherCode = p;
-        otherFound = found;
-        otherUntil = System.currentTimeMillis() + 10 * 60_000L;
-        main.removeCallbacks(otherWatch);
-        main.postDelayed(otherWatch, 1500);
-        return true;
-    }
-
-    @Override
-    public void stopCodeWatch() {
-        otherCode = null;
-        otherFound = null;
-        main.removeCallbacks(otherWatch);
-    }
-
-    private static String scanFor(java.util.regex.Pattern p, android.view.accessibility.AccessibilityNodeInfo n, int[] seen) {
-        if (n == null || ++seen[0] > 4000) return null;
-        for (CharSequence t : new CharSequence[]{n.getText(), n.getContentDescription()}) {
-            if (t == null) continue;
-            java.util.regex.Matcher m = p.matcher(t);
-            if (m.find()) return m.group();
-        }
-        for (int i = 0; i < n.getChildCount(); i++) {
-            String c = scanFor(p, n.getChild(i), seen);
-            if (c != null) return c;
-        }
-        return null;
-    }
 
     @Override
     public boolean watchForLoginCode() {

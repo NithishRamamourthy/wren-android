@@ -747,10 +747,6 @@
     <string name="signin_with_chatgpt">Se connecter avec ChatGPT</string>
     <string name="signin_with_google">Se connecter avec Google</string>
     <string name="signin_with_grok">Se connecter avec Grok</string>
-    <string name="signin_token">Utiliser un token</string>
-    <string name="signin_token_title">Token Claude Code</string>
-    <string name="signin_token_info">Collez le token que « claude setup-token » affiche sur un ordinateur ; il commence par sk-ant-oat. Il suffit pour les discussions. La saisie vocale et Remote Control nécessitent la connexion complète.</string>
-    <string name="signin_token_wrong">Ce n\'est pas un token Claude Code. Une clé API (sk-ant-api…) se saisit dans Paramètres → Agents et modèles → Ajouter une connexion.</string>
     <string name="signin_token_on">Connecté avec un token : il suffit pour les discussions. La saisie vocale et Remote Control nécessitent la connexion complète.</string>
     <!-- Button (Claude) and the title of the screen it opens: get a link to sign in from another phone or computer. -->
     <string name="signin_other_device">Se connecter sur un autre appareil</string>
@@ -764,7 +760,7 @@
     <string name="signin_starting">Démarrage de la connexion…</string>
     <string name="signin_approve_title">Approuvez dans votre navigateur</string>
     <!-- "Authorize" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_approve_claude">Appuyez sur Autoriser sur la page Claude. Wren récupère le code et revient tout seul.</string>
+    <string name="signin_approve_claude">Appuyez sur Autoriser sur la page Claude, puis sur Copier le code, et revenez dans Wren : il récupère le code dans le presse-papiers.</string>
     <string name="signin_approve_codex">Connectez-vous et autorisez Codex. Revenez ensuite dans Wren : il termine tout seul.</string>
     <string name="signin_approve_agy">Connectez-vous et autorisez Antigravity. Wren récupère le code affiché sur la page et revient tout seul. Si cela prend plus d\'une minute, relancez la connexion.</string>
     <string name="signin_approve_grok">Vérifiez que la page affiche %1$s, puis confirmez et connectez-vous. Wren revient tout seul.</string>
@@ -803,7 +799,7 @@
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Coller le code à la place</string>
     <!-- "Copy Code" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_paste_help">Si Wren ne revient pas tout seul : appuyez sur Copier le code sur la page Claude, puis collez-le ici.</string>
+    <string name="signin_paste_help">Si Wren ne récupère pas le code dans le presse-papiers, collez-le ici.</string>
     <string name="signin_paste_help_agy">Si Wren ne revient pas tout seul : appuyez sur « Copy to Clipboard » sur la page Antigravity, puis collez le code ici.</string>
     <!-- Hint inside the empty text box for the code. Lowercase in English. -->
     <string name="signin_code_hint">code</string>
@@ -2279,20 +2275,20 @@
     <string name="models_default_copilot">Modèle par défaut de Copilot</string>
     <string name="setup_step_install_copilot">Wren télécharge son propre petit Linux et %1$s depuis GitHub (environ 230 Mo avec Node.js).</string>
     <string name="setup_step_signin_copilot">Avec votre compte GitHub. Wren affiche un code à saisir sur la page de GitHub, puis termine tout seul.</string>
-    <string name="onboarding_brain_pi">Utilise votre forfait Claude, ChatGPT ou GitHub Copilot, ou une clé API, que vous connectez dans l\'écran de Pi.</string>
+    <string name="onboarding_brain_pi">Utilise votre forfait ChatGPT ou GitHub Copilot, ou une clé API, que vous connectez dans l\'écran de Pi.</string>
     <string name="onboarding_agent_sign_in_pi">Connectez un fournisseur dans l\'écran de Pi : tapez /login et choisissez votre forfait ou une clé API.</string>
     <string name="onboarding_agent_download_pi">Télécharge environ 80 Mo une seule fois (le Linux de Wren, Node.js et Pi).</string>
-    <string name="signin_install_sub_pi">Exécute Pi dans Wren avec un fournisseur que vous connectez : votre forfait Claude, ChatGPT ou GitHub Copilot, ou une clé API.</string>
+    <string name="signin_install_sub_pi">Exécute Pi dans Wren avec un fournisseur que vous connectez : votre forfait ChatGPT ou GitHub Copilot, ou une clé API.</string>
     <string name="signin_install_size_pi">Télécharge environ 80 Mo une seule fois : le Linux de Wren, Node.js et Pi. Utilisez le Wi-Fi si possible.</string>
     <string name="signin_pi_ready">Pi est prêt</string>
     <string name="signin_pi_connected">Connectés : %1$s. Choisissez un modèle par discussion avec le bouton du modèle.</string>
     <string name="signin_pi_connect_title">Connecter un fournisseur</string>
-    <string name="signin_pi_connect_text">Pi n\'a pas de modèles à lui. Connectez votre forfait Claude, ChatGPT ou GitHub Copilot, ou une clé API, et Pi l\'utilise.</string>
-    <string name="signin_pi_connect_note">Connecte-toi ici à ton abonnement Claude, ChatGPT ou GitHub Copilot. Pour un autre fournisseur ou une clé API, l’écran de Pi s’ouvre : tape %1$s. %2$s y retire un fournisseur.</string>
+    <string name="signin_pi_connect_text">Pi n\'a pas de modèles à lui. Connectez votre forfait ChatGPT ou GitHub Copilot, ou une clé API, et Pi l\'utilise.</string>
+    <string name="signin_pi_connect_note">Connecte-toi ici à ton abonnement ChatGPT ou GitHub Copilot. Pour un autre fournisseur ou une clé API, l’écran de Pi s’ouvre : tape %1$s. %2$s y retire un fournisseur.</string>
     <string name="account_tagline_pi">Utilise un forfait ou une clé API que vous connectez</string>
     <string name="models_default_pi">Modèle par défaut de Pi</string>
     <string name="setup_step_install_pi">Wren télécharge son propre petit Linux et %1$s (environ 80 Mo avec Node.js).</string>
-    <string name="setup_step_signin_pi">Connectez un fournisseur dans l\'écran de Pi (/login) : votre forfait Claude, ChatGPT ou GitHub Copilot, ou une clé API.</string>
+    <string name="setup_step_signin_pi">Connectez un fournisseur dans l\'écran de Pi (/login) : votre forfait ChatGPT ou GitHub Copilot, ou une clé API.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">Quel agent travaille pour vous, et sur quoi il tourne.</string>
@@ -2360,7 +2356,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">Se connecter avec GitHub</string>
     <string name="conn_pi">Votre forfait, dans Pi</string>
-    <string name="conn_pi_sub">Claude, ChatGPT ou Copilot : connectez-vous dans l\'écran de Pi</string>
+    <string name="conn_pi_sub">ChatGPT ou Copilot : connectez-vous dans l\'écran de Pi</string>
     <string name="conn_mistral_account">Compte Mistral</string>
     <string name="conn_meta_account">Compte Meta</string>
     <string name="conn_pi_connected">Connectés : %1$s</string>
@@ -2977,20 +2973,20 @@
     <string name="voice_bar_too_long">En pause après %1$d minutes. Appuyez sur Reprendre pour continuer.</string>
     <string name="account_tagline_hermes">Utilise un forfait ou une clé API que vous connectez</string>
     <string name="models_default_hermes">Modèle par défaut de Hermes</string>
-    <string name="setup_step_signin_hermes">Connectez-vous avec votre forfait ChatGPT ou Claude, ou connectez un autre fournisseur ou une clé API.</string>
+    <string name="setup_step_signin_hermes">Connectez-vous avec votre forfait ChatGPT, ou connectez un autre fournisseur ou une clé API.</string>
     <string name="setup_step_install_hermes">Wren télécharge son propre petit Linux et %1$s (environ 210 Mo avec Python).</string>
-    <string name="onboarding_brain_hermes">Utilise votre forfait ChatGPT ou Claude, ou une clé API. Il retient ce qu\'il apprend et se crée ses propres compétences.</string>
-    <string name="onboarding_agent_sign_in_hermes">Connectez-vous avec votre forfait ChatGPT ou Claude, ou connectez un autre fournisseur ou une clé API.</string>
+    <string name="onboarding_brain_hermes">Utilise votre forfait ChatGPT, ou une clé API. Il retient ce qu\'il apprend et se crée ses propres compétences.</string>
+    <string name="onboarding_agent_sign_in_hermes">Connectez-vous avec votre forfait ChatGPT, ou connectez un autre fournisseur ou une clé API.</string>
     <string name="onboarding_agent_download_hermes">Télécharge environ 210 Mo une seule fois (le Linux de Wren, Python et Hermes).</string>
-    <string name="signin_install_sub_hermes">Fait tourner Hermes dans Wren avec un fournisseur que vous connectez : votre forfait ChatGPT ou Claude, ou une clé API.</string>
+    <string name="signin_install_sub_hermes">Fait tourner Hermes dans Wren avec un fournisseur que vous connectez : votre forfait ChatGPT, ou une clé API.</string>
     <string name="signin_install_size_hermes">Télécharge environ 210 Mo une seule fois : le Linux de Wren, Python et Hermes. Une fois installé, il occupe environ 450 Mo, et l\'installation prend plusieurs minutes. Utilisez le Wi-Fi si possible.</string>
     <string name="signin_hermes_ready">Hermes est prêt</string>
-    <string name="signin_hermes_connect_text">Hermes n\'a pas de modèles à lui. Connectez-vous avec votre forfait ChatGPT ou Claude, ou connectez une clé API ou un autre fournisseur, et Hermes l\'utilise.</string>
+    <string name="signin_hermes_connect_text">Hermes n\'a pas de modèles à lui. Connectez-vous avec votre forfait ChatGPT, ou connectez une clé API ou un autre fournisseur, et Hermes l\'utilise.</string>
     <string name="signin_hermes_other">Autre fournisseur (configuration propre à Hermes)</string>
     <string name="signin_hermes_sign_out_text">Hermes est déconnecté de tous les fournisseurs connectés dedans, et leurs clés API en sont retirées. Sa mémoire, ses compétences et ses discussions restent, ainsi que les services enregistrés dans Wren.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT avec un code, sur n\'importe quel appareil</string>
     <string name="conn_hermes">Votre forfait, dans Hermes</string>
-    <string name="conn_hermes_sub">ChatGPT, Claude ou un autre fournisseur compatible avec Hermes</string>
+    <string name="conn_hermes_sub">ChatGPT ou un autre fournisseur compatible avec Hermes</string>
     <string name="work_read">A lu %1$s</string>
     <string name="work_searched">A cherché « %1$s »</string>
     <string name="work_listing">Parcourt %1$s</string>

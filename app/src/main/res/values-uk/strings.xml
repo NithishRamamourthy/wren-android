@@ -761,10 +761,6 @@
     <string name="signin_with_chatgpt">Увійти через ChatGPT</string>
     <string name="signin_with_google">Увійти через Google</string>
     <string name="signin_with_grok">Увійти через Grok</string>
-    <string name="signin_token">Використати токен</string>
-    <string name="signin_token_title">Токен Claude Code</string>
-    <string name="signin_token_info">Вставте токен, який команда «claude setup-token» виводить на комп’ютері; він починається з sk-ant-oat. Його достатньо для чатів. Для голосового введення та Remote Control потрібен повний вхід.</string>
-    <string name="signin_token_wrong">Це не токен Claude Code. API-ключ (sk-ant-api…) вказується в розділі Налаштування → Агенти й моделі → Додати підключення.</string>
     <string name="signin_token_on">Вхід виконано за токеном: його достатньо для чатів. Для голосового введення та Remote Control потрібен повний вхід.</string>
     <!-- Button (Claude) and the title of the screen it opens: get a link to sign in from another phone or computer. -->
     <string name="signin_other_device">Увійти на іншому пристрої</string>
@@ -778,7 +774,7 @@
     <string name="signin_starting">Починаю вхід…</string>
     <string name="signin_approve_title">Підтвердьте в браузері</string>
     <!-- "Authorize" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_approve_claude">Натисніть «Authorize» на сторінці Claude. Wren сам отримає код і повернеться.</string>
+    <string name="signin_approve_claude">Натисніть «Authorize» на сторінці Claude, потім «Copy Code» і поверніться в Wren: він візьме код із буфера обміну.</string>
     <string name="signin_approve_codex">Увійдіть і надайте доступ Codex. Потім поверніться в Wren — він завершить усе сам.</string>
     <string name="signin_approve_agy">Увійдіть і надайте доступ Antigravity. Wren сам отримає код, який покаже сторінка, і повернеться. Якщо це займе понад хвилину, почніть вхід заново.</string>
     <string name="signin_approve_grok">Перевірте, що на сторінці показано код %1$s, потім підтвердьте й увійдіть. Wren повернеться сам.</string>
@@ -817,7 +813,7 @@
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Вставити код вручну</string>
     <!-- "Copy Code" is the button on Claude's sign-in web page; use the label that page shows in your language. -->
-    <string name="signin_paste_help">Якщо Wren не повертається сам, натисніть «Copy Code» на сторінці Claude і вставте код сюди.</string>
+    <string name="signin_paste_help">Якщо Wren не взяв код із буфера обміну, вставте його сюди.</string>
     <string name="signin_paste_help_agy">Якщо Wren не повертається сам, натисніть «Copy to Clipboard» на сторінці Antigravity і вставте код сюди.</string>
     <!-- Hint inside the empty text box for the code. Lowercase in English. -->
     <string name="signin_code_hint">код</string>
@@ -2310,20 +2306,20 @@
     <string name="models_default_copilot">Типова модель Copilot</string>
     <string name="setup_step_install_copilot">Wren завантажує власний невеликий Linux і %1$s з GitHub (близько 230 МБ разом із Node.js).</string>
     <string name="setup_step_signin_copilot">Через обліковий запис GitHub. Wren покаже код, який треба ввести на сторінці GitHub, а потім завершить усе сам.</string>
-    <string name="onboarding_brain_pi">Використовує вашу підписку Claude, ChatGPT чи GitHub Copilot або ключ API, які ви підключаєте на екрані самого Pi.</string>
+    <string name="onboarding_brain_pi">Використовує вашу підписку ChatGPT чи GitHub Copilot або ключ API, які ви підключаєте на екрані самого Pi.</string>
     <string name="onboarding_agent_sign_in_pi">Підключіть провайдера на екрані самого Pi: введіть там /login і виберіть свою підписку або ключ API.</string>
     <string name="onboarding_agent_download_pi">Одноразово завантажується близько 80 МБ (вбудований Linux, Node.js і Pi).</string>
-    <string name="signin_install_sub_pi">Pi працюватиме в Wren через провайдера, якого ви підключите: вашу підписку Claude, ChatGPT чи GitHub Copilot або ключ API.</string>
+    <string name="signin_install_sub_pi">Pi працюватиме в Wren через провайдера, якого ви підключите: вашу підписку ChatGPT чи GitHub Copilot або ключ API.</string>
     <string name="signin_install_size_pi">Одноразово завантажується близько 80 МБ: вбудований Linux, Node.js і Pi. За можливості використовуйте Wi-Fi.</string>
     <string name="signin_pi_ready">Pi готовий до роботи</string>
     <string name="signin_pi_connected">Підключено: %1$s. Вибирайте модель для кожного чату кнопкою моделі вгорі.</string>
     <string name="signin_pi_connect_title">Підключити провайдера</string>
-    <string name="signin_pi_connect_text">Pi не має власних моделей. Підключіть свою підписку Claude, ChatGPT чи GitHub Copilot або ключ API, і Pi працюватиме через них.</string>
-    <string name="signin_pi_connect_note">Увійдіть тут у план Claude, ChatGPT або GitHub Copilot. Для іншого провайдера чи ключа API відкриється екран Pi: введіть там %1$s. %2$s там видаляє провайдера.</string>
+    <string name="signin_pi_connect_text">Pi не має власних моделей. Підключіть свою підписку ChatGPT чи GitHub Copilot або ключ API, і Pi працюватиме через них.</string>
+    <string name="signin_pi_connect_note">Увійдіть тут у план ChatGPT або GitHub Copilot. Для іншого провайдера чи ключа API відкриється екран Pi: введіть там %1$s. %2$s там видаляє провайдера.</string>
     <string name="account_tagline_pi">Використовує підключену підписку чи ключ API</string>
     <string name="models_default_pi">Типова модель Pi</string>
     <string name="setup_step_install_pi">Wren завантажує власний невеликий Linux і %1$s (близько 80 МБ разом із Node.js).</string>
-    <string name="setup_step_signin_pi">Підключіть провайдера на екрані самого Pi (там /login): вашу підписку Claude, ChatGPT чи GitHub Copilot або ключ API.</string>
+    <string name="setup_step_signin_pi">Підключіть провайдера на екрані самого Pi (там /login): вашу підписку ChatGPT чи GitHub Copilot або ключ API.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">Який агент працює на вас і на чому він працює.</string>
@@ -2393,7 +2389,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">Увійти через GitHub</string>
     <string name="conn_pi">Ваша підписка, у Pi</string>
-    <string name="conn_pi_sub">Claude, ChatGPT або Copilot: увійдіть на екрані самого Pi</string>
+    <string name="conn_pi_sub">ChatGPT або Copilot: увійдіть на екрані самого Pi</string>
     <string name="conn_mistral_account">Акаунт Mistral</string>
     <string name="conn_meta_account">Акаунт Meta</string>
     <string name="conn_pi_connected">Підключено: %1$s</string>
@@ -3032,20 +3028,20 @@
     <string name="voice_bar_too_long">Запис призупинено через %1$d хвилин. Натисніть «Продовжити», щоб диктувати далі.</string>
     <string name="account_tagline_hermes">Використовує підключену підписку або ключ API</string>
     <string name="models_default_hermes">Модель Hermes за замовчуванням</string>
-    <string name="setup_step_signin_hermes">Увійдіть через підписку ChatGPT або Claude чи підключіть іншого провайдера або API-ключ.</string>
+    <string name="setup_step_signin_hermes">Увійдіть через підписку ChatGPT чи підключіть іншого провайдера або API-ключ.</string>
     <string name="setup_step_install_hermes">Wren завантажує свій невеликий Linux і %1$s (близько 210 МБ разом із Python).</string>
-    <string name="onboarding_brain_hermes">Використовує підписку ChatGPT або Claude чи API-ключ. Запам\'ятовує те, чого навчився, і створює власні навички.</string>
-    <string name="onboarding_agent_sign_in_hermes">Увійдіть через підписку ChatGPT або Claude чи підключіть іншого провайдера або API-ключ.</string>
+    <string name="onboarding_brain_hermes">Використовує підписку ChatGPT чи API-ключ. Запам\'ятовує те, чого навчився, і створює власні навички.</string>
+    <string name="onboarding_agent_sign_in_hermes">Увійдіть через підписку ChatGPT чи підключіть іншого провайдера або API-ключ.</string>
     <string name="onboarding_agent_download_hermes">Одноразове завантаження близько 210 МБ (вбудований Linux, Python і Hermes).</string>
-    <string name="signin_install_sub_hermes">Запускає Hermes у Wren з провайдером, якого ви підключите: підпискою ChatGPT або Claude чи API-ключем.</string>
+    <string name="signin_install_sub_hermes">Запускає Hermes у Wren з провайдером, якого ви підключите: підпискою ChatGPT чи API-ключем.</string>
     <string name="signin_install_size_hermes">Одноразове завантаження близько 210 МБ: вбудований Linux, Python і Hermes. Після встановлення займає близько 450 МБ, а саме встановлення триває кілька хвилин. За можливості використовуйте Wi-Fi.</string>
     <string name="signin_hermes_ready">Hermes готовий</string>
-    <string name="signin_hermes_connect_text">Hermes не має власних моделей. Увійдіть через підписку ChatGPT або Claude чи підключіть API-ключ або іншого провайдера, і Hermes його використовуватиме.</string>
+    <string name="signin_hermes_connect_text">Hermes не має власних моделей. Увійдіть через підписку ChatGPT чи підключіть API-ключ або іншого провайдера, і Hermes його використовуватиме.</string>
     <string name="signin_hermes_other">Інший провайдер (налаштування в самому Hermes)</string>
     <string name="signin_hermes_sign_out_text">Hermes виходить з усіх підключених у ньому провайдерів, і їхні API-ключі видаляються з нього. Його пам\'ять, навички й чати залишаються, як і сервіси, збережені в Wren.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT за кодом, на будь-якому пристрої</string>
     <string name="conn_hermes">Ваша підписка, у Hermes</string>
-    <string name="conn_hermes_sub">ChatGPT, Claude або інший провайдер, з яким працює Hermes</string>
+    <string name="conn_hermes_sub">ChatGPT або інший провайдер, з яким працює Hermes</string>
     <string name="work_read">Прочитав %1$s</string>
     <string name="work_searched">Шукав «%1$s»</string>
     <string name="work_listing">Переглядає %1$s</string>

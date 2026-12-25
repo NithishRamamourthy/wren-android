@@ -612,10 +612,6 @@
     <string name="signin_with_chatgpt">Zaloguj się przez ChatGPT</string>
     <string name="signin_with_google">Zaloguj się przez Google</string>
     <string name="signin_with_grok">Zaloguj się przez Grok</string>
-    <string name="signin_token">Użyj tokenu</string>
-    <string name="signin_token_title">Token Claude Code</string>
-    <string name="signin_token_info">Wklej token, który „claude setup-token” wyświetla na komputerze; zaczyna się od sk-ant-oat. Wystarcza do czatów. Wprowadzanie głosowe i Remote Control wymagają pełnego logowania.</string>
-    <string name="signin_token_wrong">To nie jest token Claude Code. Klucz API (sk-ant-api…) wpisz w sekcji Ustawienia → Agenci i modele → Dodaj połączenie.</string>
     <string name="signin_token_on">Zalogowano tokenem: wystarcza do czatów. Wprowadzanie głosowe i Remote Control wymagają pełnego logowania.</string>
     <string name="signin_other_device">Zaloguj się na innym urządzeniu</string>
     <string name="signin_with_code">Zaloguj się kodem</string>
@@ -624,7 +620,7 @@
     <string name="signin_sign_in">Logowanie</string>
     <string name="signin_starting">Rozpoczynanie logowania…</string>
     <string name="signin_approve_title">Zatwierdź w przeglądarce</string>
-    <string name="signin_approve_claude">Kliknij Autoryzuj na stronie Claude. Wren odczyta kod i sam wróci.</string>
+    <string name="signin_approve_claude">Kliknij Autoryzuj na stronie Claude, potem Kopiuj kod, i wróć: Wren weźmie kod ze schowka.</string>
     <string name="signin_approve_codex">Zaloguj się i zezwól Codex na dostęp. Potem wróć do Wren – dokończy sam.</string>
     <string name="signin_approve_agy">Zaloguj się i zezwól Antigravity na dostęp. Wren odczyta kod widoczny na stronie i sam wróci. Jeśli potrwa to dłużej niż minutę, rozpocznij logowanie od nowa.</string>
     <string name="signin_approve_grok">Sprawdź, czy strona pokazuje %1$s, a potem potwierdź i zaloguj się. Wren sam wróci.</string>
@@ -652,7 +648,7 @@
 
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Wklej kod ręcznie</string>
-    <string name="signin_paste_help">Jeśli Wren nie wróci sam: kliknij Kopiuj kod na stronie Claude, a potem wklej go tutaj.</string>
+    <string name="signin_paste_help">Jeśli Wren nie weźmie kodu ze schowka, wklej go tutaj.</string>
     <string name="signin_paste_help_agy">Jeśli Wren nie wróci sam: kliknij „Copy to Clipboard” na stronie Antigravity, a potem wklej kod tutaj.</string>
     <string name="signin_code_hint">kod</string>
     <string name="signin_use_code">Użyj</string>
@@ -1962,20 +1958,20 @@
     <string name="models_default_copilot">Domyślny model Copilot</string>
     <string name="setup_step_install_copilot">Wren pobiera własny mały system Linux i %1$s z GitHub (ok. 230 MB z Node.js).</string>
     <string name="setup_step_signin_copilot">Kontem GitHub. Wren pokaże kod do wpisania na stronie GitHub, a potem dokończy sam.</string>
-    <string name="onboarding_brain_pi">Korzysta z twojego planu Claude, ChatGPT lub GitHub Copilot albo klucza API, które podłączasz na ekranie Pi.</string>
+    <string name="onboarding_brain_pi">Korzysta z twojego planu ChatGPT lub GitHub Copilot albo klucza API, które podłączasz na ekranie Pi.</string>
     <string name="onboarding_agent_sign_in_pi">Podłącz dostawcę na ekranie Pi: wpisz tam /login i wybierz swój plan lub klucz API.</string>
     <string name="onboarding_agent_download_pi">Jednorazowo pobiera ok. 80 MB (wbudowany Linux, Node.js i Pi).</string>
-    <string name="signin_install_sub_pi">Uruchamia Pi w Wren z podłączonym przez ciebie dostawcą: planem Claude, ChatGPT lub GitHub Copilot albo kluczem API.</string>
+    <string name="signin_install_sub_pi">Uruchamia Pi w Wren z podłączonym przez ciebie dostawcą: planem ChatGPT lub GitHub Copilot albo kluczem API.</string>
     <string name="signin_install_size_pi">Jednorazowo pobiera ok. 80 MB: wbudowany Linux, Node.js i Pi. Jeśli możesz, użyj Wi-Fi.</string>
     <string name="signin_pi_ready">Pi jest gotowy</string>
     <string name="signin_pi_connected">Podłączono: %1$s. Wybierz model dla każdego czatu przyciskiem modelu.</string>
     <string name="signin_pi_connect_title">Podłącz dostawcę</string>
-    <string name="signin_pi_connect_text">Pi nie ma własnych modeli. Podłącz swój plan Claude, ChatGPT lub GitHub Copilot albo klucz API, a Pi będzie z niego korzystać.</string>
-    <string name="signin_pi_connect_note">Zaloguj się tutaj do planu Claude, ChatGPT lub GitHub Copilot. Dla innego dostawcy lub klucza API otworzy się ekran Pi: wpisz tam %1$s. %2$s tam usuwa dostawcę.</string>
+    <string name="signin_pi_connect_text">Pi nie ma własnych modeli. Podłącz swój plan ChatGPT lub GitHub Copilot albo klucz API, a Pi będzie z niego korzystać.</string>
+    <string name="signin_pi_connect_note">Zaloguj się tutaj do planu ChatGPT lub GitHub Copilot. Dla innego dostawcy lub klucza API otworzy się ekran Pi: wpisz tam %1$s. %2$s tam usuwa dostawcę.</string>
     <string name="account_tagline_pi">Korzysta z podłączonego planu lub klucza API</string>
     <string name="models_default_pi">Domyślny model Pi</string>
     <string name="setup_step_install_pi">Wren pobiera własny mały system Linux i %1$s (ok. 80 MB z Node.js).</string>
-    <string name="setup_step_signin_pi">Podłącz dostawcę na ekranie Pi (tam /login): swój plan Claude, ChatGPT lub GitHub Copilot albo klucz API.</string>
+    <string name="setup_step_signin_pi">Podłącz dostawcę na ekranie Pi (tam /login): swój plan ChatGPT lub GitHub Copilot albo klucz API.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">Który agent pracuje dla ciebie i na czym działa.</string>
@@ -2045,7 +2041,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">Zaloguj się przez GitHub</string>
     <string name="conn_pi">Twój plan, w Pi</string>
-    <string name="conn_pi_sub">Claude, ChatGPT lub Copilot: zaloguj się na ekranie Pi</string>
+    <string name="conn_pi_sub">ChatGPT lub Copilot: zaloguj się na ekranie Pi</string>
     <string name="conn_mistral_account">Konto Mistral</string>
     <string name="conn_meta_account">Konto Meta</string>
     <string name="conn_pi_connected">Podłączono: %1$s</string>
@@ -2684,20 +2680,20 @@
     <string name="voice_bar_too_long">Wstrzymano po %1$d minutach. Kliknij Wznów, by kontynuować.</string>
     <string name="account_tagline_hermes">Korzysta z planu lub klucza API, który podłączysz</string>
     <string name="models_default_hermes">Domyślny model Hermesa</string>
-    <string name="setup_step_signin_hermes">Zaloguj się planem ChatGPT lub Claude albo podłącz innego dostawcę lub klucz API.</string>
+    <string name="setup_step_signin_hermes">Zaloguj się planem ChatGPT albo podłącz innego dostawcę lub klucz API.</string>
     <string name="setup_step_install_hermes">Wren pobiera własny mały Linux i %1$s (około 210 MB z Pythonem).</string>
-    <string name="onboarding_brain_hermes">Korzysta z planu ChatGPT lub Claude albo klucza API. Zapamiętuje, czego się nauczy, i tworzy własne umiejętności.</string>
-    <string name="onboarding_agent_sign_in_hermes">Zaloguj się planem ChatGPT lub Claude albo podłącz innego dostawcę lub klucz API.</string>
+    <string name="onboarding_brain_hermes">Korzysta z planu ChatGPT albo klucza API. Zapamiętuje, czego się nauczy, i tworzy własne umiejętności.</string>
+    <string name="onboarding_agent_sign_in_hermes">Zaloguj się planem ChatGPT albo podłącz innego dostawcę lub klucz API.</string>
     <string name="onboarding_agent_download_hermes">Jednorazowo pobiera około 210 MB (Linux Wren, Python i Hermes).</string>
-    <string name="signin_install_sub_hermes">Uruchamia Hermesa w Wren z dostawcą, którego podłączysz: planem ChatGPT lub Claude albo kluczem API.</string>
+    <string name="signin_install_sub_hermes">Uruchamia Hermesa w Wren z dostawcą, którego podłączysz: planem ChatGPT albo kluczem API.</string>
     <string name="signin_install_size_hermes">Jednorazowo pobiera około 210 MB: Linux Wren, Python i Hermes. Po instalacji zajmuje około 450 MB, a instalacja trwa kilka minut. Jeśli możesz, użyj Wi-Fi.</string>
     <string name="signin_hermes_ready">Hermes jest gotowy</string>
-    <string name="signin_hermes_connect_text">Hermes nie ma własnych modeli. Zaloguj się planem ChatGPT lub Claude albo podłącz klucz API lub innego dostawcę, a Hermes będzie z niego korzystać.</string>
+    <string name="signin_hermes_connect_text">Hermes nie ma własnych modeli. Zaloguj się planem ChatGPT albo podłącz klucz API lub innego dostawcę, a Hermes będzie z niego korzystać.</string>
     <string name="signin_hermes_other">Inny dostawca (konfiguracja w samym Hermesie)</string>
     <string name="signin_hermes_sign_out_text">Hermes zostaje wylogowany ze wszystkich podłączonych w nim dostawców, a ich klucze API są z niego usuwane. Jego pamięć, umiejętności i czaty zostają, podobnie jak usługi zapisane w Wren.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT z kodem, na dowolnym urządzeniu</string>
     <string name="conn_hermes">Twój plan, w Hermesie</string>
-    <string name="conn_hermes_sub">ChatGPT, Claude lub inny dostawca, z którym działa Hermes</string>
+    <string name="conn_hermes_sub">ChatGPT lub inny dostawca, z którym działa Hermes</string>
     <string name="work_read">Przeczytał %1$s</string>
     <string name="work_searched">Szukał „%1$s”</string>
     <string name="work_listing">Przegląda %1$s</string>

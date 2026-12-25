@@ -595,10 +595,6 @@
     <string name="signin_with_chatgpt">Inloggen met ChatGPT</string>
     <string name="signin_with_google">Inloggen met Google</string>
     <string name="signin_with_grok">Inloggen met Grok</string>
-    <string name="signin_token">Token gebruiken</string>
-    <string name="signin_token_title">Claude Code-token</string>
-    <string name="signin_token_info">Plak het token dat “claude setup-token” op een computer toont; het begint met sk-ant-oat. Het is genoeg voor chats. Voor spraakinvoer en Remote Control moet je volledig inloggen.</string>
-    <string name="signin_token_wrong">Dat is geen Claude Code-token. Een API-sleutel (sk-ant-api…) hoort onder Instellingen → Agents en modellen → Koppeling toevoegen.</string>
     <string name="signin_token_on">Ingelogd met een token: genoeg voor chats. Voor spraakinvoer en Remote Control moet je volledig inloggen.</string>
     <string name="signin_other_device">Inloggen op een ander apparaat</string>
     <string name="signin_with_code">Inloggen met een code</string>
@@ -607,7 +603,7 @@
     <string name="signin_sign_in">Inloggen</string>
     <string name="signin_starting">Inloggen wordt gestart…</string>
     <string name="signin_approve_title">Goedkeuren in je browser</string>
-    <string name="signin_approve_claude">Tik op de Claude-pagina op Autoriseren. Wren pakt de code op en komt vanzelf terug.</string>
+    <string name="signin_approve_claude">Tik op de Claude-pagina op Autoriseren, dan op “Code kopiëren”, en kom terug naar Wren: die haalt de code van het klembord.</string>
     <string name="signin_approve_codex">Log in en geef Codex toegang. Kom daarna terug naar Wren; de rest gaat vanzelf.</string>
     <string name="signin_approve_agy">Log in en geef Antigravity toegang. Wren pakt de code op die de pagina toont en komt vanzelf terug. Duurt het langer dan een minuut, start het inloggen dan opnieuw.</string>
     <string name="signin_approve_grok">Controleer of de pagina %1$s toont, bevestig dan en log in. Wren komt vanzelf terug.</string>
@@ -635,7 +631,7 @@
 
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Code handmatig plakken</string>
-    <string name="signin_paste_help">Komt Wren niet vanzelf terug? Tik op de Claude-pagina op “Code kopiëren” en plak de code hier.</string>
+    <string name="signin_paste_help">Haalt Wren de code niet van het klembord? Plak hem dan hier.</string>
     <string name="signin_paste_help_agy">Komt Wren niet vanzelf terug? Tik op de Antigravity-pagina op “Copy to Clipboard” en plak de code hier.</string>
     <string name="signin_code_hint">code</string>
     <string name="signin_use_code">Gebruiken</string>
@@ -1932,20 +1928,20 @@
     <string name="models_default_copilot">Standaardmodel van Copilot</string>
     <string name="setup_step_install_copilot">Wren downloadt zijn eigen kleine Linux en %1$s van GitHub (ongeveer 230 MB met Node.js).</string>
     <string name="setup_step_signin_copilot">Met je GitHub-account. Wren toont een code die je invoert op de pagina van GitHub en rondt het daarna vanzelf af.</string>
-    <string name="onboarding_brain_pi">Gebruikt je Claude-, ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel, die je koppelt in het eigen scherm van Pi.</string>
+    <string name="onboarding_brain_pi">Gebruikt je ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel, die je koppelt in het eigen scherm van Pi.</string>
     <string name="onboarding_agent_sign_in_pi">Koppel een aanbieder in het eigen scherm van Pi: typ daar /login en kies je abonnement of een API-sleutel.</string>
     <string name="onboarding_agent_download_pi">Downloadt eenmalig ongeveer 80 MB (Wren\'s Linux, Node.js en Pi).</string>
-    <string name="signin_install_sub_pi">Draait Pi binnen Wren met een aanbieder die je koppelt: je Claude-, ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel.</string>
+    <string name="signin_install_sub_pi">Draait Pi binnen Wren met een aanbieder die je koppelt: je ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel.</string>
     <string name="signin_install_size_pi">Downloadt eenmalig ongeveer 80 MB: Wren\'s Linux, Node.js en Pi. Gebruik wifi als dat kan.</string>
     <string name="signin_pi_ready">Pi is klaar voor gebruik</string>
     <string name="signin_pi_connected">Gekoppeld: %1$s. Kies per chat bovenaan een model.</string>
     <string name="signin_pi_connect_title">Aanbieder koppelen</string>
-    <string name="signin_pi_connect_text">Pi heeft geen eigen modellen. Koppel je Claude-, ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel, en Pi gebruikt die.</string>
-    <string name="signin_pi_connect_note">Log hier in met je Claude-, ChatGPT- of GitHub Copilot-abonnement. Voor een andere aanbieder of een API-sleutel opent Pi’s eigen scherm: typ daar %1$s. %2$s daar verwijdert er een.</string>
+    <string name="signin_pi_connect_text">Pi heeft geen eigen modellen. Koppel je ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel, en Pi gebruikt die.</string>
+    <string name="signin_pi_connect_note">Log hier in met je ChatGPT- of GitHub Copilot-abonnement. Voor een andere aanbieder of een API-sleutel opent Pi’s eigen scherm: typ daar %1$s. %2$s daar verwijdert er een.</string>
     <string name="account_tagline_pi">Gebruikt een abonnement of API-sleutel die je koppelt</string>
     <string name="models_default_pi">Standaardmodel van Pi</string>
     <string name="setup_step_install_pi">Wren downloadt zijn eigen kleine Linux en %1$s (ongeveer 80 MB met Node.js).</string>
-    <string name="setup_step_signin_pi">Koppel een aanbieder in het eigen scherm van Pi (daar /login): je Claude-, ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel.</string>
+    <string name="setup_step_signin_pi">Koppel een aanbieder in het eigen scherm van Pi (daar /login): je ChatGPT- of GitHub Copilot-abonnement, of een API-sleutel.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">Welke agent voor je werkt, en waarop die draait.</string>
@@ -2013,7 +2009,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">Inloggen met GitHub</string>
     <string name="conn_pi">Je abonnement, in Pi</string>
-    <string name="conn_pi_sub">Claude, ChatGPT of Copilot: log in vanuit het eigen scherm van Pi</string>
+    <string name="conn_pi_sub">ChatGPT of Copilot: log in vanuit het eigen scherm van Pi</string>
     <string name="conn_mistral_account">Mistral-account</string>
     <string name="conn_meta_account">Meta-account</string>
     <string name="conn_pi_connected">Gekoppeld: %1$s</string>
@@ -2630,20 +2626,20 @@
     <string name="voice_bar_too_long">Gepauzeerd na %1$d minuten. Tik op Hervatten om door te gaan.</string>
     <string name="account_tagline_hermes">Gebruikt een abonnement of API-sleutel die je koppelt</string>
     <string name="models_default_hermes">Standaardmodel van Hermes</string>
-    <string name="setup_step_signin_hermes">Log in met je ChatGPT- of Claude-abonnement, of koppel een andere aanbieder of een API-sleutel.</string>
+    <string name="setup_step_signin_hermes">Log in met je ChatGPT-abonnement, of koppel een andere aanbieder of een API-sleutel.</string>
     <string name="setup_step_install_hermes">Wren downloadt zijn eigen kleine Linux en %1$s (ongeveer 210 MB met Python).</string>
-    <string name="onboarding_brain_hermes">Gebruikt je ChatGPT- of Claude-abonnement, of een API-sleutel. Het onthoudt wat het leert en maakt eigen skills.</string>
-    <string name="onboarding_agent_sign_in_hermes">Log in met je ChatGPT- of Claude-abonnement, of koppel een andere aanbieder of een API-sleutel.</string>
+    <string name="onboarding_brain_hermes">Gebruikt je ChatGPT-abonnement, of een API-sleutel. Het onthoudt wat het leert en maakt eigen skills.</string>
+    <string name="onboarding_agent_sign_in_hermes">Log in met je ChatGPT-abonnement, of koppel een andere aanbieder of een API-sleutel.</string>
     <string name="onboarding_agent_download_hermes">Downloadt eenmalig ongeveer 210 MB (Wren\'s Linux, Python en Hermes).</string>
-    <string name="signin_install_sub_hermes">Draait Hermes in Wren met een aanbieder die je koppelt: je ChatGPT- of Claude-abonnement, of een API-sleutel.</string>
+    <string name="signin_install_sub_hermes">Draait Hermes in Wren met een aanbieder die je koppelt: je ChatGPT-abonnement, of een API-sleutel.</string>
     <string name="signin_install_size_hermes">Downloadt eenmalig ongeveer 210 MB: Wren\'s Linux, Python en Hermes. Geïnstalleerd neemt het ongeveer 450 MB in beslag, en de installatie duurt een paar minuten. Gebruik wifi als dat kan.</string>
     <string name="signin_hermes_ready">Hermes is klaar</string>
-    <string name="signin_hermes_connect_text">Hermes heeft geen eigen modellen. Log in met je ChatGPT- of Claude-abonnement, of koppel een API-sleutel of een andere aanbieder, en Hermes gebruikt die.</string>
+    <string name="signin_hermes_connect_text">Hermes heeft geen eigen modellen. Log in met je ChatGPT-abonnement, of koppel een API-sleutel of een andere aanbieder, en Hermes gebruikt die.</string>
     <string name="signin_hermes_other">Andere aanbieder (instellen in Hermes zelf)</string>
     <string name="signin_hermes_sign_out_text">Hermes wordt afgemeld bij elke aanbieder die erin gekoppeld is, en hun API-sleutels worden eruit verwijderd. Het geheugen, de skills en de chats blijven, en ook de diensten die in Wren zijn opgeslagen.</string>
     <string name="signin_hermes_chatgpt_code">ChatGPT met een code, op elk apparaat</string>
     <string name="conn_hermes">Je abonnement, in Hermes</string>
-    <string name="conn_hermes_sub">ChatGPT, Claude of een andere aanbieder waarmee Hermes werkt</string>
+    <string name="conn_hermes_sub">ChatGPT of een andere aanbieder waarmee Hermes werkt</string>
     <string name="work_read">%1$s gelezen</string>
     <string name="work_searched">Gezocht naar ‘%1$s’</string>
     <string name="work_listing">Bekijkt %1$s</string>

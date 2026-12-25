@@ -598,10 +598,6 @@
     <string name="signin_with_chatgpt">ChatGPT ile giriş yap</string>
     <string name="signin_with_google">Google ile giriş yap</string>
     <string name="signin_with_grok">Grok ile giriş yap</string>
-    <string name="signin_token">Token kullan</string>
-    <string name="signin_token_title">Claude Code tokeni</string>
-    <string name="signin_token_info">Bilgisayarda “claude setup-token” komutunun verdiği tokeni yapıştırın; sk-ant-oat ile başlar. Sohbetler için yeterlidir. Sesle giriş ve Remote Control için tam giriş yapmanız gerekir.</string>
-    <string name="signin_token_wrong">Bu bir Claude Code tokeni değil. API anahtarı (sk-ant-api…) Ayarlar → Ajanlar ve modeller → Bağlantı ekle bölümüne girilir.</string>
     <string name="signin_token_on">Token ile giriş yapıldı: sohbetler için yeterlidir. Sesle giriş ve Remote Control için tam giriş yapmanız gerekir.</string>
     <string name="signin_other_device">Başka bir cihazda giriş yap</string>
     <string name="signin_with_code">Kodla giriş yap</string>
@@ -610,7 +606,7 @@
     <string name="signin_sign_in">Giriş yap</string>
     <string name="signin_starting">Giriş başlatılıyor…</string>
     <string name="signin_approve_title">Tarayıcınızda onaylayın</string>
-    <string name="signin_approve_claude">Claude sayfasında Yetkilendir düğmesine dokunun. Wren kodu alır ve kendiliğinden geri döner.</string>
+    <string name="signin_approve_claude">Claude sayfasında Yetkilendir düğmesine, sonra Kodu kopyala düğmesine dokunun ve Wren\'e dönün: kodu panodan alır.</string>
     <string name="signin_approve_codex">Giriş yapın ve Codex\'e izin verin. Ardından Wren\'e dönün; işlemi kendisi tamamlar.</string>
     <string name="signin_approve_agy">Giriş yapın ve Antigravity\'ye izin verin. Wren sayfada görünen kodu alır ve kendiliğinden geri döner. Bir dakikadan uzun sürerse girişi yeniden başlatın.</string>
     <string name="signin_approve_grok">Sayfada %1$s kodunun göründüğünü kontrol edin, ardından onaylayıp giriş yapın. Wren kendiliğinden geri döner.</string>
@@ -638,7 +634,7 @@
 
     <!-- Sign-in screen: fold-out box for pasting Claude's sign-in code by hand. -->
     <string name="signin_paste_instead">Bunun yerine kodu yapıştırın</string>
-    <string name="signin_paste_help">Wren kendiliğinden geri dönmezse: Claude sayfasında Kodu kopyala düğmesine dokunun, ardından kodu buraya yapıştırın.</string>
+    <string name="signin_paste_help">Wren kodu panodan almazsa buraya yapıştırın.</string>
     <string name="signin_paste_help_agy">Wren kendiliğinden geri dönmezse: Antigravity sayfasında “Copy to Clipboard” düğmesine dokunun, ardından kodu buraya yapıştırın.</string>
     <string name="signin_code_hint">kod</string>
     <string name="signin_use_code">Kullan</string>
@@ -1934,20 +1930,20 @@
     <string name="models_default_copilot">Copilot\'un varsayılan modeli</string>
     <string name="setup_step_install_copilot">Wren kendi küçük Linux\'unu ve GitHub\'dan %1$s ajanını indirir (Node.js ile yaklaşık 230 MB).</string>
     <string name="setup_step_signin_copilot">GitHub hesabınızla. Wren, GitHub sayfasına girilecek bir kod gösterir ve ardından işlemi kendisi tamamlar.</string>
-    <string name="onboarding_brain_pi">Pi\'nin kendi ekranında bağladığınız Claude, ChatGPT veya GitHub Copilot planınızı ya da bir API anahtarını kullanır.</string>
+    <string name="onboarding_brain_pi">Pi\'nin kendi ekranında bağladığınız ChatGPT veya GitHub Copilot planınızı ya da bir API anahtarını kullanır.</string>
     <string name="onboarding_agent_sign_in_pi">Pi\'nin kendi ekranında bir sağlayıcı bağlayın: orada /login yazın ve planınızı veya bir API anahtarını seçin.</string>
     <string name="onboarding_agent_download_pi">Bir kerelik yaklaşık 80 MB indirir (Wren\'in Linux\'u, Node.js ve Pi).</string>
-    <string name="signin_install_sub_pi">Pi\'yi Wren içinde bağladığınız bir sağlayıcıyla çalıştırır: Claude, ChatGPT veya GitHub Copilot planınız ya da bir API anahtarı.</string>
+    <string name="signin_install_sub_pi">Pi\'yi Wren içinde bağladığınız bir sağlayıcıyla çalıştırır: ChatGPT veya GitHub Copilot planınız ya da bir API anahtarı.</string>
     <string name="signin_install_size_pi">Bir kerelik yaklaşık 80 MB indirir: Wren\'in Linux\'u, Node.js ve Pi. Mümkünse Wi-Fi kullanın.</string>
     <string name="signin_pi_ready">Pi hazır</string>
     <string name="signin_pi_connected">Bağlı: %1$s. Model çipiyle her sohbet için bir model seçin.</string>
     <string name="signin_pi_connect_title">Sağlayıcı bağla</string>
-    <string name="signin_pi_connect_text">Pi\'nin kendi modelleri yoktur. Claude, ChatGPT veya GitHub Copilot planınızı ya da bir API anahtarını bağlayın, Pi onu kullanır.</string>
-    <string name="signin_pi_connect_note">Claude, ChatGPT veya GitHub Copilot planınızla buradan giriş yapın. Başka bir sağlayıcı veya API anahtarı için Pi’nin kendi ekranı açılır: orada %1$s yazın. %2$s orada birini kaldırır.</string>
+    <string name="signin_pi_connect_text">Pi\'nin kendi modelleri yoktur. ChatGPT veya GitHub Copilot planınızı ya da bir API anahtarını bağlayın, Pi onu kullanır.</string>
+    <string name="signin_pi_connect_note">ChatGPT veya GitHub Copilot planınızla buradan giriş yapın. Başka bir sağlayıcı veya API anahtarı için Pi’nin kendi ekranı açılır: orada %1$s yazın. %2$s orada birini kaldırır.</string>
     <string name="account_tagline_pi">Bağladığınız bir plan veya API anahtarını kullanır</string>
     <string name="models_default_pi">Pi\'nin varsayılan modeli</string>
     <string name="setup_step_install_pi">Wren kendi küçük Linux\'unu ve %1$s ajanını indirir (Node.js ile yaklaşık 80 MB).</string>
-    <string name="setup_step_signin_pi">Pi\'nin kendi ekranında bir sağlayıcı bağlayın (orada /login): Claude, ChatGPT veya GitHub Copilot planınız ya da bir API anahtarı.</string>
+    <string name="setup_step_signin_pi">Pi\'nin kendi ekranında bir sağlayıcı bağlayın (orada /login): ChatGPT veya GitHub Copilot planınız ya da bir API anahtarı.</string>
 
     <!-- Agents and models (2.4.0): what new chats use, what's connected, Add a connection, Sign in with OpenRouter, one API service's screen. -->
     <string name="agents_lead">Sizin için hangi ajanın çalıştığı ve neyle çalıştığı.</string>
@@ -2015,7 +2011,7 @@
     <string name="conn_copilot">GitHub Copilot</string>
     <string name="conn_copilot_sub">GitHub ile giriş yap</string>
     <string name="conn_pi">Planınız, Pi\'de</string>
-    <string name="conn_pi_sub">Claude, ChatGPT veya Copilot: Pi\'nin kendi ekranından giriş yapın</string>
+    <string name="conn_pi_sub">ChatGPT veya Copilot: Pi\'nin kendi ekranından giriş yapın</string>
     <string name="conn_mistral_account">Mistral hesabı</string>
     <string name="conn_meta_account">Meta hesabı</string>
     <string name="conn_pi_connected">Bağlı: %1$s</string>
@@ -2632,20 +2628,20 @@
     <string name="voice_bar_too_long">%1$d dakika sonra duraklatıldı. Sürdürmek için Devam et\'e dokunun.</string>
     <string name="account_tagline_hermes">Bağladığınız bir plan veya API anahtarını kullanır</string>
     <string name="models_default_hermes">Hermes\'in varsayılan modeli</string>
-    <string name="setup_step_signin_hermes">ChatGPT veya Claude planınızla giriş yapın ya da başka bir sağlayıcı veya API anahtarı bağlayın.</string>
+    <string name="setup_step_signin_hermes">ChatGPT planınızla giriş yapın ya da başka bir sağlayıcı veya API anahtarı bağlayın.</string>
     <string name="setup_step_install_hermes">Wren kendi küçük Linux\'unu ve %1$s\'yi indirir (Python ile yaklaşık 210 MB).</string>
-    <string name="onboarding_brain_hermes">ChatGPT veya Claude planınızı ya da bir API anahtarını kullanır. Öğrendiklerini hatırlar ve kendi becerilerini oluşturur.</string>
-    <string name="onboarding_agent_sign_in_hermes">ChatGPT veya Claude planınızla giriş yapın ya da başka bir sağlayıcı veya API anahtarı bağlayın.</string>
+    <string name="onboarding_brain_hermes">ChatGPT planınızı ya da bir API anahtarını kullanır. Öğrendiklerini hatırlar ve kendi becerilerini oluşturur.</string>
+    <string name="onboarding_agent_sign_in_hermes">ChatGPT planınızla giriş yapın ya da başka bir sağlayıcı veya API anahtarı bağlayın.</string>
     <string name="onboarding_agent_download_hermes">Bir kez yaklaşık 210 MB indirir (Wren\'in Linux\'u, Python ve Hermes).</string>
-    <string name="signin_install_sub_hermes">Hermes\'i Wren içinde bağladığınız bir sağlayıcıyla çalıştırır: ChatGPT veya Claude planınız ya da bir API anahtarı.</string>
+    <string name="signin_install_sub_hermes">Hermes\'i Wren içinde bağladığınız bir sağlayıcıyla çalıştırır: ChatGPT planınız ya da bir API anahtarı.</string>
     <string name="signin_install_size_hermes">Bir kez yaklaşık 210 MB indirir: Wren\'in Linux\'u, Python ve Hermes. Kurulduktan sonra yaklaşık 450 MB yer kaplar ve kurulum birkaç dakika sürer. Mümkünse Wi-Fi kullanın.</string>
     <string name="signin_hermes_ready">Hermes hazır</string>
-    <string name="signin_hermes_connect_text">Hermes\'in kendi modelleri yok. ChatGPT veya Claude planınızla giriş yapın ya da bir API anahtarı veya başka bir sağlayıcı bağlayın, Hermes onu kullanır.</string>
+    <string name="signin_hermes_connect_text">Hermes\'in kendi modelleri yok. ChatGPT planınızla giriş yapın ya da bir API anahtarı veya başka bir sağlayıcı bağlayın, Hermes onu kullanır.</string>
     <string name="signin_hermes_other">Başka bir sağlayıcı (Hermes\'in kendi kurulumu)</string>
     <string name="signin_hermes_sign_out_text">Hermes\'te bağlı tüm sağlayıcılardan çıkış yapılır ve API anahtarları ondan kaldırılır. Belleği, becerileri ve sohbetleri kalır; Wren\'de kayıtlı hizmetler de.</string>
     <string name="signin_hermes_chatgpt_code">Herhangi bir cihazda kodla ChatGPT</string>
     <string name="conn_hermes">Planınız, Hermes\'te</string>
-    <string name="conn_hermes_sub">ChatGPT, Claude veya Hermes\'in çalıştığı başka bir sağlayıcı</string>
+    <string name="conn_hermes_sub">ChatGPT veya Hermes\'in çalıştığı başka bir sağlayıcı</string>
     <string name="work_read">%1$s okundu</string>
     <string name="work_searched">\"%1$s\" arandı</string>
     <string name="work_listing">%1$s inceleniyor</string>
