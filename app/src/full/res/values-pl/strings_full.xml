@@ -172,7 +172,7 @@
     <string name="setup_chat_bubble">Dymek czatu</string>
     <string name="setup_chat_bubble_info">Unosi się nad innymi aplikacjami. Przeciągnij go na ✕, by go ukryć – karty zatwierdzenia i tak się pojawią, gdy agent będzie potrzebować twojej zgody.</string>
     <string name="setup_bubble_hide_in_app">Ukryj, gdy Wren jest otwarty</string>
-    <string name="setup_bubble_hide_in_app_info">Bez dymka nad własnymi ekranami Wren\'ego. Pojawi się tam mimo to, gdy czeka karta zatwierdzenia albo pytanie, i wróci, gdy wyjdziesz z Wren\'ego.</string>
+    <string name="setup_bubble_hide_in_app_info">Bez dymka nad własnymi ekranami Wrena. Pojawi się tam mimo to, gdy czeka karta zatwierdzenia albo pytanie, i wróci, gdy wyjdziesz z Wrena.</string>
     <string name="setup_tap_action">Kliknięcie dymka</string>
     <string name="setup_tap_panel">Panel</string>
     <string name="setup_tap_talk">Mów</string>
@@ -241,7 +241,7 @@
     <string name="background_default_info">Każdy czat nadal ma własny przełącznik w Opcjach czatu.</string>
     <string name="background_restart">Uruchom ponownie po restarcie telefonu</string>
     <string name="background_restart_info">Po ponownym uruchomieniu telefonu Wren sam włączy Debugowanie bezprzewodowe i uruchomi pomocnika, gdy telefon zostanie odblokowany. Po restarcie potrzebne jest Wi-Fi, w sieci, w której Debugowanie bezprzewodowe jest zawsze dozwolone. Jeśli się nie udało, kliknij Uruchom teraz.</string>
-    <string name="background_restart_cant">Ten telefon nie pozwala Wren\'emu samodzielnie włączyć Debugowania bezprzewodowego, więc tutaj to nie zadziała: po ponownym uruchomieniu telefonu kliknij Uruchom teraz.</string>
+    <string name="background_restart_cant">Ten telefon nie pozwala Wrenowi samodzielnie włączyć Debugowania bezprzewodowego, więc tutaj to nie zadziała: po ponownym uruchomieniu telefonu kliknij Uruchom teraz.</string>
     <string name="chat_bg_connected">Połączono</string>
     <string name="chat_bg_disconnected">Brak połączenia</string>
     <string name="chat_bg_not_set_up">Nie skonfigurowano</string>

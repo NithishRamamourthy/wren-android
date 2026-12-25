@@ -44,6 +44,11 @@ def suffixes(path, s):
         for a, b in (("가", "이"), ("를", "을"), ("는", "은"), ("와", "과"), ("로", "으로"), ("라는", "이라는"), ("예요", "이에요"),
                      ("랑", "이랑"), ("나", "이나"), ("였", "이었")):
             s = re.sub(r"Wren%s(?![가-힣])" % a if a != "였" else "Wren였", "Wren" + b, s)
+    for lang, pairs in (("values-cs", (("Wrenho", "Wrena"), ("Wrenmu", "Wrenovi"), ("Wrenm", "Wrenem"))),
+                        ("values-pl", (("Wren\\'ego", "Wrena"), ("Wren\\'emu", "Wrenowi"), ("Wrenm", "Wrenem")))):
+        if lang in folder:
+            for a, b in pairs:
+                s = re.sub(re.escape(a) + r"(?!\w)", b, s)
     return s
 
 
