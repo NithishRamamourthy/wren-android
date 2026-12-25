@@ -547,4 +547,17 @@ final class Models {
         String[] row = row(backend, model);
         return row != null ? row[1] : pretty(model);
     }
+
+    /**
+     * What a run cost, for a chat that is billed per use to the user's own Anthropic key: the line for its steps, or null.
+     * dollars is Claude Code's own count. Not for a plan, which isn't billed per run, nor for another service, whose
+     * prices Claude Code doesn't know.
+     */
+    static String runCost(android.content.Context c, Sessions.Session ses, double dollars) {
+        if (!"claude".equals(ses.backend) || !(dollars > 0)) return null;
+        String m = ses.model == null || ses.model.isEmpty() ? agentDefault("claude") : ses.model;
+        Providers.P p = Providers.of(m);
+        if (p == null || !Relay.xApiKey(true, p.anthropic)) return null;
+        return c.getString(R.string.wren_run_cost, String.format(java.util.Locale.ROOT, dollars < 0.1 ? "%.3f" : "%.2f", dollars));
+    }
 }

@@ -13,8 +13,8 @@ import android.view.Window;
  */
 final class Theme {
     static final String[][] ACCENTS = {
-            {"#D97757", "Coral"}, {"#4F8BFF", "Ocean"}, {"#3FB98A", "Mint"},
-            {"#9A7CFF", "Violet"}, {"#E5678F", "Rose"}, {"#E0A43A", "Amber"},
+            {"#8F88FF", "Violet"}, {"#4F8BFF", "Ocean"}, {"#3FB98A", "Mint"},
+            {"#D97757", "Coral"}, {"#E5678F", "Rose"}, {"#E0A43A", "Amber"},
     };
     static final String[][] SURFACES = {{"warm", "Warm"}, {"neutral", "Neutral"}, {"black", "Black"}};
     static final String[][] MODES = {{"system", "System"}, {"light", "Light"}, {"dark", "Dark"}};
@@ -26,8 +26,8 @@ final class Theme {
 
     /** {@link #ACCENTS} with the colour names in the user's language (the labels above are English). */
     static String[][] accents(Context c) {
-        return labeled(c, ACCENTS, R.string.prefs_accent_coral, R.string.prefs_accent_ocean, R.string.prefs_accent_mint,
-                R.string.prefs_accent_violet, R.string.prefs_accent_rose, R.string.prefs_accent_amber);
+        return labeled(c, ACCENTS, R.string.prefs_accent_violet, R.string.prefs_accent_ocean, R.string.prefs_accent_mint,
+                R.string.prefs_accent_coral, R.string.prefs_accent_rose, R.string.prefs_accent_amber);
     }
 
     /** {@link #SURFACES} with labels in the user's language. */

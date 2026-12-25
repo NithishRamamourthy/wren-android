@@ -39,9 +39,11 @@ import static dev.nithish.wren.Ui.*;
  */
 public final class Updates extends BroadcastReceiver {
     /** For the agent (update_wren), so English; the sheet shows R.string.update_failed_manual instead. */
-    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (wren.apk), or with Obtainium "
-            + "for automatic updates (see " + REPO + "#updating).";
-    private static final String API = "https://api.github.com/repos/ghorbelhamdi/buddy-android/releases/latest";
+    static final String MANUAL = "You can also get it at " + REPO + "/releases/latest (wren.apk).";
+    private static final String NAME = REPO.replace("https://github.com/", "");
+    private static final String API = "https://api.github.com/repos/" + NAME + "/releases/latest";
+    /** Where gh puts a release's APK, in Wren's Linux. */
+    private static final String GH_FILE = "root/.wren/update/wren.apk";
     private static final String CHANNEL = "updates", ACTION_MUTE = "dev.nithish.wren.MUTE_UPDATES";
     private static final int ID = 3;
     private static final long DAY = 24 * 3600_000L;
@@ -49,8 +51,11 @@ public final class Updates extends BroadcastReceiver {
     /** The latest release. */
     static final class Release {
         final String version, notes, apkUrl;
+        /** The repository is private: the release came through the user's own GitHub sign-in (GitHub.java), and so does its APK. */
+        final boolean viaGh;
 
-        Release(String version, String notes, String apkUrl) {
+        Release(String version, String notes, String apkUrl, boolean viaGh) {
+            this.viaGh = viaGh;
             this.version = version;
             this.notes = notes;
             this.apkUrl = apkUrl;
@@ -61,9 +66,24 @@ public final class Updates extends BroadcastReceiver {
         }
     }
 
-    /** Asks GitHub (network: call off the main thread). */
-    static Release latest() throws Exception {
-        JSONObject rel = new JSONObject(get(API));
+    /**
+     * Asks GitHub (network: call off the main thread). Wren's repository can be private, and GitHub then says "not found"
+     * to anyone who isn't signed in: the GitHub CLI in Wren's Linux asks instead, once the user has signed it in
+     * (Settings → Agents and models → GitHub). The sign-in stays with gh: Wren never reads it.
+     */
+    static Release latest(Context c) throws Exception {
+        String said;
+        boolean viaGh = false;
+        try {
+            said = get(API);
+        } catch (java.io.FileNotFoundException notFound) {
+            said = Linux.installed(c) ? Linux.exec(c, "command -v gh >/dev/null && gh api repos/" + NAME + "/releases/latest 2>/dev/null", 40) : "";
+            int end = said.lastIndexOf("\n[exit 0]");
+            if (end < 0) throw new IOException(c.getString(R.string.wren_update_github));
+            said = said.substring(0, end);
+            viaGh = true;
+        }
+        JSONObject rel = new JSONObject(said);
         String apk = null;
         JSONArray assets = rel.optJSONArray("assets");
         for (int i = 0; assets != null && i < assets.length(); i++) {
@@ -73,7 +93,7 @@ public final class Updates extends BroadcastReceiver {
         }
         String notes = rel.optString("body").trim();
         if (notes.length() > 1200) notes = notes.substring(0, 1200) + "…";
-        return new Release(rel.optString("tag_name").replaceFirst("^v", ""), notes, apk);
+        return new Release(rel.optString("tag_name").replaceFirst("^v", ""), notes, apk, viaGh);
     }
 
     /** Result of {@link #install}: the installer is open, or Android's "allow installs" page is (then try again). */
@@ -94,7 +114,10 @@ public final class Updates extends BroadcastReceiver {
     private static String install(Context c, Release r, boolean user) {
         if (r.apkUrl == null) return user ? c.getString(R.string.update_error_no_apk) : "The release has no wren.apk yet.";
         File out = FilesProvider.apkFile(c);
-        try {
+        if (r.viaGh) {
+            String err = fetchWithGh(c, r, out);
+            if (err != null) return user ? c.getString(R.string.update_error_download, err) : "The download failed (" + err + ").";
+        } else try {
             HttpURLConnection h = (HttpURLConnection) new URL(r.apkUrl).openConnection();
             h.setConnectTimeout(10000);
             h.setReadTimeout(60000);
@@ -112,6 +135,8 @@ public final class Updates extends BroadcastReceiver {
             return user ? c.getString(R.string.update_error_not_newer)
                     : "The downloaded file isn't a newer Wren, so it wasn't opened.";
         }
+        // Android refuses an update signed with another key, with no reason the user could act on: said here instead
+        if (!sameKey(c, out)) return c.getString(R.string.wren_update_key);
         // the user's own tap on Update, and they chose installs without Android's dialog: the helper installs it and
         // opens Wren again. That only comes back when it didn't install; Android's installer is then the way, as ever.
         // (an agent's update_wren still opens the installer: its word that the user said yes isn't the user's tap)
@@ -135,6 +160,41 @@ public final class Updates extends BroadcastReceiver {
         return OPENED;
     }
 
+    /** The release's wren.apk through gh, into out. Null, or what went wrong. */
+    private static String fetchWithGh(Context c, Release r, File out) {
+        if (!r.version.matches("[0-9A-Za-z._-]{1,40}")) return "unexpected version " + r.version;
+        File got = new File(Linux.root(c), GH_FILE);
+        try {
+            String said = Linux.exec(c, "mkdir -p /root/.wren/update && gh release download 'v" + r.version + "' -R " + NAME
+                    + " -p wren.apk -O /" + GH_FILE + " --clobber 2>&1", 600);
+            if (!said.contains("[exit 0]")) return said.trim();
+            try (InputStream in = new java.io.FileInputStream(got); OutputStream o = new FileOutputStream(out)) {
+                copy(in, o);
+            }
+            return null;
+        } catch (Exception e) {
+            return String.valueOf(e.getMessage());
+        } finally {
+            got.delete();
+        }
+    }
+
+    /** Is this APK signed with the key the installed Wren is signed with? True when it can't be told: Android decides then. */
+    private static boolean sameKey(Context c, File apk) {
+        try {
+            android.content.pm.PackageManager pm = c.getPackageManager();
+            int f = android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES;
+            android.content.pm.SigningInfo here = pm.getPackageInfo(c.getPackageName(), f).signingInfo;
+            android.content.pm.PackageInfo there = pm.getPackageArchiveInfo(apk.getPath(), f);
+            if (here == null || there == null || there.signingInfo == null) return true;
+            android.content.pm.Signature[] a = here.getApkContentsSigners(), b = there.signingInfo.getApkContentsSigners();
+            return a == null || b == null || b.length == 0
+                    || new java.util.HashSet<>(java.util.Arrays.asList(a)).equals(new java.util.HashSet<>(java.util.Arrays.asList(b)));
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
     /** When an installer was last opened: Play's windows count as part of it only for a while after (see Installs). */
     static volatile long installerOpenedAt;
     /** The app that installer is for. */
@@ -156,7 +216,7 @@ public final class Updates extends BroadcastReceiver {
         if (now - Prefs.updateCheckedAt(c) < DAY) return;
         new Thread(() -> {
             try {
-                Release r = latest();
+                Release r = latest(c);
                 Prefs.setUpdateCheckedAt(c, now);
                 if (r.newer() && r.apkUrl != null && !r.version.equals(Prefs.updateNotified(c))) {
                     notify(c, r);
@@ -218,9 +278,11 @@ public final class Updates extends BroadcastReceiver {
         new Thread(() -> {
             Release r;
             try {
-                r = latest();
+                r = latest(a);
             } catch (Exception e) {
-                main.post(() -> Toast.makeText(a, R.string.update_check_failed, Toast.LENGTH_LONG).show());
+                String needs = a.getString(R.string.wren_update_github);
+                main.post(() -> Toast.makeText(a, needs.equals(e.getMessage()) ? needs : a.getString(R.string.update_check_failed),
+                        Toast.LENGTH_LONG).show());
                 return;
             }
             main.post(() -> {
@@ -279,8 +341,8 @@ public final class Updates extends BroadcastReceiver {
                         update.setEnabled(true);
                         update.setText(R.string.update_action);
                     } else {
-                        Toast.makeText(a, a.getString(R.string.update_failed_manual, res, REPO + "/releases/latest",
-                                REPO + "#updating"), Toast.LENGTH_LONG).show();
+                        Toast.makeText(a, a.getString(R.string.wren_update_failed, res, REPO + "/releases/latest"),
+                                Toast.LENGTH_LONG).show();
                         update.setEnabled(true);
                         update.setText(R.string.update_action);
                     }

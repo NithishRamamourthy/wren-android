@@ -46,11 +46,12 @@ final class ScreenGuard {
         String pkg = ScreenTools.str(target.getPackageName());
         firstUse(c, pkg);
         String mode = mode(c, pkg);
-        if ("trust".equals(mode)) return null;
+        boolean every = Prefs.askEveryTap(ctx); // (the user wants a card for each tap: no setting that spares one counts)
+        if ("trust".equals(mode) && !every) return null;
         String label = buttonLabel(target);
         // (what an incognito chat pressed isn't kept, and in Wren MCP nothing else would say so later)
         if (!Edition.MCP || !c.incognito) Guard.remember(ctx, label, pkg, screenTools.frontName(c));
-        if (!c.rule && Guard.listed(ctx, "allow", label, pkg)) return null; // the user said: never ask for this one
+        if (!c.rule && !every && Guard.listed(ctx, "allow", label, pkg)) return null; // the user said: never ask for this one
         AccessibilityNodeInfo field = screenTools.findFocusedInput(Edition.MCP); // (its text goes on the card)
         CharSequence draft = field == null || field.isShowingHintText() ? null : field.getText();
         Risk r = new Risk(Risk.Kind.TAP);
@@ -59,7 +60,7 @@ final class ScreenGuard {
         r.draft = draft == null ? null : draft.toString();
         r.floor = floor(pkg, target) || (hit != null && floor(ScreenTools.str(hit.getPackageName()), hit));
         boolean userAsks = Guard.listed(ctx, "ask", label, pkg);
-        boolean ask = userAsks || r.floor
+        boolean ask = every || userAsks || r.floor
                 || (Prefs.guardBuiltin(ctx) && (riskyLabel(target) != null || (hit != null && riskyLabel(hit) != null)));
         if (!ask) return "smart".equals(mode) ? review(c, r, target, field, true) : null;
         r.send = sends(ctx, target) || (hit != null && sends(ctx, hit));
@@ -70,7 +71,7 @@ final class ScreenGuard {
         // switch or a button on the user's list, which have no such word
         r.otherRisk = !r.send && (otherRisk(target) || otherRisk(hit));
         // the run rule covers a button that only sends, and not one the user listed as always asking
-        r.ruleEligible = !userAsks && sends(ctx, target) && (hit == null || riskyLabel(hit) == null || sends(ctx, hit));
+        r.ruleEligible = !every && !userAsks && sends(ctx, target) && (hit == null || riskyLabel(hit) == null || sends(ctx, hit));
         return approve(c, r, target, field);
     }
 
@@ -81,7 +82,9 @@ final class ScreenGuard {
     String guardEnter(ScreenCall c, AccessibilityNodeInfo field, String mode, String text, boolean web) throws InterruptedException {
         if (Edition.MCP) GO.remove();
         boolean smart = "smart".equals(mode);
-        if (!smart && !"hard".equals(mode)) return null;
+        boolean every = Prefs.askEveryTap(ctx);
+        if (every) smart = false; // (asked by a card, as Hard does)
+        else if (!smart && !"hard".equals(mode)) return null;
         Risk r = new Risk(Risk.Kind.ENTER);
         r.pkg = ScreenTools.str(field.getPackageName());
         r.draft = text;
@@ -92,7 +95,7 @@ final class ScreenGuard {
         boolean byRule = r.send && !field.isPassword();
         if (smart) return review(c, r, field, field, byRule);
         r.named = r.send;
-        r.ruleEligible = byRule;
+        r.ruleEligible = byRule && !every;
         return approve(c, r, field, field);
     }
 

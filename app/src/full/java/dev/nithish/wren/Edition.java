@@ -31,10 +31,10 @@ final class Edition {
     static final String SSH_HOST = "wren";
 
     /**
-     * Wren's apps (Ids.ours): their windows are off-limits to agents, none may be allowed without asking, and their
-     * calls never pause the phone. Wren Code's and Wren MCP's count too, as they can be installed beside this one.
+     * Wren's app (Ids.ours): its windows are off-limits to agents, it may not be allowed without asking, and its calls
+     * never pause the phone.
      */
-    static final String[] OWN_APPS = {"dev.nithish.wren", "app.wren.code", "app.wren.mcp"};
+    static final String[] OWN_APPS = {"dev.nithish.wren"};
 
     /** The one of them with the chats the screen's agents answer in: they may bring the user back to it (open_app). */
     static final String CHAT_APP = "dev.nithish.wren";
@@ -81,6 +81,7 @@ final class Edition {
 
     /** The core is starting: what only this app does then. */
     static void onCoreStart(WrenCore c) {
+        StartWidget.follow(c); // the widget and the tile say when a chat works
         HiddenMute.check(c); // apps an earlier Wren silenced on a hidden screen are heard again
         // after an update: the earlier version's helper, still running, starts this one's (issue #79)
         c.mainHandler().postDelayed(() -> Background.afterUpdate(c), 5000);

@@ -1039,8 +1039,9 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
                 String windows = "$r = $null; $r = Invoke-RestMethod -Method Post \"" + url + "$env:COMPUTERNAME\"; "
                         + "if ($r) { claude mcp remove -s user phone 2>$null; claude mcp add -s user --transport http phone "
                         + "$r.url --header (\"Authorization: \" + $r.headers.Authorization) }";
-                // any other MCP app: the npm bridge, which pairs the same way on its first tool call (mcp-bridge/README.md)
-                String other = "npx -y wren-phone-bridge\nWREN_URL=http://" + at.getHostAddress() + ":" + McpServer.PORT;
+                // any other MCP app: the bridge in Wren's repository, which pairs the same way on its first tool call
+                // (mcp-bridge/README.md)
+                String other = "git clone " + REPO + "\nnode wren-android/mcp-bridge/bridge.mjs\nWREN_URL=http://" + at.getHostAddress() + ":" + McpServer.PORT;
                 for (String[] k : new String[][]{{"Claude Code · Mac · Linux · WSL", unix}, {"Claude Code · Windows PowerShell", windows},
                         {"Other MCP apps (Node.js 18+): command and environment", other}}) {
                     final String cmd = k[1];
@@ -1725,7 +1726,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         boolean wallpaper = Prefs.accentFromWallpaper(this);
         boolean preset = wallpaper;
         for (String[] a : Theme.accents(this)) {
-            int col = Theme.parse(a[0], 0xFFD97757);
+            int col = Theme.parse(a[0], 0xFF8F88FF);
             boolean on = col == current && !wallpaper;
             preset |= on;
             r.addView(swatch(col, on, 0, a[1], v -> {
@@ -2509,7 +2510,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
     /** The bundled components (third_party/ in the repo, packed into the APK) and their licence texts. */
     static String licenceText(android.content.Context c) {
         StringBuilder sb = new StringBuilder();
-        for (String f : new String[]{"README.md", "proot-LICENSE.txt", "talloc-LICENSE.txt", "libandroid-shmem-LICENSE.txt",
+        for (String f : new String[]{"README.md", "buddy/LICENSE", "proot-LICENSE.txt", "talloc-LICENSE.txt", "libandroid-shmem-LICENSE.txt",
                 "jlatexmath-LICENSE.txt", "sherpa-onnx-LICENSE.txt"}) {
             try (java.io.InputStream in = c.getAssets().open("third_party/" + f)) {
                 java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();

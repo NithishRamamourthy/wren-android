@@ -2646,6 +2646,8 @@ final class ChatHub {
                 }
                 boolean error = ev.optBoolean("is_error") || !"success".equals(ev.optString("subtype", "success"));
                 String r = ev.optString("result", "").trim();
+                String cost = Models.runCost(app, ses, ev.optDouble("total_cost_usd", 0));
+                if (cost != null) add(ses, Kind.STEP, cost);
                 if (error && ses.outcome == null) ses.outcome = "failed";
                 if (error) {
                     String shown = r.isEmpty() ? app.getString(R.string.hub_agent_stopped, ses.brainName()) : r;

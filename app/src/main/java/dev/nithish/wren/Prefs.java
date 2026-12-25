@@ -302,6 +302,15 @@ final class Prefs {
         sp(c).edit().putString("backend", backend).apply();
     }
 
+    /** Ask before every tap: a card for each one, in every app and for every chat. Off by default. */
+    static boolean askEveryTap(Context c) {
+        return sp(c).getBoolean("ask_every_tap", false);
+    }
+
+    static void setAskEveryTap(Context c, boolean on) {
+        sp(c).edit().putBoolean("ask_every_tap", on).apply();
+    }
+
     /**
      * Agents (any MCP client, e.g. Claude Code testing Wren) may tap and type in Wren's own screens, except the
      * bubble, approval cards, App permissions and the developer switches. Off by default.
@@ -723,7 +732,7 @@ final class Prefs {
         if (android.os.Build.VERSION.SDK_INT >= 31 && accentFromWallpaper(c)) { // (the check here too: for lint)
             return c.getColor(android.R.color.system_accent1_500) | 0xFF000000;
         }
-        return sp(c).getInt("accent", 0xFFD97757);
+        return sp(c).getInt("accent", 0xFF8F88FF);
     }
 
     static void setAccent(Context c, int color) {
@@ -777,7 +786,7 @@ final class Prefs {
 
     /** Surface style: "warm", "neutral" or "black" (black applies in dark mode only). */
     static String surface(Context c) {
-        return sp(c).getString("surface", "warm");
+        return sp(c).getString("surface", "neutral");
     }
 
     static void setSurface(Context c, String s) {

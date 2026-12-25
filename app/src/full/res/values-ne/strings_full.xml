@@ -52,7 +52,6 @@
     <string name="update_error_no_apk">यो रिलिजमा अझै wren.apk छैन।</string>
     <string name="update_error_download">डाउनलोड असफल भयो (%1$s)।</string>
     <string name="update_error_not_newer">डाउनलोड गरिएको फाइल नयाँ Wren होइन, त्यसैले खोलिएन।</string>
-    <string name="update_failed_manual">%1$s तपाईं यसलाई %2$s (wren.apk) बाट पनि लिन सक्नुहुन्छ, वा स्वचालित अपडेटका लागि Obtainium प्रयोग गर्न सक्नुहुन्छ (%3$s हेर्नुहोस्)।</string>
 
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="bubble_face_description">Wren। खोल्न ट्याप गर्नुहोस्, कार्यहरूका लागि थिचिराख्नुहोस्</string>

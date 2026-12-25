@@ -139,7 +139,8 @@ final class ScreenTools implements ToolProvider {
                 "Tap an element (by id from the last read_screen) or a screen coordinate in pixels. The result says NOTHING CHANGED "
                         + "when the screen reads the same afterwards, and an element under another window isn't tapped.",
                 Tools.props().put("element", Tools.intProp("Element id from read_screen"))
-                        .put("x", Tools.intProp("X in screen pixels")).put("y", Tools.intProp("Y in screen pixels")))));
+                        .put("x", Tools.intProp("X in screen pixels")).put("y", Tools.intProp("Y in screen pixels"))
+                        .put("double", Tools.boolProp("true: double-tap, to zoom a photo or a map, say")))));
         into.put(withMeta(Tools.tool("long_press",
                 "Press and hold an element (by id from the last read_screen) or a screen coordinate in pixels, for "
                         + "about 0.7 s. Use it for what apps put behind a long press: a message's or item's menu (reply, "
@@ -1780,6 +1781,7 @@ final class ScreenTools implements ToolProvider {
             x = r.centerX();
             y = r.centerY();
             if (!n.isVisibleToUser() || r.isEmpty()) {
+                if (!longPress && a.optBoolean("double")) return "Element is not visible; scroll to it first.";
                 // (the click below goes to the element itself, whatever a list has put in it since it was read)
                 if (Edition.MCP && !n.refresh()) throw new ScreenGuard.Unread();
                 String was = ScreenGuard.says(n);
@@ -1867,9 +1869,10 @@ final class ScreenTools implements ToolProvider {
         p.moveTo(x, y);
         String before = beforeAction();
         copies(c, n != null ? n : hit);
-        boolean ok = gesture(c, p, longPress ? 700 : 60);
+        boolean twice = !longPress && a.optBoolean("double");
+        boolean ok = gesture(c, p, longPress ? 700 : 60, twice);
         if (Edition.MCP) ScreenGuard.did(ok);
-        String done = (ok ? (longPress ? "Long-pressed" : "Tapped") : "Gesture was cancelled at") + " (" + x + ", " + y + ")." + note;
+        String done = (ok ? (longPress ? "Long-pressed" : twice ? "Double-tapped" : "Tapped") : "Gesture was cancelled at") + " (" + x + ", " + y + ")." + note;
         if (!ok) return done + " Call read_screen to see the result.";
         String after = afterAction(c, before, 1200);
         return done + (after.isEmpty() ? " Call read_screen to see the result." : after);
@@ -2304,9 +2307,21 @@ final class ScreenTools implements ToolProvider {
     }
 
     private boolean gesture(ScreenCall c, Stroke path, long durationMs) throws InterruptedException {
+        return gesture(c, path, durationMs, false);
+    }
+
+    /** From the first touch to the second of a double tap: Android counts one from 40 ms to 300 ms after the first. */
+    private static final long DOUBLE_TAP_MS = 160;
+
+    /** twice: the same again, as one double tap. */
+    private boolean gesture(ScreenCall c, Stroke path, long durationMs, boolean twice) throws InterruptedException {
         if (Tools.background()) { // the helper touches the chat's display; nothing of the real screen is in the way
             touching(c);
             boolean ok = host.displays().gesture(ctx, c.screenKey(), path.points, durationMs);
+            if (ok && twice) {
+                Thread.sleep(60);
+                ok = host.displays().gesture(ctx, c.screenKey(), path.points, durationMs);
+            }
             Thread.sleep(250);
             return ok;
         }
@@ -2314,10 +2329,13 @@ final class ScreenTools implements ToolProvider {
         try {
             final CountDownLatch done = new CountDownLatch(1);
             final boolean[] ok = {false};
-            GestureDescription g = new GestureDescription.Builder()
-                    .addStroke(new GestureDescription.StrokeDescription(path, 0, durationMs)).build();
+            GestureDescription.Builder b = new GestureDescription.Builder()
+                    .addStroke(new GestureDescription.StrokeDescription(path, 0, durationMs));
+            if (twice) b.addStroke(new GestureDescription.StrokeDescription(path, DOUBLE_TAP_MS, durationMs));
+            GestureDescription g = b.build();
+            final long all = twice ? DOUBLE_TAP_MS + durationMs : durationMs;
             if (screen().paused()) return false; // the user took the phone since this call began
-            touching(c).autoPauser().ownGesture(durationMs); // Wren's own touch: not the user taking the phone
+            touching(c).autoPauser().ownGesture(all); // Wren's own touch: not the user taking the phone
             boolean dispatched = screen().dispatchGesture(g, new AccessibilityService.GestureResultCallback() {
                 @Override
                 public void onCompleted(GestureDescription d) {
@@ -2331,7 +2349,7 @@ final class ScreenTools implements ToolProvider {
                 }
             }, host.main());
             if (!dispatched) return false;
-            done.await(durationMs + 3000, TimeUnit.MILLISECONDS);
+            done.await(all + 3000, TimeUnit.MILLISECONDS);
             Thread.sleep(250);
             return ok[0];
         } finally {
