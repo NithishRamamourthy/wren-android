@@ -49,14 +49,14 @@ C
 cc -O1 -Wall -shared -fPIC -Ithird_party/sherpa-onnx -o "$out/libsherpa-onnx-c-api.so" "$out/stub.c" -lm
 cc -O1 -Wall -Wextra -Werror -Ithird_party/sherpa-onnx -o "$out/wake" native/wake.c -ldl -lm
 cat > "$out/test.py" <<'P'
-import os, random, struct, subprocess, sys
+import random, struct, subprocess, sys
 d = sys.argv[1]
 random.seed(1)
 def sound(seconds, level): return [random.uniform(-level, level) for _ in range(int(seconds * 16000))]
 def run(samples, version="2.0.1"):
     b = b"".join(struct.pack("<h", int(max(-1, min(1, v)) * 32767)) for v in samples)
-    p = subprocess.run([d + "/wake", "/models", version, "0.05", "A B\nC"], input=b, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                       env=dict(os.environ, LD_LIBRARY_PATH=d), timeout=60)
+    p = subprocess.run([d + "/wake", "/models", version, "0.05", "A B\nC", d], input=b, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       timeout=60)
     return p.returncode, p.stdout.decode().split("\n")[:-1], p.stderr.decode().split("\n")[:-1]
 bad = 0
 def check(what, ok, got):
