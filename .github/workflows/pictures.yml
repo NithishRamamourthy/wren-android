@@ -1,0 +1,24 @@
+# Temporary: fetches the emulator pictures the last 0.3.0 check took, for the README. Not for main.
+name: Pictures
+on:
+  push:
+    branches: [readme-pictures]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download 51762357674 -n smoke -D smoke
+          mkdir out; cd smoke
+          for f in *.png; do convert "$f" -resize 460x -quality 80 "../out/${f%.png}.jpg"; done
+          cd ../out; ls
+          git init -q; git checkout -q -b readme-pictures-out; git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures to look at [skip ci]"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO" readme-pictures-out
