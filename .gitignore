@@ -7,3 +7,12 @@ local.properties
 *.iml
 .DS_Store
 captures/
+.kotlin/
+
+# native libraries, built from source by native/build.sh, and the engine, by tools/engine_for_gradle.sh
+app/src/main/jniLibs/
+app/src/engine/
+native/build/
+
+__pycache__/
+node_modules/
