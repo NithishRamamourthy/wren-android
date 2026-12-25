@@ -8,17 +8,17 @@
   getIdentifier("name", "string", ...), has a default (values/) in one of the app's res folders. javac only proves
   the name exists somewhere, and a string with no default crashes in every language that lacks it.
 - Every resource that has a translation in some values-<language> folder also has a default.
-- Every string, plurals and array in a res-overlay folder (Buddy Code's rewordings) is in that folder's values/ and in
+- Every string, plurals and array in a res-overlay folder (Wren Code's rewordings) is in that folder's values/ and in
   each values-<language> folder of app/src/main/res; one marked translatable="false" needs only the languages where
   a base folder has it. Otherwise the base's translation wins for people who use the phone in that language.
 - Each base res folder (app/src/main/res and the folders strings move into) holds each translatable string in all the
   languages, which are the values-<language> folders of app/src/main/res: one that is missing would show in English.
   No two base folders define the same resource in the same values folder.
 
-With --wording it also reads what Buddy Code says: the English text it ends up with, its own wording first, of every
+With --wording it also reads what Wren Code says: the English text it ends up with, its own wording first, of every
 string its Java, manifest and res name, and of the tools' names, which are looked up by name. None may name a part only
-the full Buddy has, or say that Buddy does what only its accessibility service can (WORDS). EXCEPTIONS lists the
-strings that do and never show in Buddy Code, each with what keeps it off its screens; one that is no longer needed is
+the full Wren has, or say that Wren does what only its accessibility service can (WORDS). EXCEPTIONS lists the
+strings that do and never show in Wren Code, each with what keeps it off its screens; one that is no longer needed is
 a problem too.
 
 Prints the problems and PASS or FAIL per app; exits 1 when any app fails, 2 on bad arguments.
@@ -39,26 +39,26 @@ TYPES = {"string": "string", "plurals": "plurals", "string-array": "array", "int
          "array": "array"}
 LANGUAGE_DIR = re.compile(r"values(-[a-z]{2,3}(-r[A-Z]{2})?|-b\+[\w+]+)?$")
 
-# What Buddy Code may not say (--wording), in any case: it has none of these parts, and without the accessibility
+# What Wren Code may not say (--wording), in any case: it has none of these parts, and without the accessibility
 # service it can't come to the front or read a code off the browser's page by itself.
 WORDS = ("bubble", "accessibility", "phone control", "background mode", "hidden screen", "comes back by itself",
          "picks up the code", "restricted settings")
-# Strings with one of those words that Buddy Code's code names all the same: what keeps each off its screens, or the
+# Strings with one of those words that Wren Code's code names all the same: what keeps each off its screens, or the
 # stage of the editions' plan that takes it out.
 EXCEPTIONS = {
     "chat_keep_awake_bg_info": "ChatActivity, WebSettings: only where a hidden screen was seen to sleep with the phone's "
-                               "own (Prefs.backgroundSharedPower), which only the full Buddy's helper finds out",
-    "onphone_free_needs_helper": "OnPhonePanel: the Free memory row is only in the full Buddy (Edition.FULL)",
-    "parakeet_low_memory": "SetupActivity: Parakeet's row is only where Buddy may download engines "
+                               "own (Prefs.backgroundSharedPower), which only the full Wren's helper finds out",
+    "onphone_free_needs_helper": "OnPhonePanel: the Free memory row is only in the full Wren (Edition.FULL)",
+    "parakeet_low_memory": "SetupActivity: Parakeet's row is only where Wren may download engines "
                            "(Edition.DOWNLOADED_NATIVE)",
     "perms_modes_intro": "AppPermissionsActivity, WebSettings: only in an app that reaches the screen itself "
                          "(Edition.localScreen)",
-    "rules_access_restricted": "RulesActivity: in Buddy Code only when Google Play didn't install it, and then "
+    "rules_access_restricted": "RulesActivity: in Wren Code only when Google Play didn't install it, and then "
                                "the words are Android's own",
     "settings_bubble": "SetupActivity.pages: the page is taken out where Edition.full() is null",
     "settings_bubble_sub": "SetupActivity.pages: the page is taken out where Edition.full() is null",
     "schedule_wifi_named_note": "ChatActivity, the web page: only where a schedule can wait for a named network "
-                                "(Events.NAMED_WIFI), which is off in Buddy Code",
+                                "(Events.NAMED_WIFI), which is off in Wren Code",
     "setup_agents_tap_info": "WebDevices.LABELS: the web page shows it only in its preview, with T.caps.phoneControl",
     "setup_step_try_body": "SetupActivity.setupSection: only with phone control",
     "setup_step_try_done": "SetupActivity.setupSection: only with phone control",

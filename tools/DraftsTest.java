@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -90,7 +90,7 @@ public class DraftsTest {
             return fill(drafts.back(home, box())).redraw();
         }
 
-        /** A card from outside Buddy uses the box, and is done with it. */
+        /** A card from outside Wren uses the box, and is done with it. */
         Panel lend(String key) {
             return fill(drafts.lend(key, box()));
         }
@@ -235,7 +235,7 @@ public class DraftsTest {
         is("and stay with it", p.open("C").toString(), "C:");
         is("A has its own", p.open("A").toString(), "A:hello");
 
-        // a card from outside Buddy, over chat A
+        // a card from outside Wren, over chat A
         p = in("A", "hello");
         p.quote = "said";
         p.cards.add("card 1");

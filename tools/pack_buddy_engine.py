@@ -43,7 +43,7 @@ def payload(engine, source, dsp=None):
         module = elf(checked(dsp, 'build/libbuddy_q8_skel.so', 'build/SHA256SUMS'), 164, 1)
         symbol = b'buddy_q8_skel_handle_invoke'
         if symbol not in host or symbol not in module or b'npu-probe' not in host:
-            raise ValueError('Expected the matching Buddy Q8 host and DSP module')
+            raise ValueError('Expected the matching Wren Q8 host and DSP module')
         entries[native + 'libbuddy_q8_skel.so'] = module
     return entries
 

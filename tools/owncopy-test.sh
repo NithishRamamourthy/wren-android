@@ -6,5 +6,5 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/OwnCopy.java tools/OwnCopyTest.java
-java -cp "$out" app.buddy.assistant.OwnCopyTest
+javac -encoding UTF-8 -d "$out" app/src/main/java/dev/nithish/wren/OwnCopy.java tools/OwnCopyTest.java
+java -cp "$out" dev.nithish.wren.OwnCopyTest

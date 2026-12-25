@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 /** See tools/shell-guard-test.sh. */
 public final class ShellGuardTest {
@@ -11,17 +11,17 @@ public final class ShellGuardTest {
     }
 
     public static void main(String[] a) {
-        for (String app : new String[]{"app.buddy.assistant", "app.buddy.code", "app.buddy.mcp"}) {
-            if (!Ids.ours(app)) { bad++; System.out.println("FAIL not Buddy's: " + app); }
+        for (String app : new String[]{"dev.nithish.wren", "app.wren.code", "app.wren.mcp"}) {
+            if (!Ids.ours(app)) { bad++; System.out.println("FAIL not Wren's: " + app); }
             for (String c : new String[]{"pm clear ", "am force-stop ", "pm uninstall --user 0 ", "am start -n ", "pm revoke "})
                 is(true, c + app);
-            is(true, "sleep 1; am start " + app + "/app.buddy.assistant.MainActivity");
+            is(true, "sleep 1; am start " + app + "/dev.nithish.wren.MainActivity");
         }
-        if (Ids.ours("com.example.notes") || Ids.ours(null) || Ids.ours("")) { bad++; System.out.println("FAIL a stranger counts as Buddy"); }
+        if (Ids.ours("com.example.notes") || Ids.ours(null) || Ids.ours("")) { bad++; System.out.println("FAIL a stranger counts as Wren"); }
         for (String c : new String[]{"input tap 1 2", "ls; input text a", "/system/bin/input tap 1 2", "cmd  input tap 1 2",
                 "uiautomator dump", "settings put secure enabled_accessibility_services x", "settings get secure accessibility_enabled"})
             is(true, c);
-        for (String c : new String[]{"pm list packages", "pm clear com.example.notes", "am force-stop appXbuddyXcode",
+        for (String c : new String[]{"pm list packages", "pm clear com.example.notes", "am force-stop appXwrenXcode",
                 "getprop ro.product.cpu.abi", "ls /sdcard/input", "dumpsys battery", "logcat -d"})
             is(false, c);
         System.out.println(bad == 0 ? "ShellGuardTest: OK" : "ShellGuardTest: " + bad + " FAILED");

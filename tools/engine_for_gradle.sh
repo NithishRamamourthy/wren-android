@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The Buddy Engine for the Gradle build (.github/workflows/build.yml): its source at the commit in tools/ENGINE_COMMIT,
 # built with the NDK and put in the engine folder of tools/editions.list (app/src/engine, not in git), which only the
-# apps listed there take: the GitHub APK and Buddy Code. F-Droid's APK and Buddy MCP come without it, and with it
+# apps listed there take: the GitHub APK and Wren Code. F-Droid's APK and Wren MCP come without it, and with it
 # Qwen4. On the phone, tools/engine_from_repo.sh does the same for build.sh.
 #   ANDROID_NDK_HOME    the NDK
 #   BUDDY_ENGINE_REPO   the repo (default github.com/ghorbelhamdi/buddy-engine)
@@ -48,7 +48,7 @@ sys.dont_write_bytecode = True
 from guard import PAGE_16K, elf_info
 from pack_buddy_engine import payload
 entries = payload(Path(sys.argv[1]), Path(sys.argv[2]))
-# the guard's own rule for Buddy Code's libraries, asked here so a wrong build stops before the apps are built with it
+# the guard's own rule for Wren Code's libraries, asked here so a wrong build stops before the apps are built with it
 for name, data in entries.items():
     if name.endswith('.so'):
         aligns = elf_info(data)[1]

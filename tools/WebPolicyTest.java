@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 public class WebPolicyTest {
     public static void main(String[] args) {

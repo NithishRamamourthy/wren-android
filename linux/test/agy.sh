@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# buddy-agy, offline, in a folder that stands for Buddy's Linux: a stand-in curl serves local files, the "Debian
+# wren-agy, offline, in a folder that stands for Wren's Linux: a stand-in curl serves local files, the "Debian
 # packages" are plain tars, and Antigravity is a stand-in that starts only when the libraries and the loader are there.
 # Run by run.sh; exits 1 when a case fails.
 set -u
@@ -37,7 +37,7 @@ EOF2
 export T
 
 # An ELF file that asks for glibc's loader, at its end as Google's has it, or (static) for none. It can't run here:
-# $T/s/buddy-agy has the shell run it instead, as $T/bin/run-agy.
+# $T/s/wren-agy has the shell run it instead, as $T/bin/run-agy.
 elf() { # elf <file> <version> [static]
   python3 - "$@" <<'EOF2'
 import struct, sys
@@ -75,14 +75,14 @@ C=$T/www/libc6_2.36-9+deb12u14_arm64.deb G=$T/www/libgcc-s1_12.2.0-14+deb12u1_ar
 cp "$C" "$T/www/$(sum 1 "$C")"; cp "$G" "$T/www/$(sum 1 "$G")" # (Debian's archive has them by SHA-1)
 sed -e "s/^LIBC_SHA256=.*/LIBC_SHA256=$(sum 256 "$C")/" -e "s/^LIBC_SHA1=.*/LIBC_SHA1=$(sum 1 "$C")/" \
   -e "s/^LIBGCC_SHA256=.*/LIBGCC_SHA256=$(sum 256 "$G")/" -e "s/^LIBGCC_SHA1=.*/LIBGCC_SHA1=$(sum 1 "$G")/" \
-  -e 's/timeout 60 "$1" --version/timeout 60 run-agy "$1"/' ../buddy-agy > "$T/s/buddy-agy"
-cp ../buddy-progress "$T/s/"
+  -e 's/timeout 60 "$1" --version/timeout 60 run-agy "$1"/' ../wren-agy > "$T/s/wren-agy"
+cp ../wren-progress "$T/s/"
 
 n=0 failed=0
 fresh() { rm -rf "$T/root" "$T/home" "$T/gcompat" "$T/debian-gone"; mkdir -p "$T/root/lib" "$T/home/.local/bin"; }
 agy() { # agy <what>: $out, $code, and what was asked for in $T/curl.log
   : > "$T/curl.log"
-  out=$(HOME=$T/home R=$T/root BUDDY_AGY_ROOT=$T/root PATH=$T/bin:$PATH sh "$T/s/buddy-agy" "$1" 2>&1); code=$?
+  out=$(HOME=$T/home R=$T/root WREN_AGY_ROOT=$T/root PATH=$T/bin:$PATH sh "$T/s/wren-agy" "$1" 2>&1); code=$?
 }
 check() { # check <case> <condition>
   n=$((n + 1))
@@ -93,49 +93,49 @@ B=$T/home/.local/bin/agy L=$T/root/lib
 asked() { grep -c . "$T/curl.log"; }
 
 release 1.6.2
-fresh; agy --buddy-install
-check install '[ $code = 0 ] && [ "$out" = "Antigravity 1.6.2 is installed." ] && [ "$(version)" = 1.6.2 ] && [ "$(cat "$L/ld-linux-aarch64.so.1")" = loader ] && [ "$(head -n 1 "$T/root/etc/buddy/glibc")" = "debian 2.36-9+deb12u14" ] && [ ! -e "$T/home/.cache/buddy-agy" ]'
-agy --buddy-install
+fresh; agy --wren-install
+check install '[ $code = 0 ] && [ "$out" = "Antigravity 1.6.2 is installed." ] && [ "$(version)" = 1.6.2 ] && [ "$(cat "$L/ld-linux-aarch64.so.1")" = loader ] && [ "$(head -n 1 "$T/root/etc/wren/glibc")" = "debian 2.36-9+deb12u14" ] && [ ! -e "$T/home/.cache/wren-agy" ]'
+agy --wren-install
 check install-again-downloads-nothing '[ $code = 0 ] && [ "$out" = "Antigravity 1.6.2 is the newest version." ] && [ "$(asked)" = 1 ]'
-agy --buddy-ready
+agy --wren-ready
 check ready-asks-nothing '[ $code = 0 ] && [ -z "$out" ] && [ "$(asked)" = 0 ]'
-rm -rf "${L:?}" "$T/root/etc"; agy --buddy-ready
-check new-linux-same-home '[ $code = 0 ] && [ "$(asked)" = 2 ] && [ "$(cat "$L/ld-linux-aarch64.so.1")" = loader ] && [ -s "$T/root/etc/buddy/glibc" ]'
-rm "$L/aarch64-linux-gnu/libc.so.6"; agy --buddy-ready
+rm -rf "${L:?}" "$T/root/etc"; agy --wren-ready
+check new-linux-same-home '[ $code = 0 ] && [ "$(asked)" = 2 ] && [ "$(cat "$L/ld-linux-aarch64.so.1")" = loader ] && [ -s "$T/root/etc/wren/glibc" ]'
+rm "$L/aarch64-linux-gnu/libc.so.6"; agy --wren-ready
 check library-gone '[ $code = 0 ] && [ -s "$L/aarch64-linux-gnu/libc.so.6" ]'
 # cut off after the libraries, before the loader
-rm "$L/ld-linux-aarch64.so.1" "$T/root/etc/buddy/glibc"; agy --buddy-ready
+rm "$L/ld-linux-aarch64.so.1" "$T/root/etc/wren/glibc"; agy --wren-ready
 check cut-off-before-the-loader '[ $code = 0 ] && [ "$(cat "$L/ld-linux-aarch64.so.1")" = loader ]'
 
-release 1.6.3; agy --buddy-update
-check update '[ $code = 0 ] && [ "$(version)" = 1.6.3 ] && grep -qx "BUDDY_TO 1.6.3" <<<"$out" && grep -qx "BUDDY_PROGRESS install 0 0" <<<"$out"'
-release 1.6.1; agy --buddy-update
+release 1.6.3; agy --wren-update
+check update '[ $code = 0 ] && [ "$(version)" = 1.6.3 ] && grep -qx "WREN_TO 1.6.3" <<<"$out" && grep -qx "WREN_PROGRESS install 0 0" <<<"$out"'
+release 1.6.1; agy --wren-update
 check never-back '[ $code = 0 ] && [ "$(version)" = 1.6.3 ] && [ "$(asked)" = 1 ]'
-release 1.6.4 "$(printf '%0128d' 0)"; agy --buddy-update
-check bad-checksum '[ $code = 1 ] && [ "$(version)" = 1.6.3 ] && grep -q "didn.t match its checksum" <<<"$out" && [ ! -e "$T/home/.cache/buddy-agy" ]'
-rm "$T/www/linux_arm64.json"; agy --buddy-update
-check no-answer '[ $code = 1 ] && grep -qx "BUDDY_FAIL find" <<<"$out" && grep -q "error: 404" <<<"$out" && [ "$(version)" = 1.6.3 ]'
+release 1.6.4 "$(printf '%0128d' 0)"; agy --wren-update
+check bad-checksum '[ $code = 1 ] && [ "$(version)" = 1.6.3 ] && grep -q "didn.t match its checksum" <<<"$out" && [ ! -e "$T/home/.cache/wren-agy" ]'
+rm "$T/www/linux_arm64.json"; agy --wren-update
+check no-answer '[ $code = 1 ] && grep -qx "WREN_FAIL find" <<<"$out" && grep -q "error: 404" <<<"$out" && [ "$(version)" = 1.6.3 ]'
 
 # the static copies from before 1.6.2: nothing to do before a run, and an update brings the glibc with the new one
 release 1.6.2
-fresh; elf "$B" 1.6.1-static static; agy --buddy-ready
+fresh; elf "$B" 1.6.1-static static; agy --wren-ready
 check old-static-ready '[ $code = 0 ] && [ -z "$out" ] && [ "$(asked)" = 0 ] && [ ! -e "$L/aarch64-linux-gnu" ]'
-agy --buddy-update
+agy --wren-update
 check old-static-update '[ $code = 0 ] && [ "$(version)" = 1.6.2 ] && [ "$(cat "$L/ld-linux-aarch64.so.1")" = loader ]'
-fresh; elf "$B" 1.6.1-static static; mv "$C" "$C.away"; touch "$T/debian-gone"; mv "$T/www/$(sum 1 "$C.away")" "$T/s/kept"; agy --buddy-update
+fresh; elf "$B" 1.6.1-static static; mv "$C" "$C.away"; touch "$T/debian-gone"; mv "$T/www/$(sum 1 "$C.away")" "$T/s/kept"; agy --wren-update
 check old-static-kept-without-glibc '[ $code = 1 ] && [ "$(version)" = 1.6.1-static ] && [ ! -e "$L/ld-linux-aarch64.so.1" ] && grep -q "Couldn.t download Debian.s libc6" <<<"$out"'
 mv "$C.away" "$C"; mv "$T/s/kept" "$T/www/$(sum 1 "$C")"
-fresh; touch "$T/debian-gone"; agy --buddy-install
+fresh; touch "$T/debian-gone"; agy --wren-install
 check debian-archive '[ $code = 0 ] && [ "$(version)" = 1.6.2 ] && grep -q "^https://snapshot.debian.org/file/" "$T/curl.log"'
-fresh; cp "$C" "$T/s/kept"; echo x >> "$C"; agy --buddy-install; cp "$T/s/kept" "$C"
+fresh; cp "$C" "$T/s/kept"; echo x >> "$C"; agy --wren-install; cp "$T/s/kept" "$C"
 check wrong-file-from-debian '[ $code = 0 ] && grep -q "^https://snapshot.debian.org/file/" "$T/curl.log"'
 
 # a loader that is there already
-fresh; mkdir -p "$L/aarch64-linux-gnu"; printf loader > "$L/ld-linux-aarch64.so.1"; printf mine > "$L/aarch64-linux-gnu/libc.so.6"; printf mine > "$L/aarch64-linux-gnu/libgcc_s.so.1"; agy --buddy-install
-check working-glibc-kept '[ $code = 0 ] && [ "$(cat "$L/aarch64-linux-gnu/libc.so.6")" = mine ] && [ ! -L "$L/ld-linux-aarch64.so.1" ] && [ "$(head -n 1 "$T/root/etc/buddy/glibc")" = other ] && ! grep -q debian "$T/curl.log"'
-fresh; ln -s ld-musl-aarch64.so.1 "$L/ld-linux-aarch64.so.1"; agy --buddy-install
-check broken-loader-set-aside '[ $code = 0 ] && [ "$(readlink "$L/ld-linux-aarch64.so.1.before-buddy")" = ld-musl-aarch64.so.1 ]'
-fresh; touch "$T/gcompat"; printf stub > "$L/ld-linux-aarch64.so.1"; agy --buddy-install
+fresh; mkdir -p "$L/aarch64-linux-gnu"; printf loader > "$L/ld-linux-aarch64.so.1"; printf mine > "$L/aarch64-linux-gnu/libc.so.6"; printf mine > "$L/aarch64-linux-gnu/libgcc_s.so.1"; agy --wren-install
+check working-glibc-kept '[ $code = 0 ] && [ "$(cat "$L/aarch64-linux-gnu/libc.so.6")" = mine ] && [ ! -L "$L/ld-linux-aarch64.so.1" ] && [ "$(head -n 1 "$T/root/etc/wren/glibc")" = other ] && ! grep -q debian "$T/curl.log"'
+fresh; ln -s ld-musl-aarch64.so.1 "$L/ld-linux-aarch64.so.1"; agy --wren-install
+check broken-loader-set-aside '[ $code = 0 ] && [ "$(readlink "$L/ld-linux-aarch64.so.1.before-wren")" = ld-musl-aarch64.so.1 ]'
+fresh; touch "$T/gcompat"; printf stub > "$L/ld-linux-aarch64.so.1"; agy --wren-install
 check gcompat-kept '[ $code = 1 ] && [ "$(cat "$L/ld-linux-aarch64.so.1")" = stub ] && grep -q "apk del gcompat" <<<"$out" && [ "$(asked)" = 1 ] && [ ! -e "$B" ]'
 
 echo "$n agy cases, $failed failed"

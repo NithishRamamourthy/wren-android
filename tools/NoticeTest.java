@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 /** Run by tools/notice-test.sh. */
 public final class NoticeTest {

@@ -3,12 +3,12 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">Fortsetzen</string>
-    <string name="control_title">Buddy bedient dein Smartphone</string>
-    <string name="control_text">Berühre den Bildschirm nicht, bis Buddy fertig ist, oder tippe auf „Stoppen“, um selbst zu übernehmen.</string>
-    <string name="pause_call_ended_title">Anruf beendet · Buddy ist pausiert</string>
+    <string name="control_title">Wren bedient dein Smartphone</string>
+    <string name="control_text">Berühre den Bildschirm nicht, bis Wren fertig ist, oder tippe auf „Stoppen“, um selbst zu übernehmen.</string>
+    <string name="pause_call_ended_title">Anruf beendet · Wren ist pausiert</string>
     <string name="pause_call_ended_text">Tippe, um die Aufgabe fortzusetzen</string>
 
-    <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
+    <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, WrenService, Voice) ===== -->
     <string name="service_paused_note">Pausiert: Das Smartphone gehört dir, bis du die Aufgabe fortsetzt</string>
     <string name="service_paused_toast">Pausiert. Nutze dein Smartphone und tippe dann neben der Bubble auf „Pausiert“, um die Aufgabe fortzusetzen.</string>
     <string name="service_autopaused_touch">Pausiert, weil du den Bildschirm berührt hast. Tippe neben der Bubble auf „Pausiert“, um die Aufgabe fortzusetzen.</string>
@@ -76,7 +76,7 @@
     <string name="routines_step_wait">Warten</string>
     <string name="routines_blanks_info">Was soll sie diesmal eingeben?</string>
     <string name="routines_blanks_need">Fülle jedes Feld aus.</string>
-    <string name="routines_need_access">Buddys Bedienungshilfe ist aus, daher kann er den Bildschirm nicht nutzen.</string>
+    <string name="routines_need_access">Wrens Bedienungshilfe ist aus, daher kann er den Bildschirm nicht nutzen.</string>
     <string name="routines_done_title">„%1$s“ ist fertig</string>
     <string name="routines_done_text">Alle Schritte sind durchgelaufen.</string>
     <string name="routines_stopped_title">„%1$s“ hat angehalten</string>

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 /** When a paste that did nothing is tried again. */
 public final class PasteAgainTest {
