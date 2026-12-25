@@ -359,7 +359,7 @@ final class WebSettings {
             boolean ready = SetupState.signedIn(c, a.agent);
             agentInstall(a, ready);
             if (SetupState.installed(c, a.agent) && !a.busy()) {
-                if (a.claude() || a.takesKey()) row(t(a.claude() ? R.string.signin_token_title : R.string.api_keys_key_hint),
+                if (a.takesKey()) row(t(R.string.api_keys_key_hint),
                         a.name()).put("credential", "agent:" + a.agent);
                 if (a.signsInOpencode()) {
                     row(t(a.goWren ? R.string.go_key_change : R.string.go_key_add),
@@ -555,16 +555,12 @@ final class WebSettings {
             String name = id.substring(6);
             if (!Account.known(name) || !SetupState.installed(c, name)) return failed(c);
             Account a = Account.of(name);
-            if (a.claude() ? !Account.looksLikeToken(value) : !a.takesKey() || !Account.looksLikeKey(value)) return failed(c);
-            if (!WebDevices.confirm(c, device, key, a.name() + " · " + c.getString(a.claude()
-                    ? R.string.signin_token_title : R.string.api_keys_key_hint))) return failed(c);
+            if (!a.takesKey() || !Account.looksLikeKey(value)) return failed(c);
+            if (!WebDevices.confirm(c, device, key, a.name() + " · " + c.getString(R.string.api_keys_key_hint))) return failed(c);
             if (a.busy()) return failed(c);
-            if (a.claude()) a.useToken(c, value);
-            else {
-                java.util.concurrent.CompletableFuture<Boolean> saved = new java.util.concurrent.CompletableFuture<>();
-                a.useKey(c, value, error -> saved.complete(error == null));
-                if (!saved.get(120, java.util.concurrent.TimeUnit.SECONDS)) return failed(c);
-            }
+            java.util.concurrent.CompletableFuture<Boolean> saved = new java.util.concurrent.CompletableFuture<>();
+            a.useKey(c, value, error -> saved.complete(error == null));
+            if (!saved.get(120, java.util.concurrent.TimeUnit.SECONDS)) return failed(c);
             return new JSONObject().put("ok", true);
         }
         if ("voice:elevenlabs".equals(id)) {

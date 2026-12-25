@@ -80,26 +80,10 @@ public class SignInActivity extends Screen implements Account.Listener {
         render();
     }
 
-    /** Pi's Claude sign-in waiting for the page's code: the state it ends with, and what takes the code. */
-    private String piState;
-    private java.util.function.Consumer<String> piCode;
-
     /** Coming back from the browser with the code copied: use it. */
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus && piCode != null && piState != null) { // Pi's sign-in to Claude: the same kind of code
-            try {
-                ClipData clip = getSystemService(ClipboardManager.class).getPrimaryClip();
-                if (clip != null && clip.getItemCount() > 0) {
-                    java.util.regex.Matcher m = java.util.regex.Pattern.compile("[A-Za-z0-9_\\-]{16,}#"
-                            + java.util.regex.Pattern.quote(piState)).matcher(clip.getItemAt(0).coerceToText(this));
-                    if (m.find()) piCode.accept(m.group());
-                }
-            } catch (Exception ignored) {
-            }
-            return;
-        }
         if (!hasFocus || !acc.waitingForCode()) return;
         try {
             ClipData clip = getSystemService(ClipboardManager.class).getPrimaryClip();
@@ -199,7 +183,6 @@ public class SignInActivity extends Screen implements Account.Listener {
                     pasteOpen = true;
                     acc.startLogin(this, true);
                 });
-                if (acc.claude()) secondary(getString(R.string.signin_token), v -> tokenSheet()); // issue #19
                 // a key at another service, or a server of your own: added like any connection
                 if (acc.claude() || "codex".equals(acc.agent)) secondary(getString(R.string.signin_api_key),
                         v -> startActivity(new Intent(this, AddConnectionActivity.class)
@@ -380,7 +363,7 @@ public class SignInActivity extends Screen implements Account.Listener {
         body.addView(t, p);
     }
 
-    /** Pi has no models of its own: it signs in to a provider the user picks (their Claude, ChatGPT or Copilot plan, an
+    /** Pi has no models of its own: it signs in to a provider the user picks (their ChatGPT or Copilot plan, an
      *  API key) with /login in its own screen, which runs in Wren's terminal. connected: one is there already. */
     private void piProviders(boolean ready) {
         // ready with no provider of its own: it's there for the services saved in Wren, and can still get one
@@ -395,7 +378,7 @@ public class SignInActivity extends Screen implements Account.Listener {
         if (ready) primary(getString(R.string.signin_done), v -> finish());
         // the plans Pi signs in to with a page and a code: here, without Pi's own screen (see PiSignIn)
         // (one it's signed in to already isn't offered again: /logout in Pi's own screen removes it)
-        if (!acc.piPlan("anthropic")) secondary(getString(R.string.signin_pi_with, "Claude"), v -> piSheet("anthropic", "Claude"));
+        // (not a Claude plan: Anthropic keeps those to Claude Code and its own apps. An Anthropic API key works.)
         if (!acc.piPlan("openai-codex")) secondary(getString(R.string.signin_pi_with, "ChatGPT"), v -> piSheet("openai-codex", "ChatGPT"));
         if (!acc.piPlan("github-copilot"))
             secondary(getString(R.string.signin_pi_with, "GitHub Copilot"), v -> piSheet("github-copilot", "GitHub Copilot"));
@@ -413,16 +396,14 @@ public class SignInActivity extends Screen implements Account.Listener {
         if (ready && acc.apiKey) note(getString(connected ? R.string.signin_services_also : R.string.signin_api_key_on, acc.name()));
         versionNote();
         if (ready) primary(getString(R.string.signin_done), v -> finish());
-        boolean chatgpt = connected && acc.plan.contains("ChatGPT"), claude = connected && acc.plan.contains("Claude");
-        // the page opens here and Wren comes back by itself (Claude's code is read off its page), or ChatGPT's code for
-        // another device
+        boolean chatgpt = connected && acc.plan.contains("ChatGPT");
+        // the page opens here and Wren comes back by itself, or ChatGPT's code for another device
         if (!chatgpt) {
-            View.OnClickListener go = v -> acc.startHermesLogin(this, "chatgpt", false);
+            View.OnClickListener go = v -> acc.startHermesLogin(this, false);
             if (ready) secondary(getString(R.string.signin_with_chatgpt), go);
             else primary(getString(R.string.signin_with_chatgpt), go);
         }
-        if (!claude) secondary(getString(R.string.signin_with_claude), v -> acc.startHermesLogin(this, "claude", false));
-        if (!chatgpt) secondary(getString(R.string.signin_hermes_chatgpt_code), v -> acc.startHermesLogin(this, "chatgpt", true));
+        if (!chatgpt) secondary(getString(R.string.signin_hermes_chatgpt_code), v -> acc.startHermesLogin(this, true));
         if (!ready) secondary(getString(R.string.signin_api_key), v -> startActivity(new Intent(this, AddConnectionActivity.class)
                 .putExtra(AddConnectionActivity.EXTRA_TAB, AddConnectionActivity.KEYS)));
         secondary(getString(R.string.signin_hermes_other), v ->
@@ -439,7 +420,7 @@ public class SignInActivity extends Screen implements Account.Listener {
         return p;
     }
 
-    /** Signs Pi in to a plan: the page and its code, or the page and a field for the code it shows (Claude). */
+    /** Signs Pi in to a plan: the page and its code, or the page and a field for the code it shows. */
     private void piSheet(String provider, String name) {
         LinearLayout c = column(this);
         c.addView(title(this, getString(R.string.signin_pi_with, name), 18));
@@ -467,10 +448,6 @@ public class SignInActivity extends Screen implements Account.Listener {
         android.app.Dialog d = bottomSheet(this, protect(c));
         final PiSignIn[] run = new PiSignIn[1];
         d.setOnDismissListener(x -> {
-            piCode = null;
-            piState = null;
-            ScreenLayer screen = WrenCore.get().localScreen();
-            if (screen != null) screen.stopCodeWatch();
             if (run[0] != null) run[0].cancel();
         });
         d.show();
@@ -478,9 +455,6 @@ public class SignInActivity extends Screen implements Account.Listener {
             run[0] = PiSignIn.start(this, provider, new PiSignIn.Listener() {
                 @Override
                 public void link(String url, String shown) {
-                    // Claude's page ends with "code#state": the state is in the page's address
-                    java.util.regex.Matcher st = java.util.regex.Pattern.compile("[?&]state=([A-Za-z0-9_\\-]+)").matcher(url);
-                    if (shown == null && st.find()) piState = st.group(1);
                     runOnUiThread(() -> {
                         status.setText(shown != null ? getString(R.string.signin_pi_enter_code) : getString(R.string.signin_pi_copy_code));
                         if (shown != null) {
@@ -505,22 +479,11 @@ public class SignInActivity extends Screen implements Account.Listener {
                         sendCode.setVisibility(View.VISIBLE);
                         java.util.function.Consumer<String> take = got -> {
                             if (got.isEmpty() || !sendCode.isEnabled()) return;
-                            piCode = null; // once
                             paste.setText(got);
                             sendCode.setEnabled(false);
                             status.setText(R.string.signin_pi_checking);
                             new Thread(() -> run[0].send(got)).start();
                         };
-                        piCode = take; // copied on the page, back here: it goes by itself (see onWindowFocusChanged)
-                        // or straight from Anthropic's page, as Claude Code's own sign-in does: Wren reads the screen
-                        ScreenLayer screen = WrenCore.get().localScreen();
-                        if (screen != null && piState != null) screen.watchForCode(java.util.regex.Pattern.compile(
-                                "[A-Za-z0-9_\\-]{16,}#" + java.util.regex.Pattern.quote(piState)), got -> {
-                            take.accept(got);
-                            // back to Wren, where the sheet says how it went
-                            startActivity(new Intent(SignInActivity.this, SignInActivity.class).putExtra("agent", acc.agent)
-                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
-                        });
                         sendCode.setOnClickListener(v -> take.accept(paste.getText().toString().trim()));
                     });
                 }
@@ -668,7 +631,9 @@ public class SignInActivity extends Screen implements Account.Listener {
         if (u == null || u.equals(openedUrl)) return;
         openedUrl = u;
         ScreenLayer screen = WrenCore.get().localScreen();
-        if (screen != null) screen.watchForLoginCode();
+        // Antigravity's code only: Claude's stays between the user, Anthropic's page and Claude Code, so Wren never reads
+        // it off the screen. They tap Copy Code there, and coming back here pastes it (onWindowFocusChanged).
+        if (screen != null && acc.agy()) screen.watchForLoginCode();
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)));
         } catch (Exception e) {
@@ -725,47 +690,6 @@ public class SignInActivity extends Screen implements Account.Listener {
      * Claude Code or Codex with an API key (and, for a compatible service, its base URL) instead of the plan. Billed to
      * the key's account; the key stays in Wren's private storage.
      */
-    /** A token from `claude setup-token`, pasted (issue #19): for someone who has the token but not the sign-in. */
-    private void tokenSheet() {
-        LinearLayout c = protect(column(this));
-        c.addView(title(this, getString(R.string.signin_token_title), 18));
-        TextView info = text(this, getString(R.string.signin_token_info), 13, MUTED);
-        info.setPaddingRelative(0, dp(this, 6), 0, dp(this, 12));
-        c.addView(info);
-        final android.widget.EditText et = new android.widget.EditText(this);
-        Ui.caret(et);
-        et.setHint("sk-ant-oat01-…");
-        et.setHintTextColor(MUTED);
-        et.setTextColor(TEXT);
-        et.setTextSize(14);
-        et.setTypeface(android.graphics.Typeface.MONOSPACE);
-        et.setSingleLine(true);
-        et.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        et.setBackground(outlined(this, CARD, 12, OUTLINE, 1));
-        et.setPaddingRelative(dp(this, 12), dp(this, 12), dp(this, 12), dp(this, 12));
-        c.addView(et, full());
-        final TextView wrong = text(this, getString(R.string.signin_token_wrong), 13, ERR);
-        wrong.setPaddingRelative(0, dp(this, 8), 0, 0);
-        wrong.setVisibility(View.GONE);
-        c.addView(wrong);
-        Button save = button(this, getString(R.string.api_keys_save), true);
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(this, 48));
-        sp.topMargin = dp(this, 14);
-        c.addView(save, sp);
-        final android.app.Dialog d = bottomSheet(this, c);
-        save.setOnClickListener(v -> {
-            String t = et.getText().toString().trim();
-            if (!Account.looksLikeToken(t)) {
-                wrong.setVisibility(View.VISIBLE);
-                return;
-            }
-            d.dismiss();
-            acc.useToken(this, t);
-        });
-        d.show();
-    }
-
     /**
      * An API key for Mistral Vibe or Muse Code, pasted: where to make one (the provider's page), the field, Save. The
      * key goes to the agent's own file in Wren's Linux (Account.useKey); what the agent says if it refuses it is shown

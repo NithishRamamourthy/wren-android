@@ -7,7 +7,7 @@
 #   wren-hermes --wren-home <dir>           make the settings folder of Wren's chats from the user's own
 #   wren-hermes --wren-models <dir>         the models it can use, as JSON rows [id, name]
 #   wren-hermes --wren-serve <dir> hold     keep it ready for messages (started and held by Wren)
-#   wren-hermes --wren-sign-in <chatgpt|chatgpt-code|claude>   sign in to a plan (prints the page, and the code if any)
+#   wren-hermes --wren-sign-in <chatgpt|chatgpt-code>   sign in to a plan (prints the page, and the code if any)
 #   wren-hermes --wren-keys                 the providers with a key in Hermes's .env, a name a line (never the keys)
 #   wren-hermes --wren-sign-out             sign out of every provider: the sign-ins and those keys go
 #   wren-hermes --wren-run <job.json>       one message of a chat, answered as Claude Code stream lines (wren-run)
@@ -227,7 +227,6 @@ case "${1:-}" in
   --wren-sign-in)
     export PYTHONUNBUFFERED=1
     case "${2:-}" in
-      claude) exec "$V/env/bin/hermes" auth add anthropic --type oauth --no-browser ;;        # asks for its page's code
       chatgpt) exec "$V/env/bin/hermes" auth add openai-codex --type oauth --browser --no-browser ;; # comes back by itself
       *) exec "$V/env/bin/hermes" auth add openai-codex --type oauth ;;                       # a code for any device
     esac ;;
