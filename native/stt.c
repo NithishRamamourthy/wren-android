@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // Wren's on-phone speech to text (Parakeet): loads sherpa-onnx's C API, which Wren downloads at runtime and finds
 // through LD_LIBRARY_PATH, loads the speech model once, then turns recordings into text until stdin closes.
 // Started by dev.nithish.wren.Parakeet as its own process. Build: native/build.sh → libwrenstt.so (a program)

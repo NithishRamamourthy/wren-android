@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- The logo on the setup guide's first page (OnboardingActivity), 88 dp wide and cut to round corners there: Wren's face
      on the ground of its launcher icon. Wren Code has its own (app/src/play/res). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">

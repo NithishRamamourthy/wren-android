@@ -1,4 +1,5 @@
 #!/bin/sh
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Antigravity in Wren's Linux: Settings > Antigravity installs and updates it with this script.
 #   wren-agy --wren-install   install it, or bring it to the newest version
 #   wren-agy --wren-update    the same, and say how far it is (WREN_PROGRESS, WREN_TO, WREN_FAIL): what Wren itself

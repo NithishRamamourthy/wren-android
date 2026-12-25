@@ -1,4 +1,5 @@
 #!/bin/sh
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Hermes Agent (Nous Research) in Wren's Linux: Settings > Hermes installs it with this script and links it as
 # ~/.local/bin/hermes.
 #   wren-hermes [hermes's own arguments]     run Hermes

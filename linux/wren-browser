@@ -1,4 +1,5 @@
 #!/bin/sh
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Run by the Wren app inside its built-in Linux (Settings > Background browser): one headless Chromium for the
 # agents' browser tools, with its own profile in /root/.wren/browser (sign-ins stay between runs).
 #   wren-browser install   install Chromium if it isn't yet (progress on stderr), then print WREN_INSTALLED

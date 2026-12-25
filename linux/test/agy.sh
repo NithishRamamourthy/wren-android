@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # wren-agy, offline, in a folder that stands for Wren's Linux: a stand-in curl serves local files, the "Debian
 # packages" are plain tars, and Antigravity is a stand-in that starts only when the libraries and the loader are there.
 # Run by run.sh; exits 1 when a case fails.

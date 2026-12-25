@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Lite chats' history in words only (LiteHistory) on a computer: a made-up on-phone chat goes in, and what the model
 # would get comes out, checked for the words and the order, and for no step, narration or element id.
 #   tools/lite-history-test.sh     needs a JDK (javac and java, 8 or newer)

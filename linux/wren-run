@@ -1,4 +1,5 @@
 #!/bin/bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Run by the Wren app inside its built-in Linux (Alpine, through proot).
 #   wren-run <token> ask <session> <claude|codex|opencode|agy|grok|copilot|pi|vibe|muse|hermes> <dev:0|1|rule|play> <message> [model] [attachment-ids]
 #             [effort] [fresh] [lite] [folder]

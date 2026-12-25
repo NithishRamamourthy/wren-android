@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // OpenCode's database (opencode.db) without its sign-ins, for Wren's backups (Backup.java). OpenCode 2 keeps its
 // conversations and its sign-ins in the same SQLite file, the sign-ins in plain text (a provider's key, an OpenCode
 // account's tokens), so the file can't go into a backup as it is. Node's own SQLite (node:sqlite) does it: OpenCode

@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // Loads the background browser's page script (app/src/main/assets/browser.js) with a small stand-in page and checks what
 // an agent reads of a page whose buttons are switched off, and that Cloudflare's check is named only when it holds
 // something up. Then the two limits on what the browser and Gradle keep on the phone. Run by tools/browser-read-test.sh.

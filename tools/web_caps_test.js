@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // Draws the web page for other devices (app/src/main/assets/web/index.html) without a browser: its script runs here with
 // a stand-in for the browser's document and for the phone's answers. It opens every view, then on a fresh page each time
 // presses every button, tick and list of that view. tools/web-caps-test.sh says what is checked and runs this:

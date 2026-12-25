@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** Days of unlocks through FirstUnlock, with what Events keeps of a chat: the day its run was last taken. */

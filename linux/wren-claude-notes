@@ -1,4 +1,5 @@
 #!/bin/sh
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Claude Code's hook after each of its steps, in Wren's chats (see wren-run's run_claude): what the user added while
 # it works, from Wren, as context for its next step (issue #153). The run's address and token come in its
 # environment, never in a file. Wren keeps the notes until this takes them (the second request, before they are printed); ones it

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # linux/opencode-db.js (OpenCode's database for backups, without its sign-ins), on databases made here with OpenCode
 # 2's tables: the copy keeps the conversations and loses every sign-in, its write-ahead log included; a restore takes
 # the sign-ins out of the backup's file and puts this phone's in. Needs Node with node:sqlite (22.5 or newer).

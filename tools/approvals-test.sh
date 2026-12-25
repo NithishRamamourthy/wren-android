@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The order a risky screen action is decided in (ApprovalOrder) on a computer: the Smart reviewer, the approval given
 # just before, the chat's run rule, then the card, and what each of them covers.
 #   tools/approvals-test.sh     needs a JDK (javac and java, 8 or newer)

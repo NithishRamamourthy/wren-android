@@ -1,4 +1,5 @@
 #!/bin/sh
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # How far an agent's update or install is, in bytes: Wren's progress (UpdateSheet) shows what this prints and nothing
 # else, so it only says what it measured. A line a second, when it changed:
 #   WREN_PROGRESS download <bytes> <of how many, 0: not known>   the new version comes in

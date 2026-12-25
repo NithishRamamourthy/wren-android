@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Claude Code's links to the shared skills (link_skills in linux/wren-run), run in a home made here: a new skill gets
 # a link, one that is switched off (its SKILL.md is called SKILL.md.off) loses it and gets it back once it's on again.
 # What the user or Claude Code put in that folder is never touched, and nothing in the skills' own folders either.
