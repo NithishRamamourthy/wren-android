@@ -222,10 +222,10 @@ pi_run() { # pi_run <case> <model> <what the stand-in must say>
   else echo "FAIL run $1: got '$got', expected '$3'"; failed=$((failed + 1)); fi
 }
 before=$(cat "$H/.pi/agent/models.json" "$H/.pi/agent/settings.json")
-pi_run pi-service '@test/v:1' 'wren-test/v:1 own wren-test,mine http://127.0.0.1:8785/llm/test/o openai-completions $WREN_TOKEN [{"id":"m1","name":"One","contextWindow":32768,"maxTokens":8192},{"id":"v:1","name":"v:1","input":["text","image"]}] 900000 dark'
-pi_run pi-service-typed '@ant/typed' 'wren-ant/typed own wren-ant,mine http://127.0.0.1:8785/llm/ant/a anthropic-messages $WREN_TOKEN [{"id":"a1","name":"A","contextWindow":200000,"maxTokens":16384},{"id":"typed","name":"typed"}] - dark'
+pi_run pi-service '@test/v:1' 'wren-test/v:1 own mine,wren-test http://127.0.0.1:8785/llm/test/o openai-completions $WREN_TOKEN [{"id":"m1","name":"One","contextWindow":32768,"maxTokens":8192},{"id":"v:1","name":"v:1","input":["text","image"]}] 900000 dark'
+pi_run pi-service-typed '@ant/typed' 'wren-ant/typed own mine,wren-ant http://127.0.0.1:8785/llm/ant/a anthropic-messages $WREN_TOKEN [{"id":"a1","name":"A","contextWindow":200000,"maxTokens":16384},{"id":"typed","name":"typed"}] - dark'
 # the app passes its own port (Wren Code's differs from the full Wren's): the relay address follows it
-WREN_PORT=8795 pi_run pi-service-port '@ant/typed' 'wren-ant/typed own wren-ant,mine http://127.0.0.1:8795/llm/ant/a anthropic-messages $WREN_TOKEN [{"id":"a1","name":"A","contextWindow":200000,"maxTokens":16384},{"id":"typed","name":"typed"}] - dark'
+WREN_PORT=8795 pi_run pi-service-port '@ant/typed' 'wren-ant/typed own mine,wren-ant http://127.0.0.1:8795/llm/ant/a anthropic-messages $WREN_TOKEN [{"id":"a1","name":"A","contextWindow":200000,"maxTokens":16384},{"id":"typed","name":"typed"}] - dark'
 pi_run pi-own-model 'mine/own' 'mine/own linked mine - - - [] - dark'
 n=$((n + 1))
 if [ "$before" = "$(cat "$H/.pi/agent/models.json" "$H/.pi/agent/settings.json")" ]; then echo "ok   run pi-user-files"
