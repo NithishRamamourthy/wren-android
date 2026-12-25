@@ -69,7 +69,7 @@ final class HeadsetMic {
     private static void watch(final BluetoothAdapter a, final int me, final boolean heard, final int ticks) {
         main.postDelayed(() -> {
             if (me != run) return;
-            boolean on = Voice.listening() || CodexLive.on();
+            boolean on = Voice.listening() || LiveTalk.on();
             if (on || (!heard && ticks < 30)) watch(a, me, heard || on, ticks + 1);
             else stopNow(a);
         }, 500);

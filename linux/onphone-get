@@ -6,6 +6,7 @@
 #   onphone-get model <url> <sha256> <file>        a model → $D/models/<file>
 #   onphone-get stt-lib <url> <sha256> <version>   sherpa-onnx's Android libraries → $D/stt/lib (+ VERSION)
 #   onphone-get stt-model <url> <sha256> <file>    a file of the speech model → $D/stt/model/<file>
+#   onphone-get wake-model <url> <sha256>          "Hey Wren"'s keyword model → $D/wake/model
 # A download that stopped goes on where it left off. Prints the reason on failure. Every download goes to an absolute
 # path (Wren's Cancel finds each one's curl by it) and has an error file of its own.
 set -u
@@ -88,5 +89,18 @@ case "${1:-}" in
     fetch "$2" "$3" "$D/stt/model/$4.part" || exit 1
     mv "$D/stt/model/$4.part" "$D/stt/model/$4" && echo "OK"
     ;;
-  *) echo "usage: onphone-get engine|model|stt-lib|stt-model ..." >&2; exit 2 ;;
+  wake-model) # only the small (int8) files, under the names Wren's helper loads
+    mkdir -p "$D/wake" && cd "$D/wake" || exit 1
+    fetch "$2" "$3" "$D/wake/model.tar.bz2" || exit 1
+    rm -rf x new && mkdir -p x new
+    tar xjf model.tar.bz2 -C x || { rm -rf x new; echo "Couldn't unpack the keyword model."; exit 1; }
+    for p in encoder decoder joiner; do
+      cp x/*/"$p"-*.int8.onnx "new/$p.int8.onnx" || { rm -rf x new; echo "The keyword model has no $p."; exit 1; }
+    done
+    cp x/*/tokens.txt new/ || { rm -rf x new; echo "The keyword model has no tokens."; exit 1; }
+    rm -rf model && mv new model || { echo "Couldn't put the keyword model in place."; exit 1; }
+    rm -rf x model.tar.bz2
+    echo "OK"
+    ;;
+  *) echo "usage: onphone-get engine|model|stt-lib|stt-model|wake-model ..." >&2; exit 2 ;;
 esac

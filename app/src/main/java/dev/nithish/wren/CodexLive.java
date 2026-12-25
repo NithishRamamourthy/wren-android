@@ -208,6 +208,8 @@ final class CodexLive {
         if (!available(c, s)) return c.getString(R.string.dictation_codex_sign_in);
         if (!Voice.micAllowed(c)) return c.getString(R.string.voice_mic_needed);
         if (ses != null) end(null);
+        HandsFree.end(null);
+        WakeWord.letGo();
         Voice.stopListening();
         Voice.stopSpeaking();
         app = c.getApplicationContext();

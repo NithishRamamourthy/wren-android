@@ -695,7 +695,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
         input.setLongClickable(false);
         // live voice (Codex chats, see CodexLive): shown by paintLive for the chat on screen
         live = Ui.iconButton(svc, R.drawable.ms_graphic_eq, svc.getString(R.string.live_option), Ui.MUTED);
-        live.setOnClickListener(v -> startLive());
+        live.setOnClickListener(v -> startTalk());
         live.setVisibility(View.GONE);
         inputRow.addView(live, new LinearLayout.LayoutParams(dp(40), dp(40)));
         // The language the mic listens for, beside it (a tap: the next one), with two or more
@@ -792,7 +792,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
         liveBar = new VoiceBar(svc, new VoiceBar.Actions() {
             @Override
             public void cancel() {
-                CodexLive.end(null);
+                LiveTalk.end(null);
             }
 
             @Override
@@ -806,21 +806,24 @@ final class Bubble extends Cards implements ChatHub.Listener {
         liveBar.setVisibility(View.GONE);
         panel.addView(liveBar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
-        CodexLive.addUi(new CodexLive.Ui() {
+        LiveTalk.addUi(new CodexLive.Ui() {
             @Override
             public void onLevel(float level) {
-                if (CodexLive.on(sessions.current)) liveBar.level(level);
+                if (LiveTalk.on(sessions.current)) liveBar.level(level);
+                if (waves != null && HandsFree.hearing()) waves.level(level);
             }
 
             @Override
             public void onLine(String text) {
-                if (CodexLive.on(sessions.current)) liveBar.setHeard(text);
+                if (LiveTalk.on(sessions.current)) liveBar.setHeard(text);
+                if (handsPill && !text.isEmpty()) noteStatus(svc.getString(R.string.bubble_heard, text));
             }
 
             @Override
             public void onStatus(String status) {
-                if (CodexLive.on(sessions.current)) liveBar.setLiveStatus(status);
+                if (LiveTalk.on(sessions.current)) liveBar.setLiveStatus(status);
                 else paintLive(); // ended: the composer comes back at once
+                paintHands();
             }
         });
     }
@@ -835,20 +838,20 @@ final class Bubble extends Cards implements ChatHub.Listener {
 
     /** The live button for Codex chats, and the live bar instead of the composer while this chat has the call. */
     private void paintLive() {
-        if (root != null && CodexLive.on() != liveUp) applyEnabled(); // a call began or ended: the bubble stays up for it (see there)
+        if (root != null && LiveTalk.on() != liveUp) applyEnabled(); // a call began or ended: the bubble stays up for it (see there)
         if (liveBar == null) return;
         Sessions.Session ses = sessions.current;
-        live.setVisibility(CodexLive.available(svc, ses) && !manualMic.active() ? View.VISIBLE : View.GONE); // (not while the mic records)
-        boolean on = CodexLive.on(ses) && !showingList;
+        live.setVisibility(LiveTalk.available(svc, ses) && !manualMic.active() ? View.VISIBLE : View.GONE); // (not while the mic records)
+        boolean on = LiveTalk.on(ses) && !showingList;
         boolean shown = liveBar.getVisibility() == View.VISIBLE;
         if (on) {
             if (!shown) {
-                if (voiceBar.getVisibility() == View.VISIBLE) Voice.stopListening();
+                if (voiceBar.getVisibility() == View.VISIBLE && !HandsFree.hearing()) Voice.stopListening();
                 liveBar.begin(null);
                 hideKeyboard();
             }
-            liveBar.setLiveStatus(CodexLive.statusText());
-            liveBar.since(System.currentTimeMillis() - (android.os.SystemClock.elapsedRealtime() - CodexLive.started()));
+            liveBar.setLiveStatus(LiveTalk.statusText());
+            liveBar.since(System.currentTimeMillis() - (android.os.SystemClock.elapsedRealtime() - LiveTalk.started()));
             liveBar.setVisibility(View.VISIBLE);
             voiceBar.setVisibility(View.GONE);
             composer.setVisibility(View.GONE);
@@ -871,6 +874,73 @@ final class Bubble extends Cards implements ChatHub.Listener {
         String err = CodexLive.start(svc, sessions.current);
         if (err != null) toast(err);
         paintLive();
+    }
+
+    /** The button beside the mic: live voice as ever where it can start, else hands-free chat in this chat. */
+    private void startTalk() {
+        if (CodexLive.available(svc, sessions.current)) {
+            startLive();
+            return;
+        }
+        if (!micForHands()) return;
+        String err = HandsFree.start(svc, sessions.current, false);
+        if (err != null) toast(err);
+        paintLive();
+    }
+
+    /**
+     * Hands-free chat with the panel closed (the wake word, the hold menu, the power button): the waves under the
+     * bubble while it listens, its state in the pill. wake: after "Hey Wren".
+     */
+    private void goHands(boolean wake) {
+        if (!micForHands()) return;
+        if (locked && expanded) { // (as in talk)
+            collapse();
+            openUnlocked = true;
+        }
+        Sessions.Session s = HandsFree.chat(svc);
+        leftAsker = true; // (as in goLive)
+        hub.select(s);
+        String err = HandsFree.start(svc, s, wake);
+        if (err != null) toast(err);
+        applyEnabled();
+        paintHands();
+    }
+
+    private boolean micForHands() {
+        if (Voice.micAllowed(svc)) return true;
+        toast(svc.getString(R.string.bubble_allow_mic_tap_mic));
+        svc.startActivity(new android.content.Intent(svc, MainActivity.class)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("askMic", true));
+        return false;
+    }
+
+    /** The pill says what a hands-free chat is doing (not while the agent works: its steps show there, as ever). */
+    private boolean handsPill;
+
+    /** Hands-free chat with the panel closed: its state in the pill, and the waves while the microphone is on. */
+    private void paintHands() {
+        if (root == null || collapsed == null) return;
+        boolean on = HandsFree.on() && !expanded;
+        if (on && !HandsFree.working()) {
+            handsPill = true;
+            noteStatus(HandsFree.statusText());
+        } else if (handsPill) {
+            handsPill = false;
+            refreshStatus();
+        }
+        boolean hears = on && HandsFree.hearing();
+        if (hears && waves == null) showWaves(true);
+        else if (!hears && waves != null && !talkListening) showWaves(false);
+    }
+
+    /** "Hey Wren" was heard (WakeWord). */
+    void wake() {
+        if (LiveTalk.on() || Voice.listening()) return;
+        // a task runs and nothing waits: what is said now is for it, as with the hold menu's Add instruction
+        if (!locked && pendingConfirm == null && hub.runningCount() > 0) dictateNote();
+        else if (pendingConfirm == null && hub.runningCount() == 0 && Prefs.handsFree(svc)) goHands(true);
+        else assist("live".equals(Prefs.assistMode(svc)));
     }
 
     private void showVoiceBar(boolean on) {
@@ -1133,7 +1203,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
      * open last (a waiting card picks its own chat, see showCard).
      */
     private void selectStatusChat() {
-        if (pendingConfirm != null || noteListening || pill.getVisibility() != View.VISIBLE) return;
+        if (pendingConfirm != null || noteListening || handsPill || pill.getVisibility() != View.VISIBLE) return;
         if (!input.getText().toString().trim().isEmpty()) return; // a message begun in the open chat stays with it
         Sessions.Session s;
         boolean fresh = activity != null && android.os.SystemClock.elapsedRealtime() - activityAt < ACTIVITY_MS;
@@ -1156,7 +1226,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
             return;
         }
         if (expanded) return;
-        Sessions.Session call = CodexLive.session(); // during a live call the bubble opens its chat (unless a chat
+        Sessions.Session call = LiveTalk.session(); // during a live call the bubble opens its chat (unless a chat
         if (call != null && call != sessions.current && pendingConfirm == null) hub.select(call); // asks for an OK)
         if (typedIn != cardChat && manualMic.listensNow()) leftAsker = true; // (words still on their way into that chat's box)
         if (showAsker()) {
@@ -1200,6 +1270,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
         followEnd(); // opened again while reading further up: it stays there (issue #146)
         root.post(this::registerBack);
         updateViewing();
+        paintHands();
         if (keyboard) {
             input.requestFocus();
             input.postDelayed(() -> {
@@ -1214,7 +1285,8 @@ final class Bubble extends Cards implements ChatHub.Listener {
         // The mic's bar pauses (Resume when back); other listening keeps the words as a draft
         // (paused with every word in, the listening on now is someone else's, a card's say: that too)
         boolean bar = manualMic.interrupt();
-        if ((!bar || !manualMic.listensNow()) && Voice.listening()) Voice.interruptListening();
+        // (hands-free chat goes on with the panel closed, as a live call does)
+        if ((!bar || !manualMic.listensNow()) && Voice.listening() && !HandsFree.hearing()) Voice.interruptListening();
         expanded = false;
         leftAsker = false;
         closeMessageMenu();
@@ -1233,6 +1305,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
         applyEnabled();
         popIn();
         if (themeDirty) restyle();
+        paintHands();
     }
 
     private boolean themeDirty;
@@ -1248,7 +1321,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
         // The mic's recording pauses (its words still coming land in the new box) and comes back in the new panel;
         // the old panel's own listening (its bar goes with it) ends; any other (a chat's, talk, a card's) goes on
         boolean mic = manualMic.interrupt();
-        if (!mic && voiceBar != null && voiceBar.getVisibility() == View.VISIBLE && Voice.listening()) Voice.stopListening();
+        if (!mic && voiceBar != null && voiceBar.getVisibility() == View.VISIBLE && Voice.listening() && !HandsFree.hearing()) Voice.stopListening();
         CharSequence draft = input.getText();
         String quoted = quoting.get();
         manualMic.rehost(manualMic.host()); // (the old panel's box and buttons left to it)
@@ -1284,13 +1357,14 @@ final class Bubble extends Cards implements ChatHub.Listener {
         // question, the open panel, a pause and listening bring or keep it up in Wren as anywhere else. Not before
         // Wren's first reply either: until then the setup card and the guide tell the user to tap the bubble. And not
         // during a live voice call, which only its own chat's screen can end otherwise.
-        liveUp = CodexLive.on();
+        liveUp = LiveTalk.on();
         boolean inWren = Screen.anyOpen() && Prefs.bubbleHideInApp(svc) && Prefs.hadReply(svc) && !noteListening && !liveUp;
         // a chat's card while Wren lists it (the chat list's Waiting rows, or its own chat's inline card): it's there,
         // so no bubble over it (issue #73). A card from outside Wren has no chat to show it in: the bubble does
         boolean cardListed = pendingConfirm != null && cardChat != null && inWren && (MainActivity.shown || hub.onScreen(cardChat));
         // (the assistant asked on the lock screen: it stays up there till that listening is done, issue #160)
-        boolean show = talkLocked || (!locked && (((Prefs.bubbleEnabled(svc) || controlling) && !inWren) || expanded
+        // (hands-free chat shows that it listens wherever it goes on, also on a lock screen it was started on)
+        boolean show = talkLocked || HandsFree.on() || (!locked && (((Prefs.bubbleEnabled(svc) || controlling) && !inWren) || expanded
                 || (pendingConfirm != null && !cardListed)
                 || (svc.paused() && !hiddenInPause) || talkListening)); // (it listens: it stays till that's done)
         boolean wasHidden = root.getVisibility() != View.VISIBLE;
@@ -1477,6 +1551,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
     private void dismissToNotification() {
         vibrate(40);
         stopTalk(); // dragged away while listening: that ends it (issue #71)
+        HandsFree.end(null);
         final View head = (View) face.getParent();
         // spin and shrink into the target, which pops and drops away
         head.animate().scaleX(0f).scaleY(0f).rotation(180f).alpha(0f)
@@ -1806,10 +1881,12 @@ final class Bubble extends Cards implements ChatHub.Listener {
         if (hub.runningCount() > 0) acts.add(new RadialMenu.Action(R.drawable.ms_mic, svc.getString(R.string.menu_add_instruction), false, this::dictateNote));
         if (Voice.isSpeaking()) acts.add(new RadialMenu.Action(R.drawable.ms_volume_off, svc.getString(R.string.menu_stop_voice), false, Voice::stopSpeaking));
         // listens with the chat closed, like Tap the bubble to talk (opening the chat first lost the mic)
-        if (hub.runningCount() == 0 && !CodexLive.on()) acts.add(new RadialMenu.Action(R.drawable.ms_mic, svc.getString(R.string.bubble_talk), false, () -> talk(false)));
+        if (hub.runningCount() == 0 && !LiveTalk.on()) acts.add(new RadialMenu.Action(R.drawable.ms_mic, svc.getString(R.string.bubble_talk), false, () -> talk(false)));
         // the spoken conversation (CodexLive) next to Talk's one request; ended from here too
         if (CodexLive.on()) acts.add(new RadialMenu.Action(R.drawable.ms_graphic_eq, svc.getString(R.string.menu_end_live), true, () -> CodexLive.end(null)));
-        else if (hub.runningCount() == 0 && liveReady()) acts.add(new RadialMenu.Action(R.drawable.ms_graphic_eq, svc.getString(R.string.live_option), false, this::goLive));
+        else if (hub.runningCount() == 0 && liveReady() && !HandsFree.on()) acts.add(new RadialMenu.Action(R.drawable.ms_graphic_eq, svc.getString(R.string.live_option), false, this::goLive));
+        if (HandsFree.on()) acts.add(new RadialMenu.Action(R.drawable.ms_close, svc.getString(R.string.hands_end), true, () -> HandsFree.end(null)));
+        else if (hub.runningCount() == 0 && !CodexLive.on() && Prefs.handsFree(svc)) acts.add(new RadialMenu.Action(R.drawable.ms_graphic_eq, svc.getString(R.string.hands_menu), false, () -> goHands(false)));
         acts.add(new RadialMenu.Action(R.drawable.ms_forum, svc.getString(R.string.menu_open_chat), false, this::expand));
         acts.add(new RadialMenu.Action(R.drawable.ms_close, svc.getString(R.string.menu_hide), false, this::dismissToNotification));
         int[] loc = new int[2];
@@ -1925,18 +2002,25 @@ final class Bubble extends Cards implements ChatHub.Listener {
     void assist(boolean live) {
         if (locked) { // no chat opens over the lock screen, whoever holds the phone: a card is its notification there,
             if (pendingConfirm != null) noticeWaitingCard(); // live voice goes on without the panel, else it listens
-            else if (CodexLive.on()) return;                 // beside the bubble
+            else if (LiveTalk.on()) return;                  // beside the bubble
             else if (live && liveReady()) goLive();
+            else if (handsReady()) goHands(false);
             else if (!talkListening) talk(true);
             return;
         }
-        if (pendingConfirm != null || hub.runningCount() > 0 || CodexLive.on()) expand();
+        if (pendingConfirm != null || hub.runningCount() > 0 || LiveTalk.on()) expand();
         else if (live && liveReady()) goLive();
+        else if (handsReady()) goHands(false);
         else if (expanded || !Prefs.bubbleEnabled(svc)) { // panel open, or the bubble switched off (dragged
             expand();                                       // onto ✕): the chat's own mic listens. (Only hidden because one of
             // Wren's screens is open, it listens beside the bubble as anywhere: talk() brings it up for that.)
             if (!Voice.listening()) toggleMic();
         } else if (!talkListening) talk(true);
+    }
+
+    /** The power button is set to hands-free chat, and that is switched on. */
+    private boolean handsReady() {
+        return "hands".equals(Prefs.assistMode(svc)) && Prefs.handsFree(svc);
     }
 
     /** Live voice can start: it goes through Codex, which must be signed in (see CodexLive.available). */
@@ -2177,7 +2261,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
             if (on && !held) hideKeyboard(); // held, the keyboard stays: it goes only once locked (or on a tap)
             ManualMic.composerHeld(on && held, modelChip, attachButton, langChip);
             // Codex's live button: gone at once while the mic records (no fading, no row moving), back once sent or deleted
-            if (live != null) ManualMic.hideAtOnce(live, on, CodexLive.available(svc, sessions.current));
+            if (live != null) ManualMic.hideAtOnce(live, on, LiveTalk.available(svc, sessions.current));
             ManualMic.squash(input, on && held);
             voiceBar.hold(on && held);
             ManualMic.place(voiceBar, composer, composerRow, on, held);
@@ -3376,7 +3460,8 @@ final class Bubble extends Cards implements ChatHub.Listener {
      * locked: there an approval takes the fingerprint.
      */
     private void speakCard(final Card card) {
-        if (!Prefs.speakReplies(svc) || CodexLive.on()) return;
+        // (a hands-free chat reads them too, whatever "Read replies aloud" says: the user may not be looking)
+        if (!Prefs.speakReplies(svc) && !HandsFree.on() || CodexLive.on()) return;
         if (Voice.listening()) { // Not over the user's dictation; read once it's done
             final ConfirmCallback waiting = card.cb;
             root.postDelayed(new Runnable() {
@@ -3391,7 +3476,8 @@ final class Bubble extends Cards implements ChatHub.Listener {
         }
         String said = card.options == null ? svc.getString(R.string.voice_card_approval, card.text)
                 : svc.getString(R.string.voice_card_question, card.text, android.text.TextUtils.join(", ", card.options));
-        final boolean answer = Prefs.voiceCards(svc);
+        // ("Answer cards by voice" shows as off without "Read replies aloud", also in a hands-free chat: then it is off)
+        final boolean answer = Prefs.speakReplies(svc) && Prefs.voiceCards(svc);
         if (answer && card.options == null) said += " " + svc.getString(R.string.voice_card_hint);
         Voice.speak(svc, said);
         if (!answer) return;
@@ -3793,7 +3879,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
             text = text == null ? svc.getString(R.string.bubble_pill_hold_hint)
                     : svc.getString(R.string.bubble_pill_status_hold_hint, text);
         }
-        if (!noteListening) { // while dictating a note the pill shows what's heard
+        if (!noteListening && !handsPill) { // while dictating a note the pill shows what's heard
             CharSequence shown = text;
             boolean small = false;
             if (background && (text != null || running)) {
@@ -5138,6 +5224,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
                         radial.release();
                         return true;
                     }
+                    if (!dragging && pendingConfirm == null && HandsFree.interrupt()) return true; // (its reply stops: your turn)
                     if ((noteListening || talkListening) && !dragging) { // dictating: a tap ends it
                         Voice.finishListening();
                         return true;
@@ -5171,7 +5258,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
                         // the chat in the app, or the panel; a waiting card always opens the panel
                         String action = Prefs.tapAction(svc);
                         if (pendingConfirm != null) expand();
-                        else if ("talk".equals(action) && hub.runningCount() == 0 && !CodexLive.on()) talk(false);
+                        else if ("talk".equals(action) && hub.runningCount() == 0 && !LiveTalk.on()) talk(false);
                         else {
                             selectStatusChat();
                             if ("app".equals(action)) openInApp(false);

@@ -9,7 +9,7 @@ import android.os.Bundle;
 /**
  * Wren picked as the phone's digital assistant (Settings → Apps → Default apps): long-pressing the power button or
  * the corner swipe lands here, and Wren starts listening beside the bubble, as a tap does when set to talk. Nothing
- * listens before that: there's no wake word. No screen of its own. Without phone control there is no bubble: a new chat
+ * listens before that (but for "Hey Wren", if it's switched on: WakeWord). No screen of its own. Without phone control there is no bubble: a new chat
  * opens and listens (ShortcutActivity.listen); where nothing can listen, the chat list opens.
  * The voice button of a Bluetooth headset or car sends VOICE_COMMAND (or VOICE_SEARCH_HANDS_FREE) instead (issue
  * #119): the same, through that headset's microphone (HeadsetMic). On the lock screen it follows "Only when

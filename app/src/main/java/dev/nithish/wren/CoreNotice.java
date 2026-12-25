@@ -61,6 +61,10 @@ public final class CoreNotice extends BroadcastReceiver {
             CodexLive.end(null);
             return true;
         }
+        if (HandsFree.ACTION_END.equals(intent.getAction())) { // hands-free chat's
+            HandsFree.end(null);
+            return true;
+        }
         return false;
     }
 

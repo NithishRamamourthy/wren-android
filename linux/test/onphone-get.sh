@@ -70,6 +70,20 @@ check stt-lib-bad-version '[ $code = 2 ] && [ "$out" = "Bad version." ]'
 get stt-model "$T/encoder.int8.onnx" "$ENC_SHA" encoder.int8.onnx
 check stt-model '[ $code = 0 ] && [ "$out" = OK ] && cmp -s "$T/encoder.int8.onnx" "$T/op/stt/model/encoder.int8.onnx" && [ -z "$(leftovers "$T/op")" ]'
 
+# "Hey Wren"'s model: the four files its helper loads, under its names, and nothing else of the archive
+mkdir -p "$T/kws/sherpa-kws/test_wavs"
+for p in encoder decoder joiner; do
+  printf "$p small" > "$T/kws/sherpa-kws/$p-epoch-12-avg-2-chunk-16-left-64.int8.onnx"
+  printf "$p large" > "$T/kws/sherpa-kws/$p-epoch-12-avg-2-chunk-16-left-64.onnx"
+done
+printf 'tokens' > "$T/kws/sherpa-kws/tokens.txt"
+printf 'wav' > "$T/kws/sherpa-kws/test_wavs/0.wav"
+(cd "$T/kws" && tar cjf "$T/kws.tar.bz2" sherpa-kws)
+get wake-model "$T/kws.tar.bz2" "$BAD"
+check wake-model-bad-checksum '[ $code = 1 ] && [ ! -e "$T/op/wake/model" ] && [ -z "$(leftovers "$T/op")" ]'
+get wake-model "$T/kws.tar.bz2" "$(sum "$T/kws.tar.bz2")"
+check wake-model '[ $code = 0 ] && [ "$out" = OK ] && [ "$(LC_ALL=C ls "$T/op/wake/model" | paste -sd,)" = "decoder.int8.onnx,encoder.int8.onnx,joiner.int8.onnx,tokens.txt" ] && [ "$(cat "$T/op/wake/model/encoder.int8.onnx")" = "encoder small" ] && [ "$(ls "$T/op/wake")" = model ]'
+
 # a download that stopped halfway goes on from there
 rm -f "$T/op/stt/model/encoder.int8.onnx"
 head -c 120000 "$T/encoder.int8.onnx" > "$T/op/stt/model/encoder.int8.onnx.part"

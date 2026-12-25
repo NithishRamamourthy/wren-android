@@ -141,6 +141,8 @@ jobs:
           timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -20 emulator.log; exit 1; }
       - name: Open every screen
         run: tools/smoke_test.sh wren.apk smoke
+      - name: Hands-free chat and "Hey Wren"
+        run: tools/smoke_voice.sh smoke
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

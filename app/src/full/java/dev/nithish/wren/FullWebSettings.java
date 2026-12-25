@@ -140,8 +140,11 @@ final class FullWebSettings {
 
     /** What long-pressing power starts: Talk (the bubble listens) or live voice (the bubble's call). */
     private static void assistMode(WebSettings p) throws Exception {
-        p.choice("assist", p.t(R.string.setup_assist), p.t(R.string.setup_assist_info), Prefs.assistMode(p.c),
-                new String[][]{{"talk", p.t(R.string.bubble_talk)}, {"live", p.t(R.string.live_option)}}, v -> Prefs.setAssistMode(p.c, v));
+        p.choice("assist", p.t(R.string.setup_assist), p.t(R.string.setup_assist_info), FullSettings.assistNow(p.c),
+                FullSettings.assistModes(p.c), v -> Prefs.setAssistMode(p.c, v));
+        // (a microphone that listens by itself is switched on at the phone only)
+        p.phone(p.t(R.string.hands_option), p.t(R.string.hands_setting_info));
+        p.phone(p.t(R.string.wake_setting), p.t(R.string.wake_setting_info));
     }
 
     private static void liveVoice(WebSettings p) throws Exception {

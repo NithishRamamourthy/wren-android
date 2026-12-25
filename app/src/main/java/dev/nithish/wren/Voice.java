@@ -145,6 +145,7 @@ final class Voice {
     static String listen(Context c, Listener given, boolean queue, MicServer.Capture audio) {
         if (!micAllowed(c)) return c.getString(R.string.voice_mic_needed);
         if (CodexLive.on()) return c.getString(R.string.live_mic_busy); // the call has the microphone
+        WakeWord.letGo(); // ("Hey Wren" isn't listened for meanwhile)
         if (!(queue && queues(c) && ClaudeDictation.onlyWriting())) stopListening();
         interrupted = false;
         stopSpeaking();

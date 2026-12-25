@@ -19,6 +19,7 @@ uses (`talloc.c`, `talloc.h`, `lib/replace/replace.h`), unchanged from the tallo
 | `libtalloc.so` | talloc | 2.5.0 | LGPL-3.0-or-later ([text](talloc-LICENSE.txt)) | [`talloc/`](talloc), from https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz |
 | `libandroid-shmem.so` | libandroid-shmem | 0.7 | BSD-3-Clause ([text](libandroid-shmem-LICENSE.txt)) | [`libandroid-shmem/`](libandroid-shmem), https://github.com/termux/libandroid-shmem (tag v0.7) |
 | `libwrenstt.so` | Buddy's on-phone speech to text ([`native/stt.c`](../native/stt.c)), built with sherpa-onnx's C API header | 2.0.1 | Apache-2.0 ([text](sherpa-onnx-LICENSE.txt)) | [`sherpa-onnx/c-api.h`](sherpa-onnx), unchanged from https://github.com/k2-fsa/sherpa-onnx (tag v2.0.1) |
+| `libwrenwake.so` | Wren's keyword helper for “Hey Wren” ([`native/wake.c`](../native/wake.c)), built with sherpa-onnx's C API header | 2.0.1 | Apache-2.0 ([text](sherpa-onnx-LICENSE.txt)) | as above |
 | `libbuddyengine.so`, `assets/buddy-engine` | The Buddy Engine by Hamdi Ghorbel, which runs Qwen4 | the commit in [`tools/ENGINE_COMMIT`](../tools/ENGINE_COMMIT) | Apache-2.0 (its licences are in `assets/buddy-engine/licenses`) | https://github.com/ghorbelhamdi/buddy-engine |
 | `libc++_shared.so` | LLVM's C++ library, from the Android NDK | the NDK's | Apache-2.0 with LLVM exception | [text](../tools/engine-licenses/LICENSE-libcxx-LLVM.TXT) |
 | `classes.dex`, `assets/third_party/jlatexmath/res` | JLaTeXMath (Scilab), Android port by noties | 0.2.0, changed (see its README) | GPL-2.0-or-later with a linking exception; fonts: Knuth's licence, the dsrom licence and SIL OFL 1.1 ([texts](jlatexmath-LICENSE.txt)) | [`jlatexmath/`](jlatexmath), https://github.com/noties/jlatexmath-android (tag v0.2.0) |
@@ -33,7 +34,9 @@ library, GPL-3.0-or-later with the GCC Runtime Library Exception), from https://
 https://snapshot.debian.org, which have their sources too. Only when the user downloads Parakeet
 (Settings → Voice): sherpa-onnx 2.0.1's Android libraries (Apache-2.0) with ONNX Runtime (MIT), from k2-fsa/sherpa-onnx's
 GitHub release, and NVIDIA's Parakeet TDT 0.6B v3 speech model (CC BY 4.0) in sherpa-onnx's format, from Hugging Face
-(csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8).
+(csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8). Only when the user downloads “Hey Wren” (Settings → Voice): the
+same libraries, and the keyword model sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01 (Apache-2.0, says its own
+README), from k2-fsa/sherpa-onnx's GitHub release.
 
 Fonts: Geist and Geist Mono (SIL Open Font License, `app/src/main/assets/fonts/OFL-Geist.txt`).
 Icons: Material Symbols (Apache-2.0).

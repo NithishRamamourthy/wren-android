@@ -49,6 +49,7 @@ public class WrenService extends ScreenService {
         // background mode's helper, when the phone was restarted and the user asked for that (not right away: the
         // phone is still busy starting up, and Wi-Fi may not be there yet)
         main.postDelayed(() -> Background.afterRestart(this), 20_000);
+        WakeWord.sync(this); // "Hey Wren", if it is switched on
     }
 
     // ------------------------------------------- what the screen layer tells of (main thread)
@@ -378,6 +379,7 @@ public class WrenService extends ScreenService {
     @Override
     void disconnected() {
         WrenCore.get().disconnected(this);
+        WakeWord.sync(this); // (it needs this service)
     }
 
     @Override
@@ -396,6 +398,11 @@ public class WrenService extends ScreenService {
     @Override
     public Cards cards() {
         return bubble;
+    }
+
+    @Override
+    public void wake() {
+        if (bubble != null) bubble.wake();
     }
 
     @Override

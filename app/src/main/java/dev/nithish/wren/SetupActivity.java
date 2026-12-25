@@ -1219,6 +1219,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
                 Prefs.assistUnlockedOnly(this), on -> Prefs.setAssistUnlockedOnly(this, on)), topGap(8));
         fullRows("voice", vc);
         addCard(vc);
+        fullRows("hands", null);
 
     }
 

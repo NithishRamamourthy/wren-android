@@ -71,6 +71,8 @@ final class Backup {
             "bg_why", "bg_why_at", "bg_why_pair", // (why this phone's background mode didn't start)
             "bg_shared_power", // (how this phone's hidden screens are powered)
             "bg_mute_repaired", // (this phone's apps an older Wren left silent have been mended, see HiddenMute)
+            // whether this phone listens for "Hey Wren": switched on here, by the user, never by a file
+            "wake_word", "wake_locked",
             // what this phone's OpenCode is signed in to, and the models that brings (its sign-ins stay this phone's)
             "opencode_account", "opencode_go", "opencode_models", "opencode_free_only",
             // the user's yes to what notification access is for: said on this phone, for this phone (RulesActivity)
