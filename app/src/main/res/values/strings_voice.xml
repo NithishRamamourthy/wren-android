@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hands-free chat (HandsFree) and "Hey Wren" (WakeWord). In English only for now, like full/res/values/strings_wren.xml. -->
+<resources>
+    <!-- Settings → Voice, and the sheet beside the mic; %1$s: the chat's agent -->
+    <string name="hands_option" translatable="false">Hands-free chat</string>
+    <string name="hands_option_sub" translatable="false">Talk back and forth with %1$s. Wren listens again after each reply.</string>
+    <string name="hands_setting_info" translatable="false">Talk back and forth: Wren listens, reads the reply aloud, then listens again. It uses the voice input and output chosen above. Start it with the sound-wave button beside the mic, or hold the bubble. Say “goodbye” or tap End to finish; it also ends after 45 quiet seconds or when the screen goes off.</string>
+    <!-- the bubble's hold menu and the power button's choices: short -->
+    <string name="hands_menu" translatable="false">Hands-free</string>
+    <string name="hands_end" translatable="false">End hands-free</string>
+    <!-- its notification; %1$s: the chat's agent -->
+    <string name="hands_notification" translatable="false">Hands-free chat with %1$s</string>
+    <string name="hands_notification_text" translatable="false">Wren listens after each reply</string>
+    <string name="hands_status_card" translatable="false">Waiting for your answer</string>
+    <string name="hands_status_waiting" translatable="false">The microphone is busy</string>
+    <string name="hands_ended_idle" translatable="false">Hands-free chat ended: nothing was said for a while.</string>
+    <string name="hands_ended_mic" translatable="false">Hands-free chat ended: the microphone stopped answering.</string>
+    <!-- read aloud after a run that said nothing -->
+    <string name="hands_done" translatable="false">Done.</string>
+    <string name="hands_failed" translatable="false">That didn\'t work.</string>
+    <!-- "Hey Wren" -->
+    <string name="wake_setting" translatable="false">“Hey Wren”</string>
+    <string name="wake_setting_info" translatable="false">Say it to start talking: hands-free chat if that is on, else one request. The phone itself listens for the words, and nothing is sent anywhere before them. While it is on, Android shows its green microphone dot and it uses some battery. In English.</string>
+    <string name="wake_needs_control" translatable="false">“Hey Wren” needs Phone control: switch that on first.</string>
+    <string name="wake_downloading" translatable="false">Downloading…</string>
+    <!-- %1$s: a size like 63 MB; %2$s: the licence's name -->
+    <string name="wake_download_info" translatable="false">%1$s, once: sherpa-onnx and a small keyword model, from its makers on GitHub (%2$s). It starts listening when the download is done.</string>
+    <string name="wake_remove" translatable="false">Remove the download</string>
+    <string name="wake_on" translatable="false">Listening for “Hey Wren”</string>
+    <string name="wake_notice" translatable="false">Listening for “Hey Wren”</string>
+    <string name="wake_rest_saver" translatable="false">Resting: battery saver is on</string>
+    <string name="wake_rest_call" translatable="false">Resting: a call is on</string>
+    <string name="wake_rest_other" translatable="false">Resting: another app uses the microphone</string>
+    <string name="wake_rest_busy" translatable="false">Resting while Wren talks or listens</string>
+    <string name="wake_rest_locked" translatable="false">Resting until the phone is unlocked</string>
+    <!-- %1$s: what the helper said -->
+    <string name="wake_problem" translatable="false">“Hey Wren” stopped: %1$s</string>
+    <string name="wake_locked" translatable="false">Also when locked or the screen is off</string>
+    <string name="wake_locked_info" translatable="false">Uses clearly more battery, and anyone near your phone can then talk to Wren. Approvals still need the phone unlocked. After a restart of the phone, open Wren once.</string>
+    <string name="wake_locked_off_info" translatable="false">Off because the assistant answers only when the phone is unlocked (above).</string>
+</resources>

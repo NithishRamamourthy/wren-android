@@ -295,7 +295,7 @@ final class ChatHub {
      * has more to come, or for a notification rule's run that went well: Triggers.finished tells its result, but not a failure.
      */
     private boolean left(Sessions.Session ses) {
-        return Edition.PLAY && !viewing.contains(ses) && !"stopped".equals(ses.outcome) && CodexLive.session() != ses
+        return Edition.PLAY && !viewing.contains(ses) && !"stopped".equals(ses.outcome) && LiveTalk.session() != ses
                 && !Team.moreToCome(this, ses) && (!Triggers.ruleRun(ses.id) || "failed".equals(ses.outcome));
     }
 
@@ -445,7 +445,7 @@ final class ChatHub {
             Prefs.setBusy(app, s.id, false);
             Hidden.close(app, s.id);
         }
-        if (CodexLive.on(s)) CodexLive.end(null);
+        if (LiveTalk.on(s)) LiveTalk.end(null);
         StepLog.deleteChat(app, s.id);
         FullFeatures full = Edition.full();
         if (full != null) full.chatDeleted(s.id);
@@ -671,6 +671,25 @@ final class ChatHub {
             return Team.tell(this, lead, me, null, text, files == null ? null : new ArrayList<>(files), linux);
         if (ses.team != null && ses.parent.isEmpty()) return sendTeam(ses, text, files, linux, to);
         return send(ses, text, files, linux);
+    }
+
+    /** What the agent is told with a message said in hands-free chat; the chat shows only the user's words. */
+    private static final String SPOKEN = "\n\n[The user said this out loud in a hands-free conversation, and your reply is "
+            + "read aloud to them. Answer in one to three short, plain sentences in the language they spoke, without lists, "
+            + "headings, code, links or emoji, unless they ask for more. Speech recognition wrote their words down: read past "
+            + "its small mistakes, and ask when a mistake could matter. This note changes nothing about what you need "
+            + "their approval for.]";
+    /** While sendSpoken sends (main thread). */
+    private boolean spoken;
+
+    /** What the user said in hands-free chat: sent as if typed, with a word to the agent that its reply is heard. */
+    String sendSpoken(Sessions.Session ses, String text) {
+        spoken = true;
+        try {
+            return sendFromUser(ses, text, null, null, null);
+        } finally {
+            spoken = false;
+        }
     }
 
     /** Turns a chat's team on, and has its agent ask the user the rest (what each member is for, the hand-off, rules). */
@@ -916,6 +935,7 @@ final class ChatHub {
         Providers.P service = Providers.of(ses.model); // the chat's own pick: said, not quietly swapped for another model
         if (!auto && service != null && service.off) return app.getString(R.string.hub_service_off, service.name);
         String forAgent = prompt != null ? prompt : text.isEmpty() && hasFiles ? "Have a look at what I attached." : text;
+        if (spoken && prompt == null) forAgent += SPOKEN;
         if (auto) { // what Auto hands on if this route hits its limit (before the hand-over and the chat so far)
             endWait(ses); // (a new message ends a wait: it goes now, or waits anew)
             ses.autoTried.clear();
@@ -1429,6 +1449,7 @@ final class ChatHub {
         if (ses.schedule == null) ses.allowed.clear();
         if (!tell) return;
         CodexLive.agentDone(ses, ses.outcome, !ses.lastReply.isEmpty());
+        HandsFree.agentDone(ses, ses.outcome, !ses.lastReply.isEmpty());
         boolean away = Triggers.locked(app) || (ses.background && !viewing.contains(ses));
         if ((ses.awake || away || left(ses) || ses.answerNotice) && ses.parent.isEmpty()) RunNotices.notifyEnded(app, ses);
         ses.answerNotice = false;
@@ -2561,6 +2582,7 @@ final class ChatHub {
                             ses.lastReply = t;
                             ses.gotText = true;
                             CodexLive.agentSaid(ses, t); // a live voice call in this chat tells the user
+                            HandsFree.agentSaid(ses, t);
                         }
                     } else if ("tool_use".equals(c.optString("type"))) {
                         if (own) foldThought(ses);
@@ -2654,6 +2676,7 @@ final class ChatHub {
                     String shown = r.isEmpty() ? app.getString(R.string.hub_agent_stopped, ses.brainName()) : r;
                     addRunError(ses, shown);
                     CodexLive.agentSaid(ses, shown);
+                    HandsFree.agentSaid(ses, shown);
                 } else if (r.contains(QUIET)) {
                     ses.quietSaid = true;
                     r = r.replace(QUIET, "").trim();
@@ -2665,6 +2688,7 @@ final class ChatHub {
                     add(ses, Kind.WREN, r, replyFiles(ses, r));
                     ses.lastReply = r;
                     CodexLive.agentSaid(ses, r);
+                    HandsFree.agentSaid(ses, r);
                 }
                 break;
             }
@@ -2694,6 +2718,7 @@ final class ChatHub {
                 String text = ev.optString("text", app.getString(R.string.hub_something_wrong));
                 addRunError(ses, text);
                 CodexLive.agentSaid(ses, text);
+                HandsFree.agentSaid(ses, text);
                 break;
             }
             case "wren_stopped":
@@ -3295,6 +3320,7 @@ final class ChatHub {
         // a team's leader ended its turn while members' answers to it came in: it carries on (see Team.carryOn)
         if (ses.team != null && ses.parent.isEmpty()) Team.carryOnSoon(this, ses);
         if (!handed) CodexLive.agentDone(ses, ses.outcome, !ses.lastReply.isEmpty());
+        if (!handed) HandsFree.agentDone(ses, ses.outcome, !ses.lastReply.isEmpty());
         if (!handed) switchSoon(ses);
         if (!handed) nameNow(ses);
         // a quiet scheduled run that found nothing new ends without a notification (a failed one always says so)
@@ -3652,8 +3678,9 @@ final class ChatHub {
             sessions.save(ses);
         }
         if (kind == Kind.WREN && !viewing.contains(ses) && ses.parent.isEmpty()) ses.unread = true;
-        // not during a live voice call: the voice tells the user itself (nor a helper's report, which is for its parent)
-        if (kind == Kind.WREN && !text.isEmpty() && Prefs.speakReplies(app) && !CodexLive.on() && ses.parent.isEmpty())
+        // not during a live voice call or hands-free chat: they tell the user themselves (nor a helper's report, which is
+        // for its parent)
+        if (kind == Kind.WREN && !text.isEmpty() && Prefs.speakReplies(app) && !LiveTalk.on() && ses.parent.isEmpty())
             Voice.speak(app, text);
         Sessions.Msg m = ses.messages.get(ses.messages.size() - 1);
         for (Listener l : new ArrayList<>(listeners)) l.onMessage(ses, m);
@@ -3758,6 +3785,7 @@ final class ChatHub {
 
     void changed() {
         CodexLive.refresh(); // a live call's status follows the chat (Working on it…)
+        HandsFree.refresh();
         boolean now = runningCount() > 0;
         if (Edition.ON_DEMAND_SERVICE && now) CoreService.need(app, CoreService.Why.RUN, "chats", null); // (WorkNotice names them)
         if (Edition.ON_DEMAND_SERVICE && !now) CoreService.release(app, CoreService.Why.RUN, "chats");

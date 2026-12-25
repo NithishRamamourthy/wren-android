@@ -305,7 +305,7 @@ final class WrenCore extends ContextWrapper implements McpServer.Handler {
 
         @Override
         public void paused(boolean browser, int note, int toast) {
-            CodexLive.end(getString(R.string.live_ended_paused)); // the user takes over: the live call ends
+            LiveTalk.end(getString(R.string.live_ended_paused)); // the user takes over: the live call ends
             note(browser ? R.string.browser_paused_note : note);
             workNotice.update();
             android.widget.Toast.makeText(WrenCore.this, browser ? R.string.browser_paused_toast : toast,
@@ -335,7 +335,7 @@ final class WrenCore extends ContextWrapper implements McpServer.Handler {
         @Override
         public void stopped() {
             if (screen != null) screen.control(ScreenLayer.STOP, null); // (first: the steps on the phone end before anything else)
-            CodexLive.end(getString(R.string.live_ended_paused)); // the user took back control: no voice either
+            LiveTalk.end(getString(R.string.live_ended_paused)); // the user took back control: no voice either
             ChatHub.get(WrenCore.this).stopAll();
             android.widget.Toast.makeText(WrenCore.this, R.string.service_stopped_toast,
                     android.widget.Toast.LENGTH_SHORT).show();

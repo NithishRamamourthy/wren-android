@@ -124,6 +124,8 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
     @Override
     protected void onResume() {
         super.onResume();
+        // (Android gives the microphone to a service only while Wren is in front: after a restart of the phone, now)
+        if (Prefs.wakeWord(this)) WakeWord.sync(this);
         if (isFinishing()) return;
         Prefs.setLeftChat(this, null); // the list is what the user sees now: Wren's icon opens it next time (#133)
         AssistActivity.syncButtons(this); // (back from Android's settings, maybe with Wren as the assistant now)

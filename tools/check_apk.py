@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from elf import PAGE_16K, elf_info  # noqa: E402
 
 LIBS = ["libproot.so", "libproot-loader.so", "libtalloc.so", "libandroid-shmem.so",
-        "libwrenpty.so", "libwrenstt.so", "libwrenopencl.so"]
+        "libwrenpty.so", "libwrenstt.so", "libwrenwake.so", "libwrenopencl.so"]
 ENGINE = ["libbuddyengine.so", "libc++_shared.so"]
 AARCH64 = 183
 

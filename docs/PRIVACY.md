@@ -64,20 +64,24 @@ Agents can also use these, when a task needs them; each can be switched off in S
 
 If you use the microphone, your voice is turned into text by the engine you choose in Settings: your phone's speech recognizer, Parakeet (on your phone itself: the audio never leaves it), Claude's dictation (Anthropic) or ChatGPT's (OpenAI). Live voice sends the conversation's sound to OpenAI, under your ChatGPT account. Replies read aloud use the phone's voice, ChatGPT's voices (OpenAI), the voices of your ElevenLabs account (the text then goes to ElevenLabs, see https://elevenlabs.io/privacy-policy) or a speech server you set up yourself: the text then goes to the address you entered, with the key if you gave one. A server of your own on your network may not use encryption; that is up to how you set it up.
 
+**Hands-free chat** uses the same engines and voices, and records only in your turn of the conversation.
+
+**“Hey Wren”** is off until you switch it on. The phone then listens for those two words by itself: about a second of sound is held in memory and overwritten, nothing is saved, and nothing leaves the phone. Only after the words does Wren start the voice input you chose.
+
 ## Data stored on your phone
 
 Your chats, settings, sign-ins and the agent's files are stored only in Wren's private storage on your phone. Uninstalling Wren deletes them. You can delete a chat at any time in the app.
 
 ## Downloads
 
-To set up an agent, Wren downloads a small Linux system from Alpine Linux (dl-cdn.alpinelinux.org) and the agent from its official source (Anthropic, OpenAI, Google, xAI, Meta, GitHub, PyPI or npm); for Antigravity also a system library from Debian (deb.debian.org or snapshot.debian.org). When you download a model on this phone or Parakeet for voice input, Wren fetches it from Hugging Face (huggingface.co) and the program that runs it from GitHub (llama.cpp's or sherpa-onnx's release). These downloads don't include any of your personal data. Wren also asks GitHub (api.github.com) about once a day whether a newer version is out, through your own GitHub sign-in when its repository is private. About once a day, on a network that isn't metered, Wren also asks npm (registry.npmjs.org) and GitHub (github.com) for the newest version of some of the agents you installed, to tell you about updates. They see your IP address and which agent is asked about.
+To set up an agent, Wren downloads a small Linux system from Alpine Linux (dl-cdn.alpinelinux.org) and the agent from its official source (Anthropic, OpenAI, Google, xAI, Meta, GitHub, PyPI or npm); for Antigravity also a system library from Debian (deb.debian.org or snapshot.debian.org). When you download a model on this phone or Parakeet for voice input, Wren fetches it from Hugging Face (huggingface.co) and the program that runs it from GitHub (llama.cpp's or sherpa-onnx's release). “Hey Wren”'s keyword model comes from sherpa-onnx's GitHub releases too, when you switch it on. These downloads don't include any of your personal data. Wren also asks GitHub (api.github.com) about once a day whether a newer version is out, through your own GitHub sign-in when its repository is private. About once a day, on a network that isn't metered, Wren also asks npm (registry.npmjs.org) and GitHub (github.com) for the newest version of some of the agents you installed, to tell you about updates. They see your IP address and which agent is asked about.
 
 ## Permissions
 
 Every permission Wren asks for, why, and what happens without it:
 
 - **Accessibility service:** described above. Wren's core: without it, agents can't see or use the screen.
-- **Microphone (`RECORD_AUDIO`):** only when you tap the mic or start live voice. Without it, you type instead. A live voice call goes on while you use another app (`FOREGROUND_SERVICE_MICROPHONE`), with a notification that ends it.
+- **Microphone (`RECORD_AUDIO`):** only when you tap the mic, start live voice or a hands-free chat, or switch on “Hey Wren”, which keeps the microphone open while it listens for the words. Without it, you type instead. A live voice call or a hands-free chat goes on while you use another app (`FOREGROUND_SERVICE_MICROPHONE`), with a notification that ends it; the same service listens for “Hey Wren” if you also want that with the screen off.
 - **Audio settings (`MODIFY_AUDIO_SETTINGS`):** voice input and live voice record through Android's WebView (WebRTC), which needs it to set up the microphone. Wren doesn't change your volume or sound settings.
 - **Notifications (`POST_NOTIFICATIONS`, `POST_PROMOTED_NOTIFICATIONS`):** task status, approvals while the phone is locked, and on Android 16 the "Wren is using your phone" chip in the status bar. Without them, you only see these in the app and the bubble.
 - **Vibration (`VIBRATE`):** a short buzz when an approval card or a reply arrives.

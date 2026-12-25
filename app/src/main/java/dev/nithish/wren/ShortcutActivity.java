@@ -122,7 +122,7 @@ public final class ShortcutActivity extends Activity {
      */
     static boolean listen(Activity a, boolean headset) {
         if (Prefs.accessWanted(a) || !Prefs.onboarded(a) || Triggers.locked(a)) return false;
-        Sessions.Session call = CodexLive.session();
+        Sessions.Session call = LiveTalk.session();
         if (call != null) { // (as from the call's notification)
             open(a, call, press().addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
             return true;
@@ -137,11 +137,12 @@ public final class ShortcutActivity extends Activity {
             return true;
         }
         boolean live = "live".equals(Prefs.assistMode(a)) && SetupState.planSignedIn(a, "codex");
+        boolean hands = "hands".equals(Prefs.assistMode(a)) && Prefs.handsFree(a);
         String agent = live ? Prefs.liveAgent(a) : "";
         if (!SetupState.signedIn(a, agent)) agent = readyAgent(a);
         if (agent == null) return false;
         Sessions.Session s = live ? CodexLive.last(a, agent) : null;
-        Intent with = press().putExtra(ChatActivity.LISTEN, live ? ChatActivity.LIVE : ChatActivity.TALK);
+        Intent with = press().putExtra(ChatActivity.LISTEN, live ? ChatActivity.LIVE : hands ? ChatActivity.HANDS : ChatActivity.TALK);
         if (s == null) s = ChatHub.get(a).create(agent, true, Prefs.devMode(a));
         else with.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP); // (its screen may be open: a new one in its place, not over it)
         if (headset) HeadsetMic.start(a); // (before it listens: the headset's microphone, not the phone's)

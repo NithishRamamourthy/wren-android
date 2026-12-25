@@ -98,7 +98,7 @@ final class WorkNotice implements ChatHub.Listener {
         Notification.Builder n = new Notification.Builder(svc, RunNotices.CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher_monochrome)
                 .setContentTitle(svc.getString(want == null ? R.string.app_name : R.string.work_title))
-                .setContentText(want == null ? svc.getString(R.string.conn_status_ready) : android.text.TextUtils.join(", ", names))
+                .setContentText(want == null ? svc.getString(WakeWord.held() ? R.string.wake_notice : R.string.conn_status_ready) : android.text.TextUtils.join(", ", names))
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setCategory(Notification.CATEGORY_PROGRESS)
