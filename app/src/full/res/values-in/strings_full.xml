@@ -82,8 +82,6 @@
     <!-- %1$s = the system's technical error message (usually English). -->
     <string name="update_error_download">Download gagal (%1$s).</string>
     <string name="update_error_not_newer">File yang didownload bukan versi Wren yang lebih baru, jadi tidak dibuka.</string>
-    <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s Anda juga bisa mendapatkannya di %2$s (wren.apk), atau dengan Obtainium untuk update otomatis (lihat %3$s).</string>
 
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <!-- Floating bubble, read by TalkBack. -->

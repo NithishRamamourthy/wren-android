@@ -35,7 +35,6 @@ final class Installs {
     String run(String name, JSONObject a) throws Exception {
         switch (name) {
             case "update_wren":
-                if (Flavor.FDROID) return fdroidUpdates();
                 return updateWren(a.optBoolean("install", false));
             case "install_apk": {
                 JSONArray many = a.optJSONArray("paths");
@@ -53,24 +52,6 @@ final class Installs {
                     screen().installWaits--;
                 }
         }
-    }
-
-    /**
-     * The F-Droid build's answer to "update Wren": an F-Droid app that installed it updates it; a copy installed some
-     * other way (its APK from the GitHub release) gets no updates until the user installs the normal wren.apk.
-     */
-    private String fdroidUpdates() {
-        String by = null;
-        try {
-            by = svc.getPackageManager().getInstallSourceInfo(svc.getPackageName()).getInstallingPackageName();
-        } catch (Exception ignored) {
-        }
-        boolean fdroid = by != null && (by.contains("fdroid") || by.equals("com.looker.droidify") || by.contains("neo_store"));
-        if (fdroid) return "This Wren is from F-Droid, which updates it: the user checks for updates in their F-Droid app.";
-        return "This is Wren's F-Droid build, but no F-Droid app installed it (" + (by == null ? "installed from a file" : "installed by " + by)
-                + "), so nothing updates it. Tell the user: install the latest wren.apk from "
-                + "https://github.com/ghorbelhamdi/buddy-android/releases/latest over it (chats and settings stay, and that one "
-                + "updates itself), or get Wren from F-Droid.";
     }
 
     private long installedVersion(String pkg) {
@@ -328,9 +309,9 @@ final class Installs {
     private String updateWren(boolean install) {
         Updates.Release r;
         try {
-            r = Updates.latest();
+            r = Updates.latest(svc);
         } catch (Exception e) {
-            return "Couldn't reach GitHub to check for updates (" + e.getMessage() + "). " + Updates.MANUAL;
+            return "Couldn't check GitHub for updates (" + e.getMessage() + "). " + Updates.MANUAL;
         }
         String head = "Installed: Wren " + BuildInfo.VERSION + ". Latest release: " + r.version + ".";
         if (!r.newer()) return head + " Wren is up to date.";

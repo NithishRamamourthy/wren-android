@@ -43,17 +43,11 @@ final class SideloadTools implements ToolProvider {
                 Tools.props().put("path", Tools.strProp("Full path of the .apk inside Wren's Linux, or its http://127.0.0.1 URL"))
                         .put("paths", new JSONObject().put("type", "array").put("items", new JSONObject().put("type", "string"))
                                 .put("description", "In place of path: several .apk files in Wren's Linux, installed with one card (only without Android's dialog)")))));
-        if (Flavor.FDROID) { // F-Droid updates this build; the tool says where updates come from
-            into.put(withMeta(Tools.tool("update_wren",
-                    "Say how this Wren gets its updates (it's the F-Droid build, which doesn't update itself). Use it when "
-                            + "the user asks to update Wren or whether there's a new version.", Tools.props())));
-        } else {
-            into.put(withMeta(Tools.tool("update_wren",
-                    "Check whether a newer Wren is out (the official GitHub release) and what's new; with install=true, "
-                            + "download it and open Android's installer. Use it when the user asks to update Wren or whether "
-                            + "there's a new version. Only the user can tap Update.",
-                    Tools.props().put("install", Tools.boolProp("true: download the update and open the installer (after the user said yes)")))));
-        }
+        into.put(withMeta(Tools.tool("update_wren",
+                "Check whether a newer Wren is out (the official GitHub release) and what's new; with install=true, "
+                        + "download it and open Android's installer. Use it when the user asks to update Wren or whether "
+                        + "there's a new version. Only the user can tap Update.",
+                Tools.props().put("install", Tools.boolProp("true: download the update and open the installer (after the user said yes)")))));
         into.put(withMeta(Tools.tool("wait_for_install",
                 "After opening the Android installer for an APK, wait until the user has tapped Install/Update and confirmed. "
                         + "Returns as soon as the package is installed (at least min_version_code if given), or early if the "

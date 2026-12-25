@@ -55,7 +55,6 @@
     <string name="update_error_no_apk">이 릴리스에는 아직 wren.apk가 없어요.</string>
     <string name="update_error_download">다운로드에 실패했어요(%1$s).</string>
     <string name="update_error_not_newer">다운로드한 파일이 더 새로운 Wren이 아니라서 열지 않았어요.</string>
-    <string name="update_failed_manual">%1$s %2$s에서 직접 받거나(wren.apk), Obtainium으로 자동 업데이트를 받을 수도 있어요(%3$s 참고).</string>
 
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <!-- Floating bubble, read by TalkBack. -->

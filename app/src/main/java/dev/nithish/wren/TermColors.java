@@ -2,7 +2,7 @@ package dev.nithish.wren;
 
 /** The terminal's palette (follows Wren's light/dark mode and accent) and character widths. */
 final class TermColors {
-    static int DEFAULT_FG = 0xFFE6E1D8, DEFAULT_BG = 0xFF151311, CURSOR = 0xFFD97757, SELECTION = 0x55D97757;
+    static int DEFAULT_FG = 0xFFE6E1D8, DEFAULT_BG = 0xFF151311, CURSOR = 0xFF8F88FF, SELECTION = 0x558F88FF;
     /** 16 base colours: a soft modern palette, readable on the background. */
     static final int[] PALETTE = new int[256];
 
@@ -16,7 +16,7 @@ final class TermColors {
     };
 
     static {
-        apply(true, 0xFFD97757);
+        apply(true, 0xFF8F88FF);
     }
 
     private TermColors() {

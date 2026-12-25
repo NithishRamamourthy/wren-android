@@ -33,15 +33,15 @@ final class Ui {
     // Palette: filled by Theme.load() from the appearance settings (dark/light, accent, surface).
     static int BG = 0xFF121110, CARD = 0xFF1D1B19, CARD2 = 0xFF2A2724, TEXT = 0xFFF3EFE8, MUTED = 0xFFA39D93,
             TEXT2 = 0xFFC9C3B9,       // secondary text: previews, body copy under titles
-            ACCENT = 0xFFD97757, OK = 0xFF5CC08A, USER = 0xFF4A3A2E, ERR = 0xFFE58A7A,
+            ACCENT = 0xFF8F88FF, OK = 0xFF5CC08A, USER = 0xFF4A3A2E, ERR = 0xFFE58A7A,
             ON_ACCENT = 0xFF1A1714,   // text on ACCENT
-            ACCENT_TEXT = 0xFFD97757, // accent used as text on BG/CARD (darker in light mode)
+            ACCENT_TEXT = 0xFF8F88FF, // accent used as text on BG/CARD (darker in light mode)
             NAV = 0xFF24221F,         // the floating bottom nav pill
             CODE = 0xFF0F0E0D,        // terminal/code block background
             CODE_TEXT = 0xFFF4EFE6,
             LINE = 0x0FF4EFE6,        // dividers
             OUTLINE = 0x1FF4EFE6,     // chip/input borders
-            ACCENT_SOFT = 0x29D97757,
+            ACCENT_SOFT = 0x298F88FF,
             ERR_SOFT = 0x1FE58A7A;
     static boolean DARK = true;
 
@@ -2082,7 +2082,7 @@ final class Ui {
     }
 
     /** Wren's home on GitHub. */
-    static final String REPO = "https://github.com/ghorbelhamdi/buddy-android";
+    static final String REPO = "https://github.com/NithishRamamourthy/wren-android";
 
     /** A sheet asking to confirm; the action runs on the destructive button. */
     static void confirmSheet(Activity a, String title, String message, String action, boolean destructive, Runnable onYes) {

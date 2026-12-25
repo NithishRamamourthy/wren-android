@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Wren adds to the texts it took from Buddy. In English only for now, so not translatable: tools/strings_check.py
+     would otherwise ask for all the languages. -->
+<resources>
+    <string name="wren_stop" translatable="false">Stop</string>
+    <!-- Quick Settings tile, under its name -->
+    <string name="wren_tile_ready" translatable="false">Tap to talk</string>
+    <string name="wren_tile_working" translatable="false">Tap to stop</string>
+    <string name="wren_tile_setup" translatable="false">Finish setup</string>
+    <!-- Home-screen widget -->
+    <string name="wren_widget_description" translatable="false">Talk to Wren, and stop it, from your home screen</string>
+    <string name="wren_widget_ready" translatable="false">What should I do?</string>
+    <string name="wren_widget_working" translatable="false">Working on it</string>
+    <string name="wren_widget_setup" translatable="false">Finish setup in Wren</string>
+    <!-- Settings → Safety and approvals -->
+    <string name="wren_every_tap" translatable="false">Ask before every tap</string>
+    <string name="wren_every_tap_info" translatable="false">Shows a card before each tap in your apps, also in apps you trust, not only before Send, Pay or Delete. Slow, but nothing is pressed unseen.</string>
+    <!-- Under a finished run that is billed per use to an Anthropic API key. %1$s: dollars, like 0.034 -->
+    <string name="wren_run_cost" translatable="false">About US$%1$s on your Anthropic key, by Claude Code\'s own count</string>
+    <!-- Updates -->
+    <string name="wren_update_github" translatable="false">Wren\'s releases are private. Sign in to GitHub first: Settings → Agents and models → GitHub.</string>
+    <string name="wren_update_key" translatable="false">This update is signed with another key, so Android won\'t install it over this Wren. Make a backup in Settings → Backup and about, uninstall Wren, then install the new file.</string>
+    <!-- %1$s = what went wrong; %2$s = the web address of the latest release -->
+    <string name="wren_update_failed" translatable="false">%1$s You can also get wren.apk at %2$s.</string>
+</resources>

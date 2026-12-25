@@ -53,6 +53,8 @@ final class FullWebSettings {
             case "new apps":
                 p.toggle("new", p.t(R.string.setup_ask_new_apps), p.t(R.string.setup_ask_new_apps_info, p.t(R.string.perms_title)),
                         Prefs.askNewApps(p.c), on -> Prefs.setAskNewApps(p.c, on), "false");
+                p.toggle("everyTap", R.string.wren_every_tap, R.string.wren_every_tap_info, Prefs.askEveryTap(p.c),
+                        on -> Prefs.setAskEveryTap(p.c, on), "false");
                 break;
             case "agents tap":
                 p.toggle("tap", R.string.setup_agents_tap, R.string.setup_agents_tap_info, Prefs.agentsTapWren(p.c),

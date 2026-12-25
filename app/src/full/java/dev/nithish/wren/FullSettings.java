@@ -35,6 +35,7 @@ final class FullSettings {
                 break;
             case "new apps":
                 askNewApps(a, into);
+                everyTap(a, into);
                 break;
             case "agents tap":
                 agentsTap(a, into);
@@ -165,6 +166,12 @@ final class FullSettings {
         ex.addView(protect(switchRow(a, a.getString(R.string.setup_ask_new_apps),
                 a.getString(R.string.setup_ask_new_apps_info, a.getString(R.string.perms_title)),
                 Prefs.askNewApps(a), on -> Prefs.setAskNewApps(a, on))), full());
+    }
+
+    private static void everyTap(SetupActivity a, LinearLayout ex) {
+        ex.addView(a.divider(), a.lineParams());
+        ex.addView(protect(switchRow(a, a.getString(R.string.wren_every_tap), a.getString(R.string.wren_every_tap_info),
+                Prefs.askEveryTap(a), on -> Prefs.setAskEveryTap(a, on))), full());
     }
 
     private static void agentsTap(SetupActivity a, LinearLayout ex) {
