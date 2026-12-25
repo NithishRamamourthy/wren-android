@@ -29,6 +29,10 @@
         "y": {
           "type": "integer",
           "description": "Y in screen pixels"
+        },
+        "double": {
+          "type": "boolean",
+          "description": "true: double-tap, to zoom a photo or a map, say"
         }
       }
     }

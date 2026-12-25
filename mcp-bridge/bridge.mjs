@@ -25,7 +25,7 @@ const BASE = new URL(process.env.WREN_URL || "http://127.0.0.1:8785");
 const URL_ = new URL(BASE.pathname === "/" || BASE.pathname === "" ? "/mcp" : BASE.pathname, BASE).href;
 const LOCAL = ["127.0.0.1", "localhost", "[::1]"].includes(BASE.hostname);
 const ENV_TOKEN = (process.env.WREN_TOKEN || "").replace(/^Bearer\s+/i, "");
-const GET_WREN = "Wren is a free Android app, https://github.com/ghorbelhamdi/buddy-android (APK: https://github.com/ghorbelhamdi/buddy-android/releases/latest/download/buddy.apk)";
+const GET_WREN = "Wren is an Android app, https://github.com/NithishRamamourthy/wren-android";
 const TIMEOUT_MS = 10 * 60_000; // an approval card can wait for the user
 const PAIR_TIMEOUT_MS = 6 * 60_000; // Wren's pairing card waits 5 minutes
 const TOOLS = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8"));

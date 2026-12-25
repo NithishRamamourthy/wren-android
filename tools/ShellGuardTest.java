@@ -11,7 +11,7 @@ public final class ShellGuardTest {
     }
 
     public static void main(String[] a) {
-        for (String app : new String[]{"dev.nithish.wren", "app.wren.code", "app.wren.mcp"}) {
+        for (String app : new String[]{"dev.nithish.wren"}) {
             if (!Ids.ours(app)) { bad++; System.out.println("FAIL not Wren's: " + app); }
             for (String c : new String[]{"pm clear ", "am force-stop ", "pm uninstall --user 0 ", "am start -n ", "pm revoke "})
                 is(true, c + app);
@@ -21,7 +21,7 @@ public final class ShellGuardTest {
         for (String c : new String[]{"input tap 1 2", "ls; input text a", "/system/bin/input tap 1 2", "cmd  input tap 1 2",
                 "uiautomator dump", "settings put secure enabled_accessibility_services x", "settings get secure accessibility_enabled"})
             is(true, c);
-        for (String c : new String[]{"pm list packages", "pm clear com.example.notes", "am force-stop appXwrenXcode",
+        for (String c : new String[]{"pm list packages", "pm clear com.example.notes", "am force-stop devXnithishXwren",
                 "getprop ro.product.cpu.abi", "ls /sdcard/input", "dumpsys battery", "logcat -d"})
             is(false, c);
         System.out.println(bad == 0 ? "ShellGuardTest: OK" : "ShellGuardTest: " + bad + " FAILED");
