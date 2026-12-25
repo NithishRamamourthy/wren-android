@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -25,7 +25,7 @@ public final class NoticeReplyTest {
         check("with the switch off or in an incognito chat: no", !NoticeReply.card(false, true, true, false, false));
         check("an approval: no", !NoticeReply.card(true, false, true, false, false));
         check("a step on the screen first: no", !NoticeReply.card(true, true, false, false, false));
-        check("answered in Buddy only: no", !NoticeReply.card(true, true, true, true, false));
+        check("answered in Wren only: no", !NoticeReply.card(true, true, true, true, false));
         check("about money: no", !NoticeReply.card(true, true, true, false, true));
 
         long one = NoticeReply.number(), two = NoticeReply.number();

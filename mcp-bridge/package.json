@@ -1,11 +1,11 @@
 {
-  "name": "buddy-phone-bridge",
+  "name": "wren-phone-bridge",
   "version": "1.3.0",
-  "description": "Buddy's Android phone tools as a stdio MCP server (a bridge to the free Buddy app on your phone)",
+  "description": "Wren's Android phone tools as a stdio MCP server (a bridge to the free Wren app on your phone)",
   "mcpName": "io.github.ghorbelhamdi/buddy-phone-bridge",
   "type": "module",
   "bin": {
-    "buddy-phone-bridge": "bridge.mjs"
+    "wren-phone-bridge": "bridge.mjs"
   },
   "files": [
     "bridge.mjs",
@@ -29,6 +29,6 @@
     "accessibility",
     "claude-code",
     "codex",
-    "buddy"
+    "wren"
   ]
 }

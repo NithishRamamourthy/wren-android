@@ -1,8 +1,8 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
-import static app.buddy.assistant.StoragePlan.*;
+import static dev.nithish.wren.StoragePlan.*;
 
-/** How fast Buddy grows, from the readings of a day (StoragePlan): tools/maintenance-test.sh. */
+/** How fast Wren grows, from the readings of a day (StoragePlan): tools/maintenance-test.sh. */
 class PlanTest {
     static int n;
 

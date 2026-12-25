@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

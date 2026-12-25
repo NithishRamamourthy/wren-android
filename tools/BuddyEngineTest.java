@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -11,7 +11,7 @@ public final class BuddyEngineTest {
     }
 
     public static void main(String[] args) throws Exception {
-        File dir = Files.createTempDirectory("buddy engine").toFile();
+        File dir = Files.createTempDirectory("wren engine").toFile();
         File exe = new File(dir, BuddyEngine.BINARY);
         File dsp = new File(dir, BuddyEngine.DSP);
         try {
@@ -24,16 +24,16 @@ public final class BuddyEngineTest {
             for (String target : BuddyEngine.targets("auto", false)) {
                 boolean gpu = "gpu".equals(target);
                 File first = new File(dir, "first.gguf"), second = new File(dir, "second.gguf");
-                ProcessBuilder pb = BuddyEngine.launch(dir, first, second, 8772, target, gpu, "private-key");
+                ProcessBuilder pb = BuddyEngine.launch(dir, first, second, 8792, target, gpu, "private-key");
                 List<String> cmd = pb.command();
                 check(!cmd.contains("private-key") && "private-key".equals(pb.environment().get("BUDDY_ENGINE_KEY")));
                 check((gpu ? "1" : "0").equals(pb.environment().get("BUDDY_THINK")));
                 check(cmd.contains("--gpu-output") == gpu && cmd.contains("--thermal") && cmd.contains("--mtp"));
                 check(cmd.subList(cmd.size() - 5, cmd.size()).equals(Arrays.asList(
-                    first.getAbsolutePath(), second.getAbsolutePath(), "serve", "8772", BuddyEngine.ID)));
+                    first.getAbsolutePath(), second.getAbsolutePath(), "serve", "8792", BuddyEngine.ID)));
                 String line = String.join(" ", cmd) + " ";
-                check(BuddyEngine.orphan(line, 8772) && !BuddyEngine.orphan(line, 8773));
-                check(!BuddyEngine.orphan("other serve 8772 " + BuddyEngine.ID + " ", 8772));
+                check(BuddyEngine.orphan(line, 8792) && !BuddyEngine.orphan(line, 8793));
+                check(!BuddyEngine.orphan("other serve 8792 " + BuddyEngine.ID + " ", 8792));
             }
             // GPU decode path: tried first for Auto and GPU when the overlay sits next to the model files
             check(Arrays.equals(BuddyEngine.targets("auto", false, false), new String[]{"gpu", "cpu"}));
@@ -44,13 +44,13 @@ public final class BuddyEngineTest {
             check(!BuddyEngine.hasOverlay(dir) && overlay.createNewFile() && BuddyEngine.hasOverlay(dir));
             {
                 File first = new File(dir, "first.gguf"), second = new File(dir, "second.gguf");
-                ProcessBuilder pb = BuddyEngine.launch(dir, first, second, 8772, "layers", false, "private-key");
+                ProcessBuilder pb = BuddyEngine.launch(dir, first, second, 8792, "layers", false, "private-key");
                 List<String> cmd = pb.command();
                 check(cmd.contains("--gpu-layers") && cmd.contains(overlay.getAbsolutePath()) && !cmd.contains("--gpu-output")
                       && !cmd.contains("--npu") && !cmd.contains("private-key"));
                 check(cmd.subList(cmd.size() - 5, cmd.size()).equals(Arrays.asList(
-                    first.getAbsolutePath(), second.getAbsolutePath(), "serve", "8772", BuddyEngine.ID)));
-                check(BuddyEngine.orphan(String.join(" ", cmd) + " ", 8772));
+                    first.getAbsolutePath(), second.getAbsolutePath(), "serve", "8792", BuddyEngine.ID)));
+                check(BuddyEngine.orphan(String.join(" ", cmd) + " ", 8792));
                 check(pb.environment().get("BUDDY_SYSTEM_CACHE_CUT").endsWith("\n" + BuddyEngine.CHAT_FOLDERS));
             }
             Files.delete(overlay.toPath());
@@ -61,7 +61,7 @@ public final class BuddyEngineTest {
             check(Arrays.equals(BuddyEngine.targets("npu", true), new String[]{"npu"}));
             for (String target : new String[]{"adaptive", "npu"}) {
                 ProcessBuilder pb = BuddyEngine.launch(dir, new File(dir, "first"), new File(dir, "second"),
-                        8772, target, false, "private-key");
+                        8792, target, false, "private-key");
                 check(pb.command().contains("--npu"));
                 check(pb.command().contains("--gpu-output") == "adaptive".equals(target));
                 check(dir.getAbsolutePath().equals(pb.environment().get("ADSP_LIBRARY_PATH")));

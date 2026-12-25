@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 /** When the look before a touch is done once more. */
 public final class LookAgainTest {

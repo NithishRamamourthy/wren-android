@@ -78,7 +78,7 @@ function el(tag, attributes, style, ...children) {
   return new El(tag, attributes, style, children);
 }
 
-/** browser.js in a page with these in its body; what window.__buddy offers the app. */
+/** browser.js in a page with these in its body; what window.__wren offers the app. */
 function page(...children) {
   const body = el('body', {}, {}, ...children), html = el('html', {}, {}, body);
   const cursor = (e) => e.style.cursor || (e.parentElement ? cursor(e.parentElement) : 'auto');
@@ -92,7 +92,7 @@ function page(...children) {
     window, document, URL, location: {href: 'https://example.com/', host: 'example.com'},
     getComputedStyle: (e) => ({display: e.style.display || 'block', visibility: 'visible', opacity: '1', cursor: cursor(e)}),
   });
-  return window.__buddy;
+  return window.__wren;
 }
 
 // a button the page draws itself (a <div> with a click handler), and the field Cloudflare's check leaves its answer in
@@ -149,11 +149,11 @@ check('each reading counts its own disabled items', b.signals().check === false,
 
 // what the phone keeps: Clear takes what Gradle downloads, never its folder (gradle.properties), and the browser's
 // cache of web pages has a limit
-const storage = fs.readFileSync(path.join(root, 'app/src/main/java/app/buddy/assistant/Storage.java'), 'utf8');
+const storage = fs.readFileSync(path.join(root, 'app/src/main/java/dev/nithish/wren/Storage.java'), 'utf8');
 const caches = (/String\[\] CACHES = \{([^}]*)\}/.exec(storage) || ['', ''])[1].match(/"[^"]*"/g).map((s) => s.slice(1, -1));
 check("Gradle's downloads are among the caches", caches.includes('root/.gradle/caches') && caches.includes('root/.gradle/wrapper/dists'), caches);
 check("Gradle's own folder isn't", !caches.some((c) => /^root\/\.gradle(\/wrapper)?\/?$/.test(c)), caches);
-const start = fs.readFileSync(path.join(root, 'linux/buddy-browser'), 'utf8');
+const start = fs.readFileSync(path.join(root, 'linux/wren-browser'), 'utf8');
 check("the browser's cache has a limit", /^exec chromium [^#]*--disk-cache-size=104857600 /ms.test(start));
 
 console.log('browser read: ' + n + ' checks, ' + failed + ' failed');

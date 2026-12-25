@@ -1,6 +1,6 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
-/** UpdateProgress on the lines linux/buddy-progress printed for real updates, see tools/update-test.sh. */
+/** UpdateProgress on the lines linux/wren-progress printed for real updates, see tools/update-test.sh. */
 final class UpdateTest {
     private static int checks, failed;
 
@@ -70,7 +70,7 @@ final class UpdateTest {
         p.lists();
         is("never known, to the end", pct(p, 5000), -1);
 
-        // a first install: Buddy's Linux, the tools (38 MB), then the agent
+        // a first install: Wren's Linux, the tools (38 MB), then the agent
         p.install(0);
         is("Linux first", p.look(1000, true).phase + " " + pct(p, 1000), UpdateProgress.LINUX + " -1");
         is("unpacking it: no waiting said", p.look(60_000, true).waiting, false);

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;
@@ -54,9 +54,9 @@ public final class SpeechTextTest {
         check("sentences: pieces of about 600", p.size() == 6, p.size());
         p = cut("quotes", times("He said: \"Stop it now!\" ", 60));
         check("quotes: the closing quote stays with its sentence", endWith(p, "\""), p);
-        p = cut("numbers", times("Pi is 3.14159 and the site is buddy.app here, ", 40));
+        p = cut("numbers", times("Pi is 3.14159 and the site is wren.app here, ", 40));
         boolean number = false;
-        for (String s : p) number |= s.trim().endsWith("3.") || s.trim().endsWith("buddy.");
+        for (String s : p) number |= s.trim().endsWith("3.") || s.trim().endsWith("wren.");
         check("numbers: a dot inside a word is no end", !number, p);
         p = cut("no full stops", times("word another ", 300));
         check("no full stops: cut between words", endWith(p, "dr"), p);

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;

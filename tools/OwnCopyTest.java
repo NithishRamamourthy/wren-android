@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 /** Checks OwnCopy on a computer: tools/owncopy-test.sh. */
 public class OwnCopyTest {

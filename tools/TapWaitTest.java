@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 /** Run by tools/tapwait-test.sh. */
 public final class TapWaitTest {
@@ -60,7 +60,7 @@ public final class TapWaitTest {
 
         w = new TapWait();
         w.answer(true);
-        check("Buddy can open it itself", w.await(5000, () -> false) == TapWait.End.DIRECT);
+        check("Wren can open it itself", w.await(5000, () -> false) == TapWait.End.DIRECT);
         check("then its screen still opens", !w.over() && w.open());
 
         w = new TapWait();

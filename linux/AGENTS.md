@@ -1,6 +1,6 @@
-# Buddy workspace
+# Wren workspace
 
-This folder is where Buddy, an app on this phone, builds things for the user. One folder per project.
+This folder is where Wren, an app on this phone, builds things for the user. One folder per project.
 
 To create, build, install or update an Android app, read and follow
 `~/.agents/skills/android-app/SKILL.md`. It has the on-phone toolchain, the

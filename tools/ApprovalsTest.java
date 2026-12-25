@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 /**
  * ApprovalOrder on a computer, run by tools/approvals-test.sh: who decides a risky action, in which order, and what is

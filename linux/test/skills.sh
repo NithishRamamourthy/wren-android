@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code's links to the shared skills (link_skills in linux/buddy-run), run in a home made here: a new skill gets
+# Claude Code's links to the shared skills (link_skills in linux/wren-run), run in a home made here: a new skill gets
 # a link, one that is switched off (its SKILL.md is called SKILL.md.off) loses it and gets it back once it's on again.
 # What the user or Claude Code put in that folder is never touched, and nothing in the skills' own folders either.
 set -u
@@ -10,8 +10,8 @@ failed=0
 check() { # name, got, want
   if [ "$2" = "$3" ]; then echo "ok   skills: $1"; else echo "FAIL skills: $1: got '$2', want '$3'"; failed=$((failed + 1)); fi
 }
-eval "$(sed -n '/^link_skills() {$/,/^}$/p' ../buddy-run)"
-if ! declare -F link_skills >/dev/null; then echo "FAIL skills: no link_skills in buddy-run"; exit 1; fi
+eval "$(sed -n '/^link_skills() {$/,/^}$/p' ../wren-run)"
+if ! declare -F link_skills >/dev/null; then echo "FAIL skills: no link_skills in wren-run"; exit 1; fi
 export HOME=$T/home
 A=$HOME/.agents/skills C=$HOME/.claude/skills
 skill() { mkdir -p "$1" && printf -- '---\nname: x\ndescription: x\n---\n\nDo it.\n' > "$1/SKILL.md"; }

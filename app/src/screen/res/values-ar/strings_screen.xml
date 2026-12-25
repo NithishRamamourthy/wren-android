@@ -3,12 +3,12 @@
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <string name="menu_resume">استئناف</string>
-    <string name="control_title">يستخدم Buddy هاتفك</string>
+    <string name="control_title">يستخدم Wren هاتفك</string>
     <string name="control_text">لا تلمس الشاشة حتى ينتهي، أو انقر على «إيقاف» لتتولى التحكم.</string>
-    <string name="pause_call_ended_title">انتهت المكالمة · Buddy متوقف مؤقتًا</string>
+    <string name="pause_call_ended_title">انتهت المكالمة · Wren متوقف مؤقتًا</string>
     <string name="pause_call_ended_text">اضغط لاستئناف المهمة</string>
 
-    <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, BuddyService, Voice) ===== -->
+    <!-- ===== Full-screen chat, agent progress lines, transcripts, shared UI, voice (ChatActivity, ChatHub, Ui, WrenService, Voice) ===== -->
     <string name="service_paused_note">متوقف مؤقتًا: الهاتف تحت تصرفك حتى تستأنف</string>
     <string name="service_paused_toast">تم الإيقاف المؤقت. استخدم هاتفك، ثم اضغط على «متوقف مؤقتًا» بجانب الفقاعة للاستئناف.</string>
     <string name="service_autopaused_touch">توقف مؤقتًا لأنك لمست الشاشة. اضغط على «متوقف مؤقتًا» بجانب الفقاعة للاستئناف.</string>
@@ -76,7 +76,7 @@
     <string name="routines_step_wait">انتظار</string>
     <string name="routines_blanks_info">ماذا يكتب هذه المرة؟</string>
     <string name="routines_blanks_need">املأ كل الفراغات.</string>
-    <string name="routines_need_access">خدمة إمكانية الوصول في Buddy متوقفة، لذا لا يمكنه استخدام الشاشة.</string>
+    <string name="routines_need_access">خدمة إمكانية الوصول في Wren متوقفة، لذا لا يمكنه استخدام الشاشة.</string>
     <string name="routines_done_title">اكتمل «%1$s»</string>
     <string name="routines_done_text">نجحت كل الخطوات.</string>
     <string name="routines_stopped_title">توقف «%1$s»</string>

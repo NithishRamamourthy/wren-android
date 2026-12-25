@@ -1,13 +1,13 @@
 // Draws the web page for other devices (app/src/main/assets/web/index.html) without a browser: its script runs here with
 // a stand-in for the browser's document and for the phone's answers. It opens every view, then on a fresh page each time
 // presses every button, tick and list of that view. tools/web-caps-test.sh says what is checked and runs this:
-//   node tools/web_caps_test.js code|on|off [<an index.html to compare the full Buddy's page with>]
-// code is Buddy Code's page, on and off the full Buddy's with phone control and background mode on, and off.
+//   node tools/web_caps_test.js code|on|off [<an index.html to compare the full Wren's page with>]
+// code is Wren Code's page, on and off the full Wren's with phone control and background mode on, and off.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const APP = process.argv[2], BASE = process.argv[3], ROOT = path.dirname(__dirname);
 const PAGE = path.join(ROOT, 'app/src/main/assets/web/index.html');
-const JAVA = dir => path.join(ROOT, 'app/src', dir, 'java/app/buddy/assistant');
+const JAVA = dir => path.join(ROOT, 'app/src', dir, 'java/dev/nithish/wren');
 const NOW = Date.UTC(2026, 0, 14, 10, 0, 0);
 
 const problems = [];
@@ -215,7 +215,7 @@ function said(doc) {
 // ------------------------------------------------------------ a stand-in for the phone
 
 /**
- * What the phone answers. app: 'code', or the full Buddy 'on' (phone control and background mode on) or 'off'. What Buddy
+ * What the phone answers. app: 'code', or the full Wren 'on' (phone control and background mode on) or 'off'. What Wren
  * Code's phone leaves out or sends empty is so here too (WebDevices.chat, WebPlaces.plans, WebSettings), but for background
  * mode's fields: those say yes, as the page has to go by its caps alone.
  */
@@ -245,15 +245,15 @@ function phone(app, t) {
 
   const step = (kind, title, time, more) => ({k: 'step', kind, title, sub: '', time, version: 1, ...more});
   const messages = [
-    {k: 'user', t: 'Compare them', f: [{id: 'p1', name: 'moons.jpg', image: true}, {id: 'f1', name: 'notes.pdf', image: false}], lx: ['/root/.buddy/work/moons.csv']},
+    {k: 'user', t: 'Compare them', f: [{id: 'p1', name: 'moons.jpg', image: true}, {id: 'f1', name: 'notes.pdf', image: false}], lx: ['/root/.wren/work/moons.csv']},
     {k: 'thought', title: 'Thought for 8 s', t: 'I’ll **check** both.', fold: 1, done: {title: 'Done in 36 s', many: '3 steps', kinds: [0, 3]}},
     step(0, 'Searched the web', '5 s', {fold: 1}), step(3, 'Ran curl', '2 s', {repeat: 'Ran curl ×2', count: 2}),
     step(3, 'Ran curl', '8 s', {sub: 'It took too long', failed: true}),
-    {k: 'buddy', t: '# Moons\n\nMars has **two**, see [the notes](/root/.buddy/work/moons) or https://example.org.\n\n| Planet | Moons |\n|---|---|\n| Mars | 2 |\n\n'
+    {k: 'wren', t: '# Moons\n\nMars has **two**, see [the notes](/root/.wren/work/moons) or https://example.org.\n\n| Planet | Moons |\n|---|---|\n| Mars | 2 |\n\n'
       + '- Phobos\n- Deimos\n\n> small ones\n\n```\nls\n```'},
     {k: 'user', t: '> small ones\n\nHow small?', to: 'Maps'}, {k: 'user', t: 'word '.repeat(80), s: true}, {k: 'note', t: 'Carried on'}, {k: 'error', t: 'The server is busy'},
     step(4, 'Opened a page', '1 s', {sub: 'example.org', picture: true, live: true}), {k: 'user', t: 'And the date', pending: '1'}];
-  const round = members.map((m, i) => ({k: 'buddy', t: 'My part is ready.', fn: m.name, fo: 'Codex', from: 'm' + (i + 1), c: colours[i], q: 'Is it done?', qf: 'Leader'}));
+  const round = members.map((m, i) => ({k: 'wren', t: 'My part is ready.', fn: m.name, fo: 'Codex', from: 'm' + (i + 1), c: colours[i], q: 'Is it done?', qf: 'Leader'}));
   const engine = {phase: 'reading', summary: 'Reading · 46 tok/s', title: 'Reading your request', percent: 35, rate: '46 tok/s', eta: '1 min', elapsed: '1 min so far',
     temp: '52 °C', skin: 52, limit: 56, saved: '0 saved', read: '2,048 read', left: '3,696 left', speeds: [43, 47], note: 'Warm'};
   const chat = id => {
@@ -316,7 +316,7 @@ function phone(app, t) {
       skills: [form('Write one', 'skill')], servers: [form('Add one', 'server'), form('Key', 'server', 's1')],
       appearance: [pick(t.setup_theme_mode, 'mode', ['dark', 'light']), row('Colour', '#4F8BFF', {form: 'colour', id: 'hex'})],
       about: [link(t.backup_title, t.backup_row, 'backup'), link(t.storage_title, t.storage_row, 'storage'),
-        row('Guide', '', {url: 'https://example.org'}), row('Buddy', '2.9.1')],
+        row('Guide', '', {url: 'https://example.org'}), row('Wren', '2.9.1')],
       backup: [act(t.backup_title, 'make')], storage: [link('Compare the moons', '1 MB', 'space.moons')]
     }[section];
   };
@@ -331,7 +331,7 @@ function phone(app, t) {
     events: ['charger_on', 'wifi_on', 'bt_on', 'unlock'].map(id => ({id, label: 'When ' + id})), exact: false, location: on, bluetooth: on, min: 1, max: 20, cap: 5,
     routines: on ? [routine, {...routine, name: 'Send', about: '', blanks: ['who']}] : []};
   const file = {name: 'a.txt', dir: false, link: false, size: 2100, time: ago(3), to: ''};
-  const folder = {path: '/root/.buddy/work', more: 2, hidden: 1, busy: true,
+  const folder = {path: '/root/.wren/work', more: 2, hidden: 1, busy: true,
     entries: [{...file, name: 'moons', dir: true, project: true}, file, {...file, name: 'l', link: true, to: '/x'}]};
   const screens = on ? [{chat: 'moons', title: 'Compare the moons', app: 'Clock', running: true}, {chat: 'plain', title: 'Shopping list', app: '', running: false}] : [];
 
@@ -347,11 +347,11 @@ function phone(app, t) {
       case '/web/team-preset': return {team: {...plan, structure: q('structure')}, agent: 'claude', model: 'sonnet', effort: 'low', screens: back};
       case '/web/plans': return plans;
       case '/web/screens': return {phone: on, screens};
-      case '/web/places': return {places: [{name: 'Workspace', path: '/root/.buddy/work', about: 'For every chat'}]};
+      case '/web/places': return {places: [{name: 'Workspace', path: '/root/.wren/work', about: 'For every chat'}]};
       case '/web/files': return folder;
       case '/web/devices': return {devices: [{id: 'd1', name: 'Laptop', seen: ago(1), me: true}, {id: 'd2', name: 'Tablet', seen: ago(3000)}],
         computers: [{id: 'c1', name: 'My PC', where: 'me@pc'}], linux: true};
-      case '/web/computer-key': return {key: 'ssh-ed25519 AAAA buddy'};
+      case '/web/computer-key': return {key: 'ssh-ed25519 AAAA wren'};
       case '/web/run': return {running: true, cmd: 'curl example.org', since: 12, procs: [{pid: 7, args: 'curl example.org', seconds: 12, cpu: 1, depth: 0}]};
       case '/web/activity': return {line: 'Checking', stop: 'Stop'};
       case '/web/step': return {text: 'HTTP 200', more: 'Show 3 more lines'};
@@ -402,7 +402,7 @@ class Page {
     current = this;
     this.errors = []; this.missing = new Set(); this.asked = []; this.timers = []; this.doc = new Doc();
     const answer = demo == null ? phone(app, t) : () => { throw new Error('the preview asked the phone'); };
-    const store = new Map(key ? [['buddy-key', key]] : []);
+    const store = new Map(key ? [['wren-key', key]] : []);
     class FixedDate extends Date {
       constructor(...a) { super(...(a.length ? a : [NOW])); }
       static now() { return NOW; }
@@ -492,7 +492,7 @@ const views = t => [
   ['Settings', view('settings')],
   ...['guide', 'agents', 'services', 'voice', 'safety', 'permissions', 'buttons', 'rules', 'background', 'tools', 'toolList', 'skills', 'servers', 'appearance',
     'about', 'storage', 'space.moons'].map(id => ['Settings, ' + id, settings(id)]),
-  ['Files', view('files')], ['a folder', async p => { await view('files')(p); await p.js("goFiles('/root/.buddy/work')"); }],
+  ['Files', view('files')], ['a folder', async p => { await view('files')(p); await p.js("goFiles('/root/.wren/work')"); }],
   ['Schedules', view('plans')], ['a new schedule', view('plans', t.schedule_set)], ['a schedule', view('plans', t.chat_edit)],
   ['Other devices', view('devices')]
 ];
@@ -571,15 +571,15 @@ async function teamEffort(t) {
   sound(p, where);
 }
 
-// What Buddy Code's page never says, in any case, and what it never asks its phone for (404 there) or sends.
+// What Wren Code's page never says, in any case, and what it never asks its phone for (404 there) or sends.
 const NOT_CODE = /bubble|accessibility|phone control|background mode|hidden screen|routine|opened clock/i;
 const NOT_ASKED = /^\/web\/(screens|shot|close-screen|routine)\b/, NOT_SENT = /"(wake|approvals)":|"background":true/;
-// Shared words of parts only the full Buddy has.
+// Shared words of parts only the full Wren has.
 const FULL_PARTS = ['team_q_apps', 'team_q_apps_no_background', 'team_apps_diff', 'team_apps_diff_info', 'team_apps_turn', 'team_apps_turn_info',
   'team_apps_none', 'team_apps_none_info', 'team_tab_screens', 'web_screens_info', 'web_screens_switch', 'schedule_wake', 'schedule_wake_info',
   'chat_allowed', 'perms_apps', 'perms_all_apps'];
 
-async function buddyCode() {
+async function wrenCode() {
   const t = words(false), all = words(true), shared = new Set(CORE.filter(k => !FULL_PARTS.includes(k)).map(k => all[k]));
   // (a text that a shared word has too, such as "Ready", says nothing: that its own word isn't read is told by strict())
   const banned = [...FULL_ONLY, ...FULL_PARTS].filter(k => !shared.has(all[k])).map(k => [k, all[k]]);
@@ -602,12 +602,12 @@ async function buddyCode() {
   };
   let n = await everything(PAGE, 'code', t, views(t), look);
   if (!saved) problem('Schedules', 'nothing was saved');
-  // the preview of a page saved from Buddy Code
+  // the preview of a page saved from Wren Code
   for (const [where, open] of previews(t)) { look(await open(PAGE), where); n++; }
   return n;
 }
 
-async function fullBuddy() {
+async function fullWren() {
   const t = words(true), list = [...views(t), ...fullViews], heard = new Set();
   const same = (was, now, where) => {
     const x = was.result().split('\n'), y = now.result().split('\n'), i = y.findIndex((l, n) => l !== x[n]);
@@ -619,7 +619,7 @@ async function fullBuddy() {
     for (const s of said(p.doc)) heard.add(s);
     if (BASE) same(await visit(BASE, APP, t, v, i), p, where);
   });
-  // Each part only the full Buddy has is there: its words show somewhere. Not those of the preview and of a page with the
+  // Each part only the full Wren has is there: its words show somewhere. Not those of the preview and of a page with the
   // screens switched off, nor those for the other state of phone control.
   const everywhere = [...heard].join('\n'), elsewhere = /^(background_(mute|ready|shell)|setup_bubble|setup_step_name_a11y|web_screens_switch)/;
   const other = APP === 'on' ? /^(routines_none|team_q_apps_no_background)$/ : /^(background_title|chat_background|routines_(run|delete)|team_apps_)/;
@@ -653,9 +653,9 @@ function previews(t) {
 }
 
 (async () => {
-  const name = {code: 'Buddy Code', on: 'the full Buddy', off: 'the full Buddy, phone control off'}[APP];
+  const name = {code: 'Wren Code', on: 'the full Wren', off: 'the full Wren, phone control off'}[APP];
   if (!name) throw new Error('code, on or off?');
-  const n = await (APP === 'code' ? buddyCode() : fullBuddy());
+  const n = await (APP === 'code' ? wrenCode() : fullWren());
   await teamEffort(words(APP !== 'code'));
   console.log(name + ': ' + n + ' pages drawn, ' + (problems.length ? problems.length + ' problems' : BASE && APP !== 'code' ? 'all as before, no problem' : 'no problem'));
   for (const p of problems.slice(0, 30)) console.log('  ' + p);

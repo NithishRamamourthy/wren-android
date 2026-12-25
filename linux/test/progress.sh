@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# What an agent's update says of its download (linux/buddy-progress). For the npm agents from a registry of its own on
+# What an agent's update says of its download (linux/wren-progress). For the npm agents from a registry of its own on
 # this machine: the package and one it needs for this system, of known sizes and sent slowly, and one for another
 # system, which isn't counted. The numbers are what npm's cache holds, never more than all, and the update goes as it
 # does without them. For an agent's own updater or installer, and for apk, from a stand-in: its last lines and its exit status are kept. Needs npm.
@@ -57,19 +57,19 @@ server=$!
 for _ in $(seq 20); do [ -s "$R/port" ] && break; sleep 0.5; done
 
 P=$T/prefix
-out=$(npm_config_registry=http://127.0.0.1:$(cat "$R/port")/ npm_config_cache=$T/npm-cache BUDDY_UPDATE_VERSION=9.9.7 \
-  BUDDY_UPDATE_LIB=$P/lib/node_modules BUDDY_UPDATE_BIN=$P/bin BUDDY_UPDATE_NEW=$T/new BUDDY_UPDATE_GATE=$T/gate \
-  BUDDY_UPDATE_LOG=$T/log BUDDY_UPDATE_LOCK=$T/lock sh -c 'mkdir -p "$BUDDY_UPDATE_BIN"; exec sh "$1" codex' - "$L/buddy-update" 2>&1); rc=$?
+out=$(npm_config_registry=http://127.0.0.1:$(cat "$R/port")/ npm_config_cache=$T/npm-cache WREN_UPDATE_VERSION=9.9.7 \
+  WREN_UPDATE_LIB=$P/lib/node_modules WREN_UPDATE_BIN=$P/bin WREN_UPDATE_NEW=$T/new WREN_UPDATE_GATE=$T/gate \
+  WREN_UPDATE_LOG=$T/log WREN_UPDATE_LOCK=$T/lock sh -c 'mkdir -p "$WREN_UPDATE_BIN"; exec sh "$1" codex' - "$L/wren-update" 2>&1); rc=$?
 check "updated" "$rc|$("$P/bin/codex" --version 2>/dev/null)" "0|codex-cli 9.9.7"
 all=$(($(stat -c %s "$R/codex.tgz") + $(stat -c %s "$R/big.tgz")))
-said=$(printf '%s\n' "$out" | grep "^BUDDY_PROGRESS download [0-9]* $all\$" | awk '{print $3}')
+said=$(printf '%s\n' "$out" | grep "^WREN_PROGRESS download [0-9]* $all\$" | awk '{print $3}')
 check "of how much" "$([ "$(printf '%s\n' "$said" | wc -l)" -ge 2 ] && echo yes)" "yes"
 check "only grows" "$said" "$(printf '%s\n' "$said" | sort -n)"
 check "never more than all" "$(printf '%s\n' "$said" | awk -v all="$all" '$1 > all')" ""
-check "then it is installed" "$(printf '%s\n' "$out" | grep -E '^BUDDY_(PROGRESS i|STEP)' | uniq | tr '\n' '|')" \
-  "BUDDY_PROGRESS install 0 0|BUDDY_STEP check|BUDDY_STEP switch|"
+check "then it is installed" "$(printf '%s\n' "$out" | grep -E '^WREN_(PROGRESS i|STEP)' | uniq | tr '\n' '|')" \
+  "WREN_PROGRESS install 0 0|WREN_STEP check|WREN_STEP switch|"
 sleep 1
-check "nothing left running or behind" "$(pgrep -f "[c]odex@9.9.7")$(ls -d "$T/tmp"/buddy-progress-* 2>/dev/null)$(ls -d "$T/new" 2>/dev/null)" ""
+check "nothing left running or behind" "$(pgrep -f "[c]odex@9.9.7")$(ls -d "$T/tmp"/wren-progress-* 2>/dev/null)$(ls -d "$T/new" 2>/dev/null)" ""
 
 # An agent's own updater: this one writes its download where Claude Code's does (no size can be asked for: no network)
 mkdir -p "$T/home" "$T/no-net"
@@ -85,12 +85,12 @@ printf 'one\ntwo\nthree\nfour\n'
 exit 7
 EOF
 chmod +x "$T/updater" "$T/no-net/curl"
-out=$(HOME=$T/home PATH=$T/no-net:$PATH sh "$L/buddy-progress" run claude sh "$T/updater" 2>&1); rc=$?
-check "own updater: its status and last lines" "$rc|$(printf '%s\n' "$out" | grep -v '^BUDDY_' | tr '\n' ' ')" "7|one two three four "
-check "own updater: the version it brings" "$(printf '%s\n' "$out" | grep '^BUDDY_TO')" "BUDDY_TO 9.8.7"
-check "own updater: no size known, none said" "$(printf '%s\n' "$out" | grep '^BUDDY_PROGRESS' | sed 's/download [1-9][0-9]* 0/download some 0/' | uniq | tr '\n' '|')" \
-  "BUDDY_PROGRESS download some 0|BUDDY_PROGRESS install 0 0|"
-out=$(HOME=$T/home sh "$L/buddy-progress" run grok sh -c 'echo done' 2>&1); rc=$?
+out=$(HOME=$T/home PATH=$T/no-net:$PATH sh "$L/wren-progress" run claude sh "$T/updater" 2>&1); rc=$?
+check "own updater: its status and last lines" "$rc|$(printf '%s\n' "$out" | grep -v '^WREN_' | tr '\n' ' ')" "7|one two three four "
+check "own updater: the version it brings" "$(printf '%s\n' "$out" | grep '^WREN_TO')" "WREN_TO 9.8.7"
+check "own updater: no size known, none said" "$(printf '%s\n' "$out" | grep '^WREN_PROGRESS' | sed 's/download [1-9][0-9]* 0/download some 0/' | uniq | tr '\n' '|')" \
+  "WREN_PROGRESS download some 0|WREN_PROGRESS install 0 0|"
+out=$(HOME=$T/home sh "$L/wren-progress" run grok sh -c 'echo done' 2>&1); rc=$?
 check "own updater: nothing to see" "$rc|$out" "0|done"
 
 # An agent's own installer: the curl it runs says where it writes and what it fetches. This one gets the file in pieces
@@ -118,17 +118,17 @@ sleep 2
 sleep 2
 echo installed
 EOF
-installer() { HOME=$T/home PATH=$T/no-net:$PATH sh "$L/buddy-progress" run installer sh "$T/installer" "$@" 2>&1; }
+installer() { HOME=$T/home PATH=$T/no-net:$PATH sh "$L/wren-progress" run installer sh "$T/installer" "$@" 2>&1; }
 out=$(installer); rc=$?
-check "installer: its status and words" "$rc|$(printf '%s\n' "$out" | grep -v '^BUDDY_')" "0|installed"
-check "installer: the version it brings" "$(printf '%s\n' "$out" | grep '^BUDDY_TO')" "BUDDY_TO 1.2.3"
-said=$(printf '%s\n' "$out" | sed -n 's/^BUDDY_PROGRESS download \([0-9]*\) 600000$/\1/p')
+check "installer: its status and words" "$rc|$(printf '%s\n' "$out" | grep -v '^WREN_')" "0|installed"
+check "installer: the version it brings" "$(printf '%s\n' "$out" | grep '^WREN_TO')" "WREN_TO 1.2.3"
+said=$(printf '%s\n' "$out" | sed -n 's/^WREN_PROGRESS download \([0-9]*\) 600000$/\1/p')
 check "installer: the pieces together, of how much" "$([ "$(printf '%s\n' "$said" | tail -n 1)" -gt 300000 ] && echo yes)" "yes"
 check "installer: only grows" "$said" "$(printf '%s\n' "$said" | sort -n)"
-check "installer: then it is put together" "$(printf '%s\n' "$out" | grep '^BUDDY_PROGRESS' | tail -n 1)" "BUDDY_PROGRESS install 0 0"
+check "installer: then it is put together" "$(printf '%s\n' "$out" | grep '^WREN_PROGRESS' | tail -n 1)" "WREN_PROGRESS install 0 0"
 out=$(installer whole)
-check "installer: another file is counted from its start" "$(printf '%s\n' "$out" | grep -E '^BUDDY_(TO|PROGRESS i)' | tr '\n' '|')" \
-  "BUDDY_TO 1.2.3|BUDDY_PROGRESS install 0 0|BUDDY_TO 2.3.4|BUDDY_PROGRESS install 0 0|"
+check "installer: another file is counted from its start" "$(printf '%s\n' "$out" | grep -E '^WREN_(TO|PROGRESS i)' | tr '\n' '|')" \
+  "WREN_TO 1.2.3|WREN_PROGRESS install 0 0|WREN_TO 2.3.4|WREN_PROGRESS install 0 0|"
 
 # Muse Code's, which keeps its release's description beside the download, at a first install as at an update
 cat > "$T/muse" <<'EOF'
@@ -140,9 +140,9 @@ for i in 1 2 3; do head -c 100000 /dev/zero >> "$d/muse-bin"; sleep 1.2; done
 rm -r "$d"
 sleep 2
 EOF
-out=$(HOME=$T/home sh "$L/buddy-progress" run muse sh "$T/muse" 2>&1)
+out=$(HOME=$T/home sh "$L/wren-progress" run muse sh "$T/muse" 2>&1)
 check "Muse's installer" "$(printf '%s\n' "$out" | sed 's/download [1-9][0-9]* 300000/download some 300000/' | uniq | tr '\n' '|')" \
-  "BUDDY_TO 3.4.5|BUDDY_PROGRESS download some 300000|BUDDY_PROGRESS install 0 0|"
+  "WREN_TO 3.4.5|WREN_PROGRESS download some 300000|WREN_PROGRESS install 0 0|"
 
 # apk: its bytes, a hundred times at most, its own words and its exit status
 cat > "$T/no-net/apk" <<'EOF'
@@ -156,8 +156,8 @@ echo "ERROR: no such package" >&2
 exit 4
 EOF
 chmod +x "$T/no-net/apk"
-out=$(PATH=$T/no-net:$PATH sh "$L/buddy-progress" apk --wait 5 add -q nothing 2>&1); rc=$?
-check "apk: its status and words" "$rc|$(printf '%s\n' "$out" | grep -v '^BUDDY_' | sort | tr '\n' '|')" "4|--wait 5 add -q nothing|ERROR: no such package|"
-check "apk: how much" "$(printf '%s\n' "$out" | grep -c '^BUDDY_PROGRESS tools [0-9]* 20000$') $(printf '%s\n' "$out" | grep '^BUDDY_P' | tail -n 1)" \
-  "100 BUDDY_PROGRESS tools 20000 20000"
+out=$(PATH=$T/no-net:$PATH sh "$L/wren-progress" apk --wait 5 add -q nothing 2>&1); rc=$?
+check "apk: its status and words" "$rc|$(printf '%s\n' "$out" | grep -v '^WREN_' | sort | tr '\n' '|')" "4|--wait 5 add -q nothing|ERROR: no such package|"
+check "apk: how much" "$(printf '%s\n' "$out" | grep -c '^WREN_PROGRESS tools [0-9]* 20000$') $(printf '%s\n' "$out" | grep '^WREN_P' | tail -n 1)" \
+  "100 WREN_PROGRESS tools 20000 20000"
 [ "$failed" -eq 0 ]

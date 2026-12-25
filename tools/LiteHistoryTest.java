@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package dev.nithish.wren;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,7 +39,7 @@ public final class LiteHistoryTest {
                 agent("Opening YouTube, then the search field [6]."),
                 step("Opened YouTube"),
                 step("Tapped [6]"),
-                step("Stopped"), // (Buddy's Stopped line is a step in the chat: ChatHub hands it as one)
+                step("Stopped"), // (Wren's Stopped line is a step in the chat: ChatHub hands it as one)
                 user("", "IMG_0001.jpg"),
                 agent("A cat on a sofa."),
                 user("Who won the race yesterday?"),
@@ -100,9 +100,9 @@ public final class LiteHistoryTest {
         String ok = of(Arrays.asList(user("What's 2 + 2?"), agent("4."), other("Accessibility is off")));
         check("other error: the answer stands", ok.contains("User: What's 2 + 2?\nYou: 4.\n") && !ok.contains("Accessibility"));
 
-        // Continue: Buddy's interrupted line, then Continue's message (ChatHub hands it as OTHER): one task, one answer
+        // Continue: Wren's interrupted line, then Continue's message (ChatHub hands it as OTHER): one task, one answer
         String co = of(Arrays.asList(user("Rename the file to notes.txt"), agent("Opening Files [5]."),
-                step("Opened Files"), step("Buddy was closed"), other("Continue where you stopped"), step("Read the screen"),
+                step("Opened Files"), step("Wren was closed"), other("Continue where you stopped"), step("Read the screen"),
                 step("Renamed"), agent("Renamed to notes.txt.")));
         check("continue: one exchange", count(co, "User: ") == 1 && co.contains("User: Rename the file to notes.txt\n"
                 + "You: Renamed to notes.txt.\n") && !co.contains("Continue where") && !co.contains("[5]"));
@@ -119,7 +119,7 @@ public final class LiteHistoryTest {
 
         // nothing to say: none
         check("empty chat", of(new ArrayList<>()).isEmpty());
-        check("only Buddy's notes", of(Arrays.asList(other("Team on"), step("x"), agent("hi"))).isEmpty());
+        check("only Wren's notes", of(Arrays.asList(other("Team on"), step("x"), agent("hi"))).isEmpty());
 
         // a team: who a message went to, a member's answer
         String t = of(Arrays.asList(new LiteHistory.Item(LiteHistory.Kind.USER, "Leader, Writer", "Draft a note", ""),
