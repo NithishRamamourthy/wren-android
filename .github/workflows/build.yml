@@ -5,9 +5,9 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "docs/pictures/**"]
   pull_request:
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "docs/pictures/**"]
   workflow_dispatch:
 
 permissions:

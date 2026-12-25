@@ -2,41 +2,99 @@
 
 Wren is an Android app that lets an AI agent use your phone for you. Type or say what you want ("turn on Do Not Disturb", "find the cheapest ride to the airport but don't book it") and it reads the screen, taps, types and opens apps until it's done. It asks before anything is sent, posted, bought or deleted.
 
-The agent runs inside the app, on your own account: Claude Code with your Claude plan, Codex with your ChatGPT plan, Antigravity, Grok, Copilot, Pi, Mistral Vibe, Muse Code or Hermes, or OpenCode with free models and no account at all. **No API key is needed.**
+The agent runs inside the app, on your own account: Claude Code with your Claude plan, Codex with your ChatGPT plan, or one of eight others. **No API key is needed**, and OpenCode's free models need no account at all.
 
-Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0). [What is in, what differs and what was left out](docs/FEATURES.md).
+<table>
+<tr><td width="25%"><img src="docs/pictures/chats.png" alt="The Chats tab with three chats"></td><td width="25%"><img src="docs/pictures/chat.png" alt="A chat in which the agent turned on Do Not Disturb and typed a message"></td><td width="25%"><img src="docs/pictures/approval.png" alt="A card over the Messages app asking to approve a tap on Send, with Deny, Change and Approve"></td><td width="25%"><img src="docs/pictures/hands-free.png" alt="A hands-free chat listening, with sound waves and an End button"></td></tr>
+<tr><td align="center" valign="top"><b>Chats</b><br>each with its own agent</td><td align="center" valign="top"><b>A chat</b><br>what it did, step by step</td><td align="center" valign="top"><b>Approvals</b><br>nothing is sent without you</td><td align="center" valign="top"><b>Hands-free</b><br>talk back and forth</td></tr>
+</table>
 
-> **0.3.0 adds hands-free chat and “Hey Wren”**, both off until you switch them on in Settings → Voice. They were tested on a computer and in an emulator, not on a real phone. Start with small things and read the approval cards.
+<sub>Screenshots of Wren 0.3.0 in an Android emulator, before an agent was installed. The chats are samples written for the pictures. The approval card is a real one: a test program asked Wren to tap Send.</sub>
+
+**[Download](https://github.com/NithishRamamourthy/wren-android/releases/latest)** · [Install](#install) · [Guide](docs/GUIDE.md) · [All features](docs/FEATURES.md) · [What's new](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · Built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0)
 
 ## What it does
 
-- **Uses your apps**, and shows you how: it can point at each step instead of tapping.
-- **Asks first:** Approve, Deny or Change. The app enforces this, not the agent. It never types passwords, codes or card details.
-- **Background mode:** works on a hidden screen while you use the phone.
-- **Notification rules, routines and scheduled tasks.**
-- **Teams** of agents in one chat, and a **background browser**.
-- **Voice** in and out, [hands-free chat](docs/GUIDE.md#hands-free) and “Hey Wren”, a Quick Settings tile, a home-screen widget, the assistant gesture.
-- **Linux tools:** files, projects, commands, and Android apps built on the phone.
-- **On your computer:** the chats in a browser over Tailscale, and approved commands over SSH.
-- **Models on the phone** or on your own server.
+| | |
+|---|---|
+| **Uses your apps** | Reads the screen, taps, types and scrolls, or points at each step so you can do it yourself |
+| **Asks first** | Approve, Deny or Change, before anything is sent, posted, bought or deleted |
+| **Ten agents** | Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot, Pi, Mistral Vibe, Muse Code and Hermes, alone or as a team in one chat |
+| **Voice** | Talk to it and hear the replies, [hands-free](#hands-free-chat-and-hey-wren) if you like, in the phone's voice, ElevenLabs or others |
+| **Background mode** | Works on a hidden screen while you use the phone |
+| **Automation** | Notification rules, scheduled tasks, and routines that repeat a task without the agent |
+| **Models on the phone** | Gemma 4 or Qwen3.5, which work offline once downloaded, or a server of your own |
+| **Linux tools** | Files, projects and commands, even Android apps built on the phone |
+| **Other devices** | Your chats in a computer's browser over Tailscale, and approved commands over SSH |
+| **Within reach** | A floating bubble, a Quick Settings tile, a home-screen widget and the assistant gesture |
 
-The details are in the [guide](docs/GUIDE.md), and what data goes where in [privacy](docs/PRIVACY.md).
+<table>
+<tr><td width="25%"><img src="docs/pictures/voice.png" alt="Voice settings with the Hands-free chat and Hey Wren switches"></td><td width="25%"><img src="docs/pictures/app-permissions.png" alt="A list of apps, each set to Trust, Hard or Smart"></td><td width="25%"><img src="docs/pictures/tools.png" alt="The list of tools agents can use, in eight groups"></td><td width="25%"><img src="docs/pictures/settings.png" alt="The Settings menu, from Bubble and chat to Backup and about"></td></tr>
+<tr><td align="center" valign="top"><b>Voice</b><br>hands-free chat and “Hey Wren”</td><td align="center" valign="top"><b>App permissions</b><br>how much it may do in each app</td><td align="center" valign="top"><b>Tools</b><br>switch off what it shouldn't use</td><td align="center" valign="top"><b>Settings</b><br>each part on its own page</td></tr>
+</table>
 
 ## Install
 
-You need a 64-bit phone with Android 11 or newer.
+You need a 64-bit phone with Android 11 or newer, and Wi-Fi for the first download (about 370 MB with Claude Code).
 
-1. **Uninstall an earlier Wren first**, if you have one: without a [signing key](#signing) each build is signed with its own, so Android won't install this over it. Before that, save your chats and settings under Settings → Backup and about. Sign-ins and keys aren't in the backup.
-2. Signed in to GitHub in the phone's browser, open the [releases](https://github.com/NithishRamamourthy/wren-android/releases) and download `wren.apk`.
-3. Open it and follow the setup guide: pick an agent, turn on **Wren assistant** under Accessibility, install the agent and sign in.
+1. **Have an earlier Wren?** [Back it up and uninstall it](#updating) first.
+2. Signed in to GitHub in the phone's browser, open the [latest release](https://github.com/NithishRamamourthy/wren-android/releases/latest) and download `wren.apk`. This repository is private, so the link works only for people who have access to it.
+3. Open the file and let Android install it. If Play Protect stops it, tap **More details → Install anyway**.
 
-If *Wren assistant* is greyed out: App info → ⋮ → **Allow restricted settings**, then try again. More under [Setup in detail](docs/GUIDE.md#setup-in-detail).
+### First set-up
 
-## Signing in to Claude
+Wren's own guide leads you through it:
 
-Wren installs Anthropic's own Claude Code, and you sign in to it on Anthropic's page with your Claude plan. Wren doesn't see or keep that sign-in. Anthropic's terms allow this for your own use. Giving Wren to other people is another matter: see [the notes](docs/FEATURES.md#signing-in-to-claude).
+1. **Pick an agent.**
+2. **Turn on *Wren assistant*** under Accessibility, so it can see and use the screen. If it's greyed out: App info → ⋮ → **Allow restricted settings**, then try again.
+3. **Install the agent and sign in** on its maker's own page. For Claude Code, that's Anthropic's page and your Claude plan.
+4. **Let Wren run in the background** (battery: unrestricted).
+5. **Try it** with something small.
 
-Wren is an independent project, not made by or affiliated with Anthropic, OpenAI, Google, xAI, GitHub, Mistral AI or Meta.
+Optional: an ElevenLabs voice for the replies, under Settings → Voice → **Voice output**, with your own ElevenLabs account.
+
+More in [Setup in detail](docs/GUIDE.md#setup-in-detail).
+
+### Signing in to Claude
+
+Wren installs Anthropic's own Claude Code, unmodified, and you sign in to it on Anthropic's page. Wren doesn't see or keep that sign-in. Anthropic's terms allow this for your own use. Giving Wren to other people is another matter: see [the notes](docs/FEATURES.md#signing-in-to-claude).
+
+## Hands-free chat and “Hey Wren”
+
+Both are new in 0.3.0 and off until you switch them on in Settings → Voice.
+
+- **Hands-free chat:** Wren listens, reads the reply aloud, then listens again. It works with any agent and with the voice you've set up. Start it with the sound-wave button beside the mic, or hold the bubble. Say “goodbye” or tap **End** to finish.
+- **“Hey Wren”:** say it, in English, to start a hands-free chat, or a single request if hands-free chat is off. It needs phone control and a download of up to 63 MB. The phone itself listens for the two words, and nothing is recorded or sent before them. While it's on, Android shows its microphone dot, and it uses some battery.
+
+Nothing you say in a hands-free chat approves a card. That takes a tap, unless you turn on both **Read replies aloud** and **Answer cards by voice**. [More in the guide](docs/GUIDE.md#hands-free).
+
+## Safety
+
+- **The app enforces the approvals, not the agent.** Messaging, email, shopping and money apps start on **Hard**: Wren itself stops at buttons like Send, Pay and Delete until you approve.
+- **You choose for each app:** *Trust* (no cards from Wren, so asking is left to the agent), *Hard*, or *Smart* (a second AI checks each tap). **Ask before every tap** is there too.
+- **It never types passwords, codes or card details.** Those steps are yours.
+- **It can't approve for you.** Agents can't tap Wren's cards or change what they're allowed to do.
+- **The main risk is text on the screen that tries to trick the agent**, in an email or on a web page. Read the cards before you approve.
+- **Your screen goes to your agent's AI service** while it works, unless the model runs on the phone. Wren has no servers of its own. See [privacy](docs/PRIVACY.md).
+
+## Updating
+
+Android installs an update only over an app signed with the same key. Until this repository has [a key of its own](#signing), every build has a new one, so each update means:
+
+1. **Back up:** Settings → Backup and about → **Backup and move** saves your chats, settings, rules and projects to Downloads/Wren.
+2. **Uninstall** Wren, then install the new `wren.apk`.
+3. **Restore** the backup in the same place.
+4. **Sign in again.** Sign-ins, API keys, the ElevenLabs key, the accessibility switch and the “Hey Wren” switch aren't in the backup.
+
+## Limits
+
+- **What has been tried:** 0.2.0 has been used on a Galaxy S25 Ultra. What 0.3.0 added was tested on a computer and in an emulator before its release, not with real voices on a phone. [The details](docs/FEATURES.md#what-was-tested-without-a-phone).
+- **Screens that apps hide**, as many banking and payment apps do, are blank to it too.
+- **Games and maps** without readable text often fail.
+- **The lock screen, captchas and passwords** stay yours.
+- **Live voice** needs Codex with a ChatGPT plan. Hands-free chat doesn't.
+- **“Hey Wren”** is English only, and similar-sounding words can set it off.
+- **Models on the phone** suit simple, short tasks.
 
 ## Signing
 
@@ -68,6 +126,8 @@ tools/run_tests.sh               # what can be tested without a phone
 
 Where things are: `app/src/main` (chats, agents, Linux), `app/src/screen` (using the screen), `app/src/full` (bubble, background mode, updates, tile, widget), `linux` (the scripts that run the agents), `native` and `third_party` (proot and the rest).
 
-## Licence
+## Credits and licences
 
-Buddy's code is under the [Apache License 2.0](third_party/buddy/LICENSE), credited in [NOTICE](NOTICE). proot is GPL-2.0, and the other parts have licences of their own: [third_party](third_party/README.md).
+Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0 by Hamdi Ghorbel, under the [Apache License 2.0](third_party/buddy/LICENSE). [NOTICE](NOTICE) says what was changed, and [the feature list](docs/FEATURES.md) what differs. proot is GPL-2.0, and the other parts have licences of their own: [third-party components](third_party/README.md).
+
+Wren is an independent project, not made by or affiliated with Anthropic, OpenAI, Google, xAI, GitHub, Mistral AI, Meta or ElevenLabs.
