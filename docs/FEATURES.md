@@ -2,7 +2,7 @@
 
 Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, and where it stands in Wren 0.2.0.
 
-**In** means the code is in the app and compiles. **None of it has run on a phone yet:** there was no phone where this was made. What was tested without one is at the end. The [guide](GUIDE.md) says how to use each.
+**In** means the code is in the app and compiles. **None of it has been used on a real phone yet:** there was no phone where this was made. What was tested without one, an emulator included, is at the end. The [guide](GUIDE.md) says how to use each.
 
 ## Agents
 
@@ -97,6 +97,7 @@ With no Claude plan either, OpenCode's free models work with no account.
 
 - The whole app compiles, and the tests in `tools/run_tests.sh` pass: the approval rules, the shell guard, what each agent's recorded output turns into, limits and retries, drafts, voice, notices, teams, the page for other devices, the strings in all 20 languages.
 - The workflow builds the APK and checks that its native programs, assets and licences are inside.
+- In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 35 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
 
 ## What needs a phone
 

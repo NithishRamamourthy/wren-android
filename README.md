@@ -6,7 +6,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 
 Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0). [What is in, what differs and what was left out](docs/FEATURES.md).
 
-> **0.2.0 is new and untested on a phone.** It compiles and its tests pass, but nobody has used it on a device yet. Start with small things and read the approval cards.
+> **0.2.0 is new and untested on a phone.** Its tests pass and every screen opens in an emulator, but nobody has used it on a real phone yet. Start with small things and read the approval cards.
 
 ## What it does
 
