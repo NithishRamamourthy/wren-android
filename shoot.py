@@ -68,11 +68,11 @@ chat("sample1", "Quiet until morning", [("NOTE", "Sample chat, written for this 
 chat("sample2", "Podcast for the drive", [("NOTE", "Sample chat"), ("USER", "Find a podcast for a 40 minute drive"), ("WREN", "I found three that fit. The first is queued.")], 55)
 chat("sample3", "Free up some space", [("NOTE", "Sample chat"), ("USER", "What takes the most space on my phone?"), ("WREN", "Mostly videos. Shall I list the biggest ones?")], 190)
 control(True); adb("forward", "tcp:8785", "tcp:8785")
-start(".ChatActivity", "--es id sample1", 3); shot("k0-chat")
-prefs(bubble=True, theme_mode="dark"); control(True); demo()
-start(".MainActivity"); shot("k1-chats-dark")
-start(".ChatActivity", "--es id sample1", 3); shot("k2-chat-dark")
-call("open_app", app="Settings"); time.sleep(2); s = call("read_screen")
-s = s[s.index("## App window"):]
-in_background("point_out", marks=[{"element": element(s, "Sound & vibration"), "label": "Do Not Disturb is in here"}])
+prefs(bubble=True); control(True); adb("forward", "tcp:8785", "tcp:8785"); demo()
+sh("input keyevent HOME"); call("open_app", app="Settings")
+for _ in range(8):
+    time.sleep(3); s = call("read_screen")
+    if "Sound & vibration" in s: break
+e = element(s, '"Sound & vibration"')
+in_background("point_out", marks=[{"element": e, "label": "Do Not Disturb is in here"}])
 for i in (1, 2, 3, 4): shot(f"i{i}-point-out", 2)
