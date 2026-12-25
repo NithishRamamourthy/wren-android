@@ -579,7 +579,37 @@ final class Prefs {
         sp(c).edit().putBoolean("live_continue", on).apply();
     }
 
-    /** Wren as the phone's assistant (long-press power): "talk" (one request, as Tap to talk) or "live" (live voice). */
+    /** Hands-free chat can be started: a spoken conversation that listens again after each reply (HandsFree). */
+    static boolean handsFree(Context c) {
+        return sp(c).getBoolean("hands_free", false);
+    }
+
+    static void setHandsFree(Context c, boolean on) {
+        sp(c).edit().putBoolean("hands_free", on).apply();
+    }
+
+    /** "Hey Wren" is listened for, on the phone itself (WakeWord). */
+    static boolean wakeWord(Context c) {
+        return sp(c).getBoolean("wake_word", false);
+    }
+
+    static void setWakeWord(Context c, boolean on) {
+        sp(c).edit().putBoolean("wake_word", on).apply();
+    }
+
+    /** ...also while the phone is locked or its screen is off (not with {@link #assistUnlockedOnly}). */
+    static boolean wakeLocked(Context c) {
+        return sp(c).getBoolean("wake_locked", false);
+    }
+
+    static void setWakeLocked(Context c, boolean on) {
+        sp(c).edit().putBoolean("wake_locked", on).apply();
+    }
+
+    /**
+     * Wren as the phone's assistant (long-press power): "talk" (one request, as Tap to talk), "live" (live voice) or
+     * "hands" (hands-free chat, while that is switched on: else as "talk").
+     */
     static String assistMode(Context c) {
         return sp(c).getString("assist_mode", "talk");
     }

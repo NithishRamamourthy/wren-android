@@ -140,6 +140,8 @@ final class CoreScreenHost implements ScreenHost {
                 hidden |= s.background;
             }
         }
+        // a hands-free chat, also between its turns (and on a lock screen it was started on: a dark screen ends it)
+        if (HandsFree.holdsScreen()) return true;
         if (!locked) return any || Voice.listening(); // And while Wren listens (see Voice.screenHold)
         // a hidden screen that sleeps with this one (a Pixel 6a: issue #91), and this one hasn't gone dark yet
         return hidden && Prefs.backgroundSharedPower(core) && Hidden.setUp(core) && WrenCore.screenOn(core);

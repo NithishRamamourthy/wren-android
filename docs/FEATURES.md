@@ -1,8 +1,8 @@
 # Buddy's features in Wren
 
-Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, and where it stands in Wren 0.2.0.
+Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, and where it stands in Wren 0.3.0.
 
-**In** means the code is in the app and compiles. **None of it has been used on a real phone yet:** there was no phone where this was made. What was tested without one, an emulator included, is at the end. The [guide](GUIDE.md) says how to use each.
+**In** means the code is in the app and compiles. There was no phone where this was made, so nothing here was tested on one before its release. What was tested without one, an emulator included, is at the end. The [guide](GUIDE.md) says how to use each.
 
 ## Agents
 
@@ -46,10 +46,12 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, a
 | Background browser | In | |
 | Routines and scheduled tasks, also on events | In | |
 | Voice in and out, Parakeet on the phone, live voice | In | |
+| Hands-free chat: listens again after each reply, with any agent and voice | Added | Wren 0.3. Off until switched on: [guide](GUIDE.md#hands-free) |
+| “Hey Wren”, heard on the phone itself | Added | Wren 0.3. Off until switched on. English only |
 | Skills and MCP servers | In | |
 | Cost of a run | Added | From Wren 0.1, for Claude Code on your own Anthropic API key |
 | Backup and restore, storage, themes, setup guide | In | Wren starts on its own violet. A backup made by Buddy isn't read |
-| 20 languages | In | What Wren adds itself (tile, widget, update messages) is in English only |
+| 20 languages | In | What Wren adds itself (tile, widget, update messages, hands-free chat, “Hey Wren”) is in English only |
 
 ## Linux, files and computers
 
@@ -98,6 +100,8 @@ With no Claude plan either, OpenCode's free models work with no account.
 - The whole app compiles, and the tests in `tools/run_tests.sh` pass: the approval rules, the shell guard, what each agent's recorded output turns into, limits and retries, drafts, voice, notices, teams, the page for other devices, the strings in all 20 languages.
 - The workflow builds the APK and checks that its native programs, assets and licences are inside.
 - In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 35 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
+- There too, `tools/smoke_voice.sh`: with both voice features off Wren doesn't touch the microphone; with them on, the keyword helper runs, hears words in recordings and rests with the screen off, and a hands-free chat starts, listens and ends, also after phone control was switched off and on. The emulator has no sound, and runs the helper as an x86_64 program: the phone's arm64 one was run on a computer with qemu.
+- “Hey Wren” on a computer, with 200 computer-made American and British voices: 83% heard when clear, 77 to 78% when quiet or noisy, 7% of sound-alikes such as “Hey rent” and “Hey Renee” taken for it, and no false alarm in an hour of other speech. Real voices and rooms will differ.
 
 ## What needs a phone
 

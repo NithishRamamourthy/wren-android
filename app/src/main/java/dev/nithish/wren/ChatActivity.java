@@ -559,8 +559,8 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         pill.addView(input, full());
         live = iconButton(this, R.drawable.ms_graphic_eq, getString(R.string.live_option), MUTED);
         live.setLayoutParams(new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
-        live.setOnClickListener(v -> startLive());
-        live.setVisibility(CodexLive.available(this, ses) ? View.VISIBLE : View.GONE);
+        live.setOnClickListener(v -> startTalk());
+        live.setVisibility(LiveTalk.available(this, ses) ? View.VISIBLE : View.GONE);
         bar.addView(live);
         // The language the mic listens for, beside it (a tap: the language sheet), with two or more;
         // holding the mic records now (ManualMic)
@@ -665,7 +665,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         liveBar = new VoiceBar(this, new VoiceBar.Actions() {
             @Override
             public void cancel() {
-                CodexLive.end(null);
+                LiveTalk.end(null);
             }
 
             @Override
@@ -941,9 +941,9 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         hub.select(ses);
         Voice.prepare(this); // so the mic is quick
         Account.HERMES.warm(this, ses.backend); // (it takes a while to start)
-        CodexLive.addUi(liveUi);
+        LiveTalk.addUi(liveUi);
         boolean canLive = CodexLive.available(this, ses);
-        live.setVisibility(canLive && !manualMic.active() ? View.VISIBLE : View.GONE); // (not while the mic records)
+        live.setVisibility(LiveTalk.available(this, ses) && !manualMic.active() ? View.VISIBLE : View.GONE); // (not while the mic records)
         if (canLive && !Prefs.liveHintShown(this)) { // once: the first chat opened with live voice
             Prefs.setLiveHintShown(this);
             liveHint.setVisibility(View.VISIBLE);
@@ -1088,13 +1088,14 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         // The mic's bar pauses (Resume when back); other listening keeps the words as a draft
         // (paused with every word in, the listening on now is someone else's, a card's say: that too)
         boolean bar = manualMic.interrupt();
-        if ((!bar || !manualMic.listensNow()) && Voice.listening()) Voice.interruptListening();
+        // (hands-free chat goes on in other apps, as a live call does)
+        if ((!bar || !manualMic.listensNow()) && Voice.listening() && !HandsFree.hearing()) Voice.interruptListening();
         if (commandSheet != null) { // it asks Linux every 2 s: not while nobody looks
             commandSheet.dismiss();
             commandSheet = null;
         }
         // a live call goes on (the agent works in other apps): it ends with End, the screen off or a pause
-        CodexLive.removeUi(liveUi);
+        LiveTalk.removeUi(liveUi);
         if (ses != null) {
             hub.setViewing(ses, false);
             hub.setOnScreen(ses, false);
@@ -3599,7 +3600,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
             }
             ManualMic.composerHeld(on && held, modelChipView, toChip, attachButton, langChip);
             // Codex's live button: gone at once while the mic records (no fading, no row moving), back once sent or deleted
-            if (live != null) ManualMic.hideAtOnce(live, on, CodexLive.available(ChatActivity.this, ses));
+            if (live != null) ManualMic.hideAtOnce(live, on, LiveTalk.available(ChatActivity.this, ses));
             ManualMic.squash(input, on && held);
             voiceBar.hold(on && held);
             ManualMic.place(voiceBar, pill, composerRow, on, held);
@@ -3633,10 +3634,10 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         }
     });
 
-    /** Intent extra, for a chat opened to listen (ShortcutActivity.listen): TALK or LIVE. */
-    static final String LISTEN = "listen", TALK = "talk", LIVE = "live";
-    private static final int ASK_TALK = 6;
-    /** What starts once this screen is in front: TALK, LIVE, or null. */
+    /** Intent extra, for a chat opened to listen (ShortcutActivity.listen): TALK, LIVE or HANDS. */
+    static final String LISTEN = "listen", TALK = "talk", LIVE = "live", HANDS = "hands";
+    private static final int ASK_TALK = 6, ASK_HANDS = 7;
+    /** What starts once this screen is in front: TALK, LIVE, HANDS, or null. */
     private String listenNext;
 
     /** Starts it, now that the screen is in front; not if the phone was locked meanwhile, and not a second time. */
@@ -3645,6 +3646,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         listenNext = null;
         if (what == null || Triggers.locked(this)) return;
         if (LIVE.equals(what)) startLive();
+        else if (HANDS.equals(what)) startHands();
         else if (TALK.equals(what)) talk();
     }
 
@@ -3746,6 +3748,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
      */
     private void holdScreen() {
         boolean on = WrenCore.get().localScreen() == null && (Voice.listening() || CodexLive.on(ses)
+                || HandsFree.on(ses) && HandsFree.holdsScreen()
                 || ses.running && ses.awake && !RunControl.paused() && RunControl.revoked() == null);
         final int keep = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
         if (on == ((getWindow().getAttributes().flags & keep) != 0)) return; // (each set lays the window out again)
@@ -3772,34 +3775,34 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
     private final CodexLive.Ui liveUi = new CodexLive.Ui() {
         @Override
         public void onLevel(float level) {
-            if (CodexLive.on(ses)) liveBar.level(level);
+            if (LiveTalk.on(ses)) liveBar.level(level);
         }
 
         @Override
         public void onLine(String text) {
-            if (CodexLive.on(ses)) liveBar.setHeard(text);
+            if (LiveTalk.on(ses)) liveBar.setHeard(text);
         }
 
         @Override
         public void onStatus(String status) {
-            if (CodexLive.on(ses)) liveBar.setLiveStatus(status);
+            if (LiveTalk.on(ses)) liveBar.setLiveStatus(status);
             else paintLive(); // ended: the composer comes back at once
         }
     };
 
     /** The live bar in place of the composer while this chat has the call. */
     private void paintLive() {
-        boolean live = CodexLive.on(ses);
+        boolean live = LiveTalk.on(ses);
         boolean shown = liveBar.getVisibility() == View.VISIBLE;
         if (live) {
             if (!shown) {
-                if (voiceBar.getVisibility() == View.VISIBLE) Voice.stopListening();
+                if (voiceBar.getVisibility() == View.VISIBLE && !HandsFree.hearing()) Voice.stopListening();
                 liveBar.begin(null);
                 ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
                         .hideSoftInputFromWindow(input.getWindowToken(), 0);
             }
-            liveBar.setLiveStatus(CodexLive.statusText());
-            liveBar.since(System.currentTimeMillis() - (android.os.SystemClock.elapsedRealtime() - CodexLive.started()));
+            liveBar.setLiveStatus(LiveTalk.statusText());
+            liveBar.since(System.currentTimeMillis() - (android.os.SystemClock.elapsedRealtime() - LiveTalk.started()));
             liveBar.setVisibility(View.VISIBLE);
             voiceBar.setVisibility(View.GONE);
             pill.setVisibility(View.GONE);
@@ -3808,6 +3811,27 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
             liveBar.setVisibility(View.GONE);
             pill.setVisibility(View.VISIBLE);
         }
+    }
+
+    /** The button beside the mic: live voice as ever where it can start, else hands-free chat (its row is in the sheet). */
+    private void startTalk() {
+        if (CodexLive.available(this, ses)) startLive();
+        else startHands();
+    }
+
+    /** Hands-free chat in this chat: it listens again after each reply (HandsFree). */
+    private void startHands() {
+        if (!Voice.micAllowed(this)) {
+            Voice.askMic(this, ASK_HANDS);
+            return;
+        }
+        if (!resumed) { // (as in startLive)
+            listenNext = HANDS;
+            return;
+        }
+        String err = HandsFree.start(this, ses, false);
+        if (err != null) Toast.makeText(this, err, Toast.LENGTH_LONG).show();
+        refresh();
     }
 
     /** Go live: talk with Codex out loud in this chat (long-press the mic). */
@@ -3847,6 +3871,26 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
             r.setOnClickListener(v -> {
                 d[0].dismiss();
                 startLive();
+            });
+            c.addView(r, full());
+        }
+        if (Prefs.handsFree(this)) {
+            LinearLayout r = row(this);
+            r.setPaddingRelative(dp(this, 4), dp(this, 4), dp(this, 4), dp(this, 14));
+            r.setBackgroundResource(ripple(this, false));
+            FrameLayout ic = new FrameLayout(this);
+            ic.setBackground(rounded(this, ACCENT_SOFT, 12));
+            ic.addView(icon(this, R.drawable.ms_graphic_eq, ACCENT_TEXT, 22),
+                    new FrameLayout.LayoutParams(dp(this, 22), dp(this, 22), Gravity.CENTER));
+            r.addView(ic, new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
+            LinearLayout t = column(this);
+            t.setPaddingRelative(dp(this, 14), 0, 0, 0);
+            t.addView(title(this, getString(R.string.hands_option), 15));
+            t.addView(text(this, getString(R.string.hands_option_sub, ses.brainName()), 13, MUTED));
+            r.addView(t, weight1());
+            r.setOnClickListener(v -> {
+                d[0].dismiss();
+                startHands();
             });
             c.addView(r, full());
         }
@@ -3965,6 +4009,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         super.onRequestPermissionsResult(code, perms, res);
         if (code == 3 && Voice.micAllowed(this)) manualMic.tap(); // (the mic's tap asked for it)
         if (code == 4 && Voice.micAllowed(this)) startLive();
+        if (code == ASK_HANDS && Voice.micAllowed(this)) startHands();
         if (code == ASK_TALK) {
             if (!Voice.micAllowed(this)) Toast.makeText(this, R.string.voice_mic_needed, Toast.LENGTH_LONG).show();
             else {

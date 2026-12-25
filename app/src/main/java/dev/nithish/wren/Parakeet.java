@@ -42,7 +42,7 @@ final class Parakeet {
     private static final String LIB_URL = Edition.DOWNLOADED_NATIVE ? "https://github.com/k2-fsa/sherpa-onnx/releases/download/v"
             + SHERPA + "/sherpa-onnx-v" + SHERPA + "-android.tar.bz2" : "";
     private static final String LIB_SHA = "39003753ec293425ed56723ea9b972b98841a490af3311670c3060548d654330";
-    private static final long LIB_SIZE = 45300379L;
+    static final long LIB_SIZE = 45300379L;
     /** The two libraries the helper loads, from that archive: name, SHA-256. */
     private static final String[][] LIBS = {
             {"libsherpa-onnx-c-api.so", "0eadae93c4d595a26584d7eebde7b397b9a36d01eee3ebc7262e0d34df2fce10"},
@@ -88,11 +88,11 @@ final class Parakeet {
     }
 
     /** The libraries, out of Linux's reach (and out of Android's backups). */
-    private static File libDir(Context c) {
+    static File libDir(Context c) {
         return new File(c.getNoBackupFilesDir(), "parakeet/lib");
     }
 
-    private static boolean libsReady(Context c) {
+    static boolean libsReady(Context c) {
         File d = libDir(c);
         for (String[] l : LIBS) if (!new File(d, l[0]).isFile()) return false;
         return SHERPA.equals(readSmall(new File(d, "VERSION")));
@@ -151,11 +151,8 @@ final class Parakeet {
         if (!Edition.DOWNLOADED_NATIVE) return "Parakeet isn't in Wren Code.";
         synchronized (OnPhone.DOWNLOADS) {
             if (cancelled) return null;
-            if (!libsReady(c)) {
-                String err = OnPhone.get(c, "stt-lib", LIB_URL, LIB_SHA, SHERPA);
-                if (err == null) err = takeLibs(c);
-                if (err != null) return err;
-            }
+            String lib = getLibs(c);
+            if (lib != null) return lib;
             for (String[] f : FILES) {
                 if (cancelled) return null;
                 if (new File(modelDir(c), f[0]).isFile()) continue;
@@ -175,6 +172,17 @@ final class Parakeet {
             }
             return null;
         }
+    }
+
+    /** sherpa-onnx's libraries, fetched if they are missing; null once they are there. Call holding DOWNLOADS. */
+    static String getLibs(Context c) {
+        if (libsReady(c)) return null;
+        String err = OnPhone.get(c, "stt-lib", LIB_URL, LIB_SHA, SHERPA);
+        return err == null ? takeLibs(c) : err;
+    }
+
+    static void deleteLibs(Context c) {
+        Linux.deleteTree(libDir(c));
     }
 
     /**
@@ -283,7 +291,8 @@ final class Parakeet {
             synchronized (HELPER) { // (a listen still finishing can't start the helper again on half-deleted files)
                 stop();
                 Linux.deleteTree(dir(app));
-                Linux.deleteTree(libDir(app).getParentFile());
+                if (WakeWord.modelReady(app)) Linux.deleteTree(modelDir(app)); // ("Hey Wren" runs on the same libraries)
+                else Linux.deleteTree(libDir(app).getParentFile());
             }
             if ("parakeet".equals(Prefs.voiceEngine(app))) Prefs.setVoiceEngine(app, "phone");
             failed = null;

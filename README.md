@@ -6,7 +6,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 
 Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0). [What is in, what differs and what was left out](docs/FEATURES.md).
 
-> **0.2.0 is new and untested on a phone.** Its tests pass and every screen opens in an emulator, but nobody has used it on a real phone yet. Start with small things and read the approval cards.
+> **0.3.0 adds hands-free chat and “Hey Wren”**, both off until you switch them on in Settings → Voice. They were tested on a computer and in an emulator, not on a real phone. Start with small things and read the approval cards.
 
 ## What it does
 
@@ -15,7 +15,7 @@ Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi
 - **Background mode:** works on a hidden screen while you use the phone.
 - **Notification rules, routines and scheduled tasks.**
 - **Teams** of agents in one chat, and a **background browser**.
-- **Voice** in and out, a Quick Settings tile, a home-screen widget, the assistant gesture.
+- **Voice** in and out, [hands-free chat](docs/GUIDE.md#hands-free) and “Hey Wren”, a Quick Settings tile, a home-screen widget, the assistant gesture.
 - **Linux tools:** files, projects, commands, and Android apps built on the phone.
 - **On your computer:** the chats in a browser over Tailscale, and approved commands over SSH.
 - **Models on the phone** or on your own server.
@@ -26,7 +26,7 @@ The details are in the [guide](docs/GUIDE.md), and what data goes where in [priv
 
 You need a 64-bit phone with Android 11 or newer.
 
-1. **Uninstall Wren 0.1.2 first**, if you have it: it was signed with another key, so Android won't install this over it.
+1. **Uninstall an earlier Wren first**, if you have one: without a [signing key](#signing) each build is signed with its own, so Android won't install this over it. Before that, save your chats and settings under Settings → Backup and about. Sign-ins and keys aren't in the backup.
 2. Signed in to GitHub in the phone's browser, open the [releases](https://github.com/NithishRamamourthy/wren-android/releases) and download `wren.apk`.
 3. Open it and follow the setup guide: pick an agent, turn on **Wren assistant** under Accessibility, install the agent and sign in.
 

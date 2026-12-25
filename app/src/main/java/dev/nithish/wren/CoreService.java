@@ -58,7 +58,8 @@ public final class CoreService extends Service {
          * A live voice call without phone control: the user goes on talking with another app in front, which Android lets
          * Wren hear only through a service of the microphone type (front). CodexLive holds it, and only for a call from
          * the open chat, as Android gives the microphone only to a service started while Wren is in front. The one
-         * reason the full Wren has too.
+         * reason the full Wren has too, also for "Hey Wren" with the screen off (WakeWord), where phone control's service
+         * doesn't hear.
          */
         LIVE
     }
@@ -378,6 +379,10 @@ public final class CoreService extends Service {
     private static void stopHearing() {
         CoreService service = running;
         if (service == null || hears()) return;
+        if (!Edition.ON_DEMAND_SERVICE && (WrenCore.get().localScreen() != null || Prefs.accessWanted(service))) {
+            release(); // (it ran only for that: phone control's service keeps Wren)
+            return;
+        }
         try {
             WrenCore.get().workNotice.foreground(service);
         } catch (RuntimeException ignored) { // it keeps the type until it stops: nothing records with it any more
@@ -407,7 +412,8 @@ public final class CoreService extends Service {
         // Android already asked for the foreground start above, so stopping now can't crash. The screen service may
         // have connected meanwhile, or Phone control may have been switched on since this start was asked for (or
         // before Android restarted a sticky service): either way the accessibility service is what keeps Wren.
-        if (WrenCore.get().localScreen() != null || Prefs.accessWanted(this)) {
+        // (but for "Hey Wren" with the screen off, which hears through this service)
+        if (!hears() && (WrenCore.get().localScreen() != null || Prefs.accessWanted(this))) {
             release();
             return START_NOT_STICKY;
         }
