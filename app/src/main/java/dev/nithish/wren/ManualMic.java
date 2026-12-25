@@ -132,6 +132,7 @@ final class ManualMic {
             stop();
             return;
         }
+        if (HandsFree.hearing()) HandsFree.end(null); // (another chat's conversation: the mic by hand takes over)
         if (Voice.listening()) { // hands-free listening (the assistant button): its words, as a tap did before
             Voice.finishListening();
             return;

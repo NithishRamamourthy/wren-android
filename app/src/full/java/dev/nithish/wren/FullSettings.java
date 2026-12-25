@@ -31,6 +31,9 @@ final class FullSettings {
             case "voice":
                 liveVoice(a, into);
                 break;
+            case "hands":
+                handsFree(a);
+                break;
             case "voice cards":
                 voiceCards(a, into);
                 break;
@@ -126,11 +129,147 @@ final class FullSettings {
 
     /** What long-pressing power starts: Talk (the bubble listens) or live voice (the bubble's call). */
     private static void assistMode(SetupActivity a, LinearLayout vc) {
-        vc.addView(segmented(a, new String[][]{{"talk", a.getString(R.string.bubble_talk)},
-                {"live", a.getString(R.string.live_option)}}, Prefs.assistMode(a), false, v -> {
+        vc.addView(segmented(a, assistModes(a), assistNow(a), false, v -> {
             Prefs.setAssistMode(a, v);
             a.render();
         }), a.topGap(10));
+    }
+
+    /** The power button's choices: hands-free chat too, once that is switched on. */
+    static String[][] assistModes(android.content.Context c) {
+        String[] talk = {"talk", c.getString(R.string.bubble_talk)}, live = {"live", c.getString(R.string.live_option)};
+        return Prefs.handsFree(c) ? new String[][]{talk, live, {"hands", c.getString(R.string.hands_menu)}} : new String[][]{talk, live};
+    }
+
+    /** What it does now: "hands" is Talk while hands-free chat is switched off. */
+    static String assistNow(android.content.Context c) {
+        String m = Prefs.assistMode(c);
+        return "hands".equals(m) && !Prefs.handsFree(c) ? "talk" : m;
+    }
+
+    /** Hands-free chat and "Hey Wren", each off until the user switches it on. */
+    private static void handsFree(SetupActivity a) {
+        LinearLayout c = a.card();
+        c.addView(switchRow(a, a.getString(R.string.hands_option), a.getString(R.string.hands_setting_info), Prefs.handsFree(a), on -> {
+            Prefs.setHandsFree(a, on);
+            if (!on) HandsFree.end(null);
+            if (on && !Voice.micAllowed(a)) Voice.askMic(a, 5);
+            a.render();
+        }), full());
+        c.addView(a.divider(), a.lineParams());
+        final boolean wake = Prefs.wakeWord(a), have = WakeWord.downloaded(a);
+        c.addView(protect(switchRow(a, a.getString(R.string.wake_setting), a.getString(R.string.wake_setting_info), wake, on -> {
+            if (on && WrenCore.get().localScreen() == null) {
+                Toast.makeText(a, R.string.wake_needs_control, Toast.LENGTH_LONG).show();
+                a.render();
+                return;
+            }
+            Prefs.setWakeWord(a, on);
+            if (on && !Voice.micAllowed(a)) Voice.askMic(a, 5);
+            WakeWord.sync(a);
+            a.render();
+        })), full());
+        if (wake || have) wakeRows(a, c, wake, have);
+        a.addCard(c);
+    }
+
+    /** Under the "Hey Wren" switch: its download, whether it listens now, and the choice to go on in the dark. */
+    private static void wakeRows(SetupActivity a, LinearLayout c, boolean wake, boolean have) {
+        LinearLayout box = column(a);
+        box.setPaddingRelative(dp(a, 16), 0, dp(a, 16), dp(a, 14));
+        if (wake && have) {
+            WakeWord.sync(a); // (a permission given meanwhile)
+            final TextView state = text(a, wakeState(a), 13, WakeWord.state() == WakeRules.Rest.NONE ? OK : MUTED);
+            box.addView(state, full());
+            state.postDelayed(new Runnable() { // (it changes while the user looks: a call, another app's recording)
+                @Override
+                public void run() {
+                    if (!state.isAttachedToWindow()) return;
+                    state.setText(wakeState(a));
+                    state.setTextColor(WakeWord.state() == WakeRules.Rest.NONE ? OK : MUTED);
+                    state.postDelayed(this, 1000);
+                }
+            }, 1000);
+        }
+        if (!have) {
+            boolean busy = WakeWord.busy;
+            android.widget.Button b = button(a, a.getString(busy ? R.string.wake_downloading : R.string.onphone_download), !busy);
+            b.setEnabled(!busy);
+            b.setOnClickListener(v -> wakeDownload(a));
+            box.addView(b, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(a, 44)));
+            box.addView(text(a, a.getString(R.string.wake_download_info,
+                    android.text.format.Formatter.formatShortFileSize(a, WakeWord.missing(a)), WakeWord.LICENSE), 12, MUTED), a.topGap(8));
+            if (WakeWord.failed != null) box.addView(text(a, a.getString(R.string.onphone_failed, WakeWord.failed), 12, ERR), a.topGap(6));
+            if (busy) b.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (!b.isAttachedToWindow()) return;
+                    if (WakeWord.busy) b.postDelayed(this, 1000);
+                    else a.render();
+                }
+            }, 1000);
+        } else if (!wake) {
+            android.widget.Button b = button(a, a.getString(R.string.wake_remove), false);
+            b.setOnClickListener(v -> WakeWord.delete(a, () -> {
+                if (!a.isDestroyed()) a.render();
+            }));
+            box.addView(b, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(a, 44)));
+        }
+        c.addView(box, full());
+        if (!wake || !have) return;
+        // the assistant that only answers unlocked wins: this then has no say, and shows so
+        boolean may = !Prefs.assistUnlockedOnly(a);
+        LinearLayout dark = switchRow(a, a.getString(R.string.wake_locked), a.getString(may ? R.string.wake_locked_info
+                : R.string.wake_locked_off_info), may && Prefs.wakeLocked(a), on -> {
+            Prefs.setWakeLocked(a, on);
+            WakeWord.sync(a);
+            a.render();
+        });
+        a.onlyWhileSpeaking(dark, may);
+        c.addView(a.divider(), a.lineParams());
+        c.addView(protect(dark), full());
+    }
+
+    private static String wakeState(SetupActivity a) {
+        if (WakeWord.problem != null) return a.getString(R.string.wake_problem, WakeWord.problem);
+        switch (WakeWord.state()) {
+            case NONE:
+                return a.getString(R.string.wake_on);
+            case PERMISSION:
+                return a.getString(R.string.voice_mic_needed);
+            case CONTROL:
+                return a.getString(R.string.wake_needs_control);
+            case SAVER:
+                return a.getString(R.string.wake_rest_saver);
+            case CALL:
+                return a.getString(R.string.wake_rest_call);
+            case OTHER:
+                return a.getString(R.string.wake_rest_other);
+            case BUSY:
+                return a.getString(R.string.wake_rest_busy);
+            default:
+                return a.getString(R.string.wake_rest_locked);
+        }
+    }
+
+    /** Before the download: Wren's Linux, enough room, and a word first when it would go over mobile data. */
+    private static void wakeDownload(SetupActivity a) {
+        if (!Linux.installed(a)) {
+            Toast.makeText(a, R.string.helper_linux_missing, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String size = android.text.format.Formatter.formatShortFileSize(a, WakeWord.missing(a));
+        Runnable go = () -> {
+            WakeWord.download(a, () -> {
+                if (!a.isDestroyed()) a.render();
+            });
+            a.render();
+        };
+        android.net.ConnectivityManager cm = a.getSystemService(android.net.ConnectivityManager.class);
+        if (cm != null && cm.isActiveNetworkMetered())
+            confirmSheet(a, a.getString(R.string.onphone_metered_title), a.getString(R.string.onphone_metered_text, a.getString(R.string.wake_setting), size),
+                    a.getString(R.string.onphone_download), false, go);
+        else go.run();
     }
 
     private static void liveVoice(SetupActivity a, LinearLayout vc) {

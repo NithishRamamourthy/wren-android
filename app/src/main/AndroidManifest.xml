@@ -87,7 +87,7 @@
             android:excludeFromRecents="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
 
-        <!-- Wren as the digital assistant app (long-press power, corner swipe): starts listening, no wake word.
+        <!-- Wren as the digital assistant app (long-press power, corner swipe): starts listening ("Hey Wren" is WakeWord's).
              A task of its own: in Wren's, the system would bring Wren's main screen to the front with it. -->
         <activity
             android:name=".AssistActivity"

@@ -142,7 +142,7 @@ final class SpeechPause {
         public void run() {
             long now = System.currentTimeMillis();
             if (listenHold) { // listening (or a live voice call), then maybe a reply to be read aloud
-                if (Voice.listening() || CodexLive.on()) {
+                if (Voice.listening() || LiveTalk.on()) {
                     quietSince = 0;
                 } else {
                     if (quietSince == 0) quietSince = now;
@@ -155,7 +155,8 @@ final class SpeechPause {
                 return;
             }
             // a card that was read aloud may be listening for its answer: stay quiet for that too
-            if (Voice.isSpeaking() || (heard && Voice.listening())) {
+            // (and through a hands-free chat: what plays would start again between two of its turns)
+            if (Voice.isSpeaking() || (heard && Voice.listening()) || HandsFree.on()) {
                 heard = true;
                 quietSince = 0;
             } else {

@@ -205,6 +205,10 @@ interface ScreenLayer extends ToolProvider {
         return false;
     }
 
+    /** "Hey Wren" was heard: Wren listens over the app in front, or shows what waits there (main thread). */
+    default void wake() {
+    }
+
     /** Opens the chat panel over the app in front. False: there is none, so the caller opens a chat instead. */
     default boolean expand() {
         return false;
