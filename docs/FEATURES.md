@@ -100,7 +100,7 @@ With no Claude plan either, OpenCode's free models work with no account.
 - The whole app compiles, and the tests in `tools/run_tests.sh` pass: the approval rules, the shell guard, what each agent's recorded output turns into, limits and retries, drafts, voice, notices, teams, the page for other devices, the strings in all 20 languages.
 - The workflow builds the APK and checks that its native programs, assets and licences are inside.
 - In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 35 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
-- There too, `tools/smoke_voice.sh`: with both voice features off Wren doesn't touch the microphone; with them on, the keyword helper runs, hears words in recordings and rests with the screen off, and a hands-free chat starts and ends. The emulator has no sound.
+- There too, `tools/smoke_voice.sh`: with both voice features off Wren doesn't touch the microphone; with them on, the keyword helper runs, hears words in recordings and rests with the screen off, and a hands-free chat starts, listens and ends, also after phone control was switched off and on. The emulator has no sound, and runs the helper as an x86_64 program: the phone's arm64 one was run on a computer with qemu.
 - “Hey Wren” on a computer, with 200 computer-made American and British voices: 83% heard when clear, 77 to 78% when quiet or noisy, 7% of sound-alikes such as “Hey rent” and “Hey Renee” taken for it, and no false alarm in an hour of other speech. Real voices and rooms will differ.
 
 ## What needs a phone

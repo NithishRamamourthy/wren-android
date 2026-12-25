@@ -53,7 +53,7 @@ adb shell mkdir -p $data/no_backup/parakeet $data/no_backup/wake $data/shared_pr
 adb push "$T/op/stt/lib" $data/no_backup/parakeet/ >/dev/null; adb push "$T/op/wake/model/." $data/no_backup/wake/ >/dev/null
 adb push "$T/words.raw" "$T/x/test_wavs/test_keywords.txt" /data/local/tmp/ >/dev/null
 adb pull $data/shared_prefs/wren.xml "$T/wren.xml" >/dev/null 2>&1 || printf '<map>\n</map>\n' > "$T/wren.xml"
-sed -i 's#<map */>#<map></map>#; s#</map>#<boolean name="hands_free" value="true" /><boolean name="wake_word" value="true" /></map>#' "$T/wren.xml"
+sed -i 's#<map */>#<map></map>#; s#</map>#<boolean name="onboarded" value="true" /><boolean name="hands_free" value="true" /><boolean name="wake_word" value="true" /></map>#' "$T/wren.xml"
 adb push "$T/wren.xml" $data/shared_prefs/wren.xml >/dev/null
 echo '{"id":"smoke","title":"Smoke","backend":"claude","dev":false,"messages":[]}' > "$T/smoke.json"
 adb push "$T/smoke.json" $data/files/chats/smoke.json >/dev/null
@@ -74,7 +74,8 @@ control on
 adb shell am start -W -n $pkg/.SetupActivity --es page voice | grep -E "Error|Exception"
 check "Wren listens for it" 1 "$(until_helpers 1)"
 sleep 2; shot 92-voice-settings
-[ "$(recorded)" -gt 0 ] && echo "ok   Android counts its microphone" || { echo "FAIL Android shows no microphone of Wren's"; failed=1; }
+for _ in $(seq 30); do [ "$(recorded)" -gt 0 ] && break; sleep 1; done # (the model loads first)
+[ "$(recorded)" -gt 0 ] && echo "ok   and has the microphone" || { echo "FAIL Android shows no microphone of Wren's"; failed=1; }
 for _ in 1 2 3 4 5 6; do adb shell input swipe 540 1800 540 500 300; done; sleep 1
 shot 93-hey-wren-settings
 check "it goes on" 1 "$(helpers)"
