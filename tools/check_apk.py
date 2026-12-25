@@ -59,7 +59,9 @@ def main(argv):
                   for d, _, files in os.walk(os.path.join(ROOT, "app/src", top, "assets")) for f in files]
         wanted = ["assets/" + os.path.relpath(f, ROOT).split("/assets/", 1)[1] for f in assets]
         # assets/linux and assets/third_party are links to those folders
-        wanted += ["assets/linux/" + f for f in os.listdir(os.path.join(ROOT, "linux")) if f != "test"]
+        for d, dirs, files in os.walk(os.path.join(ROOT, "linux")):
+            dirs[:] = [x for x in dirs if x not in ("test", "__pycache__")]
+            wanted += ["assets/" + os.path.relpath(os.path.join(d, f), ROOT) for f in files]
         wanted += ["assets/third_party/buddy/LICENSE", "assets/third_party/proot-LICENSE.txt"]
         for inside in wanted:
             if inside not in names:
