@@ -1,0 +1,22 @@
+Wren
+Copyright 2026 Nithish Ramamourthy
+
+Wren is built on Buddy 3.0.0, by Hamdi Ghorbel
+https://github.com/ghorbelhamdi/buddy-android (commit e064944143f20782ee41536541c0099e2b910926)
+Licensed under the Apache License, Version 2.0: third_party/buddy/LICENSE
+
+What was changed for Wren
+- The commit "Import Buddy 3.0.0's source, unchanged" holds the files as they were taken, so `git diff` against it shows
+  every change. Changed source files say so at their top. The prompts, documents, test recordings and JSON files, which
+  have no place for such a line, were changed too: names, links and what is listed here.
+- Buddy's name, logo, bubble, pictures and package name were replaced by Wren's (tools/rename_from_buddy.py).
+- Buddy Code, Buddy MCP, the F-Droid build, the website, the benchmark and the report endpoint were left out.
+- docs/FEATURES.md lists what is in, what works differently and what was left out.
+
+Notes for reading the code
+- Issue numbers in comments (#19, "issue 134") are those of Buddy's repository.
+- "Wren Code" and "Wren MCP" in comments are Buddy Code and Buddy MCP, Buddy's other two apps. Wren has one app.
+- The names libbuddyengine, buddy-engine, "Gemma 4 E2B Buddy" and the BUDDY_ variables belong to Hamdi Ghorbel's engine
+  and model, which Wren uses under their own names.
+
+Other components, with their licences: third_party/README.md

@@ -1,0 +1,4 @@
+{"wren_session":"fixture","message":{"content":[{"id":"agy-2","input":{"ms":1000},"name":"mcp__phone__wait","type":"tool_use"}]},"type":"assistant"}
+{"wren_session":"fixture","failed":false,"id":"agy-2","ms":1242,"text":"Waited 1000 ms.","type":"wren_result"}
+{"wren_session":"fixture","message":{"content":[{"text":"done","type":"text"}]},"type":"assistant"}
+{"wren_session":"fixture","result":"","subtype":"success","type":"result"}

@@ -1,68 +1,97 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
+
+// The version lives in BuildInfo.java, so the app, Gradle and the release workflow always agree.
+val buildInfo = file("src/main/java/dev/nithish/wren/BuildInfo.java").readText()
+val appVersionName = Regex("""VERSION = "([^"]+)"""").find(buildInfo)!!.groupValues[1]
+val appVersionCode = Regex("""VERSION_CODE = (\d+)""").find(buildInfo)!!.groupValues[1].toInt()
 
 android {
     namespace = "dev.nithish.wren"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "dev.nithish.wren"
-        minSdk = 33
-        targetSdk = 35
-        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-        versionName = "0.1.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+        minSdk = 30
+        targetSdk = 36
+        versionCode = appVersionCode
+        versionName = appVersionName
+        // proot, the engine and the helpers are built for arm64 only
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
     }
 
+    // proot, which runs the built-in Linux, ships as a native library and must be extracted to disk to run
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    // The signing key comes from the environment (the workflow fills it from the repository's secrets). Without it a
+    // release is signed with this machine's debug key: it installs, but not over a build another machine signed.
+    val keystorePath = System.getenv("WREN_KEYSTORE")
     signingConfigs {
-        // CI signs with the key stored in the repository's secrets, so each new
-        // build installs over the last one. Local builds fall back to the debug key.
-        val storePath = System.getenv("WREN_KEYSTORE")
-        if (storePath != null) {
+        if (keystorePath != null) {
             create("release") {
-                storeFile = file(storePath)
+                storeFile = file(keystorePath)
                 storePassword = System.getenv("WREN_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("WREN_KEY_ALIAS") ?: "wren"
+                keyAlias = System.getenv("WREN_KEY_ALIAS")?.ifEmpty { null } ?: "wren"
                 keyPassword = System.getenv("WREN_KEYSTORE_PASSWORD")
             }
         }
     }
 
+    // One app from two source sets. main: the chats, the agents and the Linux they run in, the way Buddy lays them out.
+    // full: phone control and everything built on it, with a manifest of its own that Gradle merges into main's.
+    flavorDimensions += "app"
+    productFlavors {
+        create("full") {
+            dimension = "app"
+        }
+    }
+
+    sourceSets {
+        getByName("main") {
+            java.directories.clear()
+            java.directories.addAll(listOf("src/main/java", "../third_party/jlatexmath/java").map { file(it).path })
+            // app/src/engine is made by tools/engine_for_gradle.sh; without it the app has no Qwen4 engine
+            assets.directories.addAll(listOf(file("src/engine/assets").path))
+            jniLibs.directories.addAll(listOf(file("src/engine/jniLibs").path))
+        }
+        getByName("full") {
+            java.directories.clear()
+            java.directories.addAll(listOf("src/screen/java", "src/full/java").map { file(it).path })
+            res.directories.clear()
+            res.directories.addAll(listOf("src/screen/res", "src/full/res").map { file(it).path })
+        }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            vcsInfo.include = false
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
 
-    packaging {
-        resources {
-            excludes += setOf(
-                "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*",
-                "META-INF/INDEX.LIST", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA",
-                "META-INF/versions/9/OSGI-INF/MANIFEST.MF", "/META-INF/{AL2.0,LGPL2.1}"
-            )
-        }
+    buildFeatures {
+        buildConfig = false
     }
 
     lint {
-        abortOnError = false
         checkReleaseBuilds = false
     }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-    }
-}
-
-dependencies {
-    implementation("com.anthropic:anthropic-java:3.24.0")
 }
