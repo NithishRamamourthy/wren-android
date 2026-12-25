@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- The texts every app of this repository can show, in English. Translations: res/values-<language>/strings.xml (see
      CONTRIBUTING.md). Texts of the code that uses the phone's screen are in
      app/src/screen/res/values/strings_screen.xml, texts only the full Wren shows (the bubble, background mode, its

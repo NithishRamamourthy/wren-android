@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The web page for other devices (app/src/main/assets/web/index.html): the phone says what the app has (T.caps, from
 # WebDevices.page). This draws it as a browser gets it, in Node with stand-ins for the browser and the phone
 # (tools/web_caps_test.js), with phone control on and off: every view, and what each button there does.

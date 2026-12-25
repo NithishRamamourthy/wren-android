@@ -1,4 +1,5 @@
 #!/bin/sh
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Run by the Wren app inside its built-in Linux (Settings > Remote Control > Codex session): Codex's app-server with
 # remote control, so Codex here can be used from the ChatGPT app (Codex) on this phone or on a computer. Codex keeps
 # its own settings (each chat's permission is picked in ChatGPT); Wren only adds the phone tools.

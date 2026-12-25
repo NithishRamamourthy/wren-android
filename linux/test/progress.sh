@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # What an agent's update says of its download (linux/wren-progress). For the npm agents from a registry of its own on
 # this machine: the package and one it needs for this system, of known sizes and sent slowly, and one for another
 # system, which isn't counted. The numbers are what npm's cache holds, never more than all, and the update goes as it

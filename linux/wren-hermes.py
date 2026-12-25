@@ -1,3 +1,4 @@
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Runs Hermes for Wren's chats (started by linux/wren-hermes, with Hermes's own Python).
 #
 # Hermes does its work in a background process per settings folder (HERMES_HOME), and takes a chat's tools from the

@@ -1,3 +1,4 @@
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Wren's shell setup (installed as /etc/profile.d/wren.sh by the app; changes are overwritten on update)
 # Alpine's /etc/profile resets PATH: keep Claude Code (~/.local/bin) and Wren's tools reachable.
 export PATH="$HOME/.local/bin:$HOME/bin:$PATH"

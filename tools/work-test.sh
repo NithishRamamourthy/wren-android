@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # How the chat's live window reads commands, changes and outputs (WorkText.java), on a computer.
 #   tools/work-test.sh     needs a JDK (javac and java)
 set -eu

@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // Wren's pseudo-terminal: opens a pty, starts a program on it, resizes it, waits for it.
 // Called from dev.nithish.wren.Pty. Build: native/build.sh → app/src/main/jniLibs/arm64-v8a/libwrenpty.so
 #include <jni.h>

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The Buddy Engine (by Hamdi Ghorbel, Apache-2.0), which runs Qwen4 on the phone, for the Gradle build: its source at the
 # commit in tools/ENGINE_COMMIT, built with the NDK and put in app/src/engine (not in git). A build without it makes a
 # Wren without Qwen4.

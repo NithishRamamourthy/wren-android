@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** What becomes a chat's name and what doesn't, see tools/chatname-test.sh. */

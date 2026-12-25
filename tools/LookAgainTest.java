@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** When the look before a touch is done once more. */

@@ -1,4 +1,5 @@
 #!/bin/sh
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Mistral Vibe in Wren's Linux: Settings > Mistral Vibe installs it with this script and links it as ~/.local/bin/vibe.
 #   wren-vibe [vibe's own arguments]      run Vibe
 #   wren-vibe --wren-install [version]   install it, or bring it to the newest (or that) version

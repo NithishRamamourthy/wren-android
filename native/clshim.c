@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 /*
  * libOpenCL.so shim for llama.cpp's Snapdragon Android build.
  * Version: OnPhone.SHIM (raise it there with every change here).

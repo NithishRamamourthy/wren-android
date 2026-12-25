@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** Cases for EndOfSpeech and ClaudePrompt (issue #118), and the composer mic's rules (MicRules). Run by tools/voice-test.sh; exits 1 when one fails. */

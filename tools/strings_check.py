@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 """Checks Wren's strings against its res folders:
 
 - Every R.string, R.plurals and R.array the Java names, and every name it looks up with a literal

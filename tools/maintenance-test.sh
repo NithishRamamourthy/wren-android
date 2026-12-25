@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The automatic cleanup of the download caches (CachePolicy: what it removes, in which order, when it stops) and the
 # readings of Wren's size (StoragePlan), on a computer.
 #   tools/maintenance-test.sh     needs a JDK (javac and java, 11 or newer)
