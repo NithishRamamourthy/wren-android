@@ -2,7 +2,7 @@
 
 The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases). Each one so far is signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one.
 
-## 0.4.0
+## 0.4.0 (27 December 2026)
 
 A watch app, and everything new in [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0 by Hamdi Ghorbel (Apache-2.0).
 

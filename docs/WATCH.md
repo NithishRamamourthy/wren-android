@@ -2,6 +2,13 @@
 
 A small app for your Galaxy Watch, or another watch with Wear OS. Tap Wren's face and say what you want, follow a chat while its agent works, stop it, and answer its questions, with the phone in your pocket. The agents run on the phone as before: the watch talks only to your own phone, over Bluetooth.
 
+<table>
+<tr><td width="25%"><img src="pictures/watch-home.png" alt="Wren's face on a round watch, with Tap to talk"></td><td width="25%"><img src="pictures/watch-chats.png" alt="A list of chats on the watch"></td><td width="25%"><img src="pictures/watch-working.png" alt="A chat at work on the watch: what it does, its step and a Stop button"></td><td width="25%"><img src="pictures/watch-question.png" alt="Claude Code asks on the watch whether to send a message, with Deny and Approve"></td></tr>
+<tr><td align="center" valign="top"><b>Talk</b><br>tap the face</td><td align="center" valign="top"><b>Chats</b><br>the ones on your phone</td><td align="center" valign="top"><b>Follow</b><br>or stop it</td><td align="center" valign="top"><b>Answer</b><br>its questions</td></tr>
+</table>
+
+<sub>The watch app in a Wear OS emulator, with sample chats.</sub>
+
 - [Before you start](#before-you-start)
 - [Install it](#install-it)
 - [Connect it](#connect-it)

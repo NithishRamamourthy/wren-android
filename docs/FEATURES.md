@@ -107,11 +107,16 @@ With no Claude plan either, OpenCode's free models work with no account.
 ## What was tested without a phone
 
 - The whole app compiles, and the tests in `tools/run_tests.sh` pass: the approval rules, the shell guard, what each agent's recorded output turns into, limits and retries, drafts, voice, notices, teams, the page for other devices, the strings in all 20 languages.
-- The workflow builds the APK and checks that its native programs, assets and licences are inside.
-- In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 35 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
+- The workflow builds both APKs. It checks that the phone app's native programs, assets and licences are inside, and that the watch app has no permission beyond its five, none of them for the internet.
+- In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 36 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
 - There too, `tools/smoke_voice.sh`: with both voice features off Wren doesn't touch the microphone; with them on, the keyword helper runs, hears words in recordings and rests with the screen off, and a hands-free chat starts, listens and ends, also after phone control was switched off and on. The emulator has no sound, and runs the helper as an x86_64 program: the phone's arm64 one was run on a computer with qemu.
+- There too, `tools/smoke_move.sh`: a chat, its look and the hands-free switch, made in Wren 0.3.0, open in this version, both from 0.3.0's backup and from its own files.
+- In a Wear OS 5 emulator with a round screen, `tools/smoke_watch.sh`: the watch app asks for the phone and for its permission, and with a made-up phone inside it lists chats, shows one at work and a finished one, takes a message and answers a question.
+- With a phone emulator beside it, over a Bluetooth the two share, `tools/pair_test.sh`: the watch is added on the phone, both show the same six digits, the watch reads a chat, says so when the phone is out of reach, and connects again.
 - “Hey Wren” on a computer, with 200 computer-made American and British voices: 83% heard when clear, 77 to 78% when quiet or noisy, 7% of sound-alikes such as “Hey rent” and “Hey Renee” taken for it, and no false alarm in an hour of other speech. Real voices and rooms will differ.
 
-## What needs a phone
+## What needs a phone or a watch
 
 Everything on screen: installing an agent and signing in, the accessibility service, taps and typing in real apps, the bubble, background mode, notifications, voice, the browser, models on the phone, the tile and the widget.
+
+On the watch: a real Galaxy Watch, its microphone and speech into words, its battery, and installing the app over Wi-Fi.

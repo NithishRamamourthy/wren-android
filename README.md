@@ -60,6 +60,13 @@ More in [Setup in detail](docs/GUIDE.md#setup-in-detail).
 
 Optional, for a Galaxy Watch 4 or later or another watch with Wear OS 3 or newer. Install `wren-watch.apk` from the same release on the watch, then add the watch on the phone under Settings → Tools and connections → **Other devices → Add a watch**. A computer makes it easier, but the phone alone should do: [step by step](docs/WATCH.md#install-it).
 
+<table>
+<tr><td width="25%"><img src="docs/pictures/watch-home.png" alt="Wren's face on a round watch, with Tap to talk"></td><td width="25%"><img src="docs/pictures/watch-chats.png" alt="A list of chats on the watch"></td><td width="25%"><img src="docs/pictures/watch-working.png" alt="A chat at work on the watch: what it does, its step and a Stop button"></td><td width="25%"><img src="docs/pictures/watch-question.png" alt="Claude Code asks on the watch whether to send a message, with Deny and Approve"></td></tr>
+<tr><td align="center" valign="top"><b>Talk</b><br>tap the face</td><td align="center" valign="top"><b>Chats</b><br>the ones on your phone</td><td align="center" valign="top"><b>Follow</b><br>or stop it</td><td align="center" valign="top"><b>Answer</b><br>its questions</td></tr>
+</table>
+
+<sub>The watch app in a Wear OS emulator, with sample chats.</sub>
+
 ### Signing in to Claude
 
 Wren installs Anthropic's own Claude Code, unmodified, and you sign in to it on Anthropic's page. Wren doesn't see or keep that sign-in. Anthropic's terms allow this for your own use. Giving Wren to other people is another matter: see [the notes](docs/FEATURES.md#signing-in-to-claude).
