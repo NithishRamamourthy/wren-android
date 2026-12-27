@@ -63,8 +63,8 @@ start MainActivity; sleep 5
 start BackupActivity
 ui see "Restore from a backup" 5 >/dev/null || adb shell input swipe 540 1700 540 700 300
 tap "Restore from a backup"; sleep 3; shot 81-pick
-if ! ui tap "$name" 5; then # (the picker opened somewhere else)
-  ui tap "Show roots" 5; ui tap "=Downloads" 5; sleep 1; ui tap "=Wren" 5; sleep 1; tap "$name"
+if ! ui tap "=$name" 5; then # (the picker opened somewhere else)
+  ui tap "Show roots" 5; ui tap "=Downloads" 5; sleep 1; ui tap "=Wren" 5; sleep 1; tap "=$name"
 fi
 sleep 2; shot 82-sure
 tap "=Restore"; sleep 12; shot 83-restored
