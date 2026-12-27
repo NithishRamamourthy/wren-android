@@ -28,6 +28,7 @@ finish() {
   exit $failed
 }
 
+p timeout 20 adb wait-for-device && w timeout 20 adb wait-for-device || { echo "Both emulators have to run"; exit 1; }
 p adb root >/dev/null; w adb root >/dev/null; p adb wait-for-device; w adb wait-for-device; sleep 2
 p adb install -g "$phone_apk" || exit 1
 w adb install -g "$debug_apk" || exit 1

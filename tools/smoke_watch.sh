@@ -24,7 +24,9 @@ adb shell wm size; adb shell wm density; adb shell getprop ro.build.version.rele
 
 echo "The release, on a new watch"
 adb install "$release" || exit 1
+adb shell input keyevent WAKEUP
 open WearHome
+ui see "Connect your phone" 5 >/dev/null || open WearHome # (the watch face comes up late after a start, over what is open)
 sees "it asks for the phone" "Connect your phone"
 shot w01-new
 open WearPair
@@ -37,7 +39,11 @@ adb uninstall $pkg >/dev/null
 
 echo "The build for testing, with its sample phone"
 adb install -g "$debug" || exit 1
-open WearHome; sleep 3
+open WearPair
+code=$(ui find '^\d{3} ?\d{3}$' 30) && ok "adding a phone shows a code: $code" || bad "no code: $code"
+shot w03b-code
+tap "Same code"
+sleep 5; open WearHome
 sees "Wren's face is the button to talk" "Tap to talk"
 shot w04-home
 open WearChats
@@ -72,7 +78,7 @@ adb logcat -d > "$out/logcat-watch.txt"
 if adb logcat -d -b crash | grep -A25 "Process: $pkg" > "$out/crashes-watch.txt"; then echo "── Wren crashed"; head -80 "$out/crashes-watch.txt"; failed=1; fi
 grep -E "$pkg|AndroidRuntime" "$out/logcat-watch.txt" | grep -E " [EF] " | head -20 | cut -c1-240
 python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --break-system-packages pillow
-python3 tools/pictures_in_log.py "$out" w01-new+w02-permission+w03-no-phone w04-home+w05-chats+w06-working+w07-answer \
+python3 tools/pictures_in_log.py "$out" w01-new+w02-permission+w03-no-phone+w03b-code w04-home+w05-chats+w06-working+w07-answer \
   "$(cd "$out" && ls w*-list-*.png | head -7 | sed 's/.png//' | paste -sd+)" "$(cd "$out" && ls w*-list-*.png | tail -n +8 | sed 's/.png//' | paste -sd+)" \
   w30-listening+w31-heard+w32-sent+w33-question+w34-approved
 adb uninstall $pkg >/dev/null
