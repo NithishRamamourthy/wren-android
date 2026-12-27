@@ -1,6 +1,6 @@
 # Wren on your watch
 
-**Wren Watch** is a small app for your watch. Tap Wren's face and say what you want, follow a chat while its agent works, stop it, and answer its questions, with the phone in your pocket. The agents run on the phone as before: the watch talks only to your own phone, over Bluetooth.
+A small app for your Galaxy Watch, or another watch with Wear OS. Tap Wren's face and say what you want, follow a chat while its agent works, stop it, and answer its questions, with the phone in your pocket. The agents run on the phone as before: the watch talks only to your own phone, over Bluetooth.
 
 - [Before you start](#before-you-start)
 - [Install it](#install-it)
@@ -16,20 +16,28 @@
 
 | | |
 |---|---|
-| **Watch** | Wear OS (Android Wear, as it was first called) with Android 6 or newer. It was tried on one watch: a first Moto 360 with Android 6. Any other is untested, and reports from newer watches are welcome. Watches with another system can't run it |
-| **Phone** | Wren or Wren Code 3.1.0 or newer, with **Add a watch** on its Other devices page. The watch must be paired with this phone over Bluetooth |
-| **To install it** | [adb](https://developer.android.com/tools/releases/platform-tools), version 30 or newer, on a computer or [on the phone itself](#without-a-computer) |
+| **Watch** | Wear OS 3 or newer: a Galaxy Watch 4 or later, such as the Galaxy Watch 7, or a Pixel Watch. **Nobody has tried it on a Galaxy Watch yet.** [What was tested](FEATURES.md#what-was-tested-without-a-phone) |
+| **Phone** | Wren 0.4.0 or newer. The watch must be paired with this phone in the usual way (Galaxy Wearable) |
+| **To install it** | A computer with [adb](https://developer.android.com/tools/releases/platform-tools), or [the phone alone](#without-a-computer) |
+
+Install Wren 0.4.0 [on the phone](../README.md#install) first.
 
 ## Install it
 
-The same file, `wren-watch.apk`, works with Wren and with Wren Code. It is called **Wren** on the watch.
+The watch app is `wren-watch.apk`, beside `wren.apk` on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases/latest). Download it signed in to GitHub, as this repository is private. It isn't on Google Play, so the watch takes it over Wi-Fi debugging, which you turn on once.
 
-Download [`wren-watch.apk`](https://github.com/ghorbelhamdi/buddy-android/releases/latest/download/buddy-watch.apk) to the computer. It isn't on Google Play. Then, in the watch's **Settings → System → About** (on some watches **Settings → About**), tap **Build number** seven times, and in **Settings → Developer options**, turn on **ADB debugging**. On a Galaxy Watch, tap **Software version** five times instead, in **Settings → About watch → Software information**.
+### 1. Prepare the watch
 
-**Watches with Wi-Fi debugging.** The watch and the computer must be on the same Wi-Fi: join it in the watch's own settings first. While a watch is connected to its phone, it may turn its Wi-Fi off. If its Developer options have **Turn off automatic Wi-Fi**, turn that on.
+1. Join the watch to the same Wi-Fi as the computer or phone you install from: **Settings → Connections → Wi-Fi**.
+2. **Settings → About watch → Software information**: tap **Software version** five times. A message says that developer mode is on.
+3. **Settings → Developer options**: turn on **ADB debugging**, then **Wireless debugging**, and allow it on this Wi-Fi.
+4. If there is **Turn off automatic Wi-Fi**, turn that on too. Otherwise the watch may leave the Wi-Fi while your phone is near.
 
-1. On the watch, in Developer options, turn on **Wireless debugging**, allow it on this Wi-Fi, and tap **Pair new device**. It shows a code, an address and a port.
-2. On the computer, run `adb pair` with that address and port, and type the code. Then go back to the Wireless debugging page on the watch: the port it shows there is a different one, for the other two commands.
+(On other watches it's **Settings → System → About**, and **Build number** seven times.)
+
+### 2. Install from a computer
+
+In **Wireless debugging** on the watch, tap **Pair new device**. It shows a code, an address and a port. On the computer, in the folder with the file:
 
 ```
 adb pair ADDRESS:PAIRING_PORT
@@ -37,35 +45,36 @@ adb connect ADDRESS:PORT
 adb -s ADDRESS:PORT install wren-watch.apk
 ```
 
-If the watch has **Debug over Wi-Fi** instead, there is no code: turn it on, start with `adb connect`, and allow the computer on the watch when it asks.
+The first command asks for the code. For the other two, go back one page on the watch: the port on the Wireless debugging page is a different one.
 
-<a id="without-a-computer"></a>**Without a computer.** The phone can do the same, in [Termux](https://f-droid.org/packages/com.termux/), when it is on the watch's Wi-Fi. This way is untested. Get adb and the file there, then run the commands above:
+<a id="without-a-computer"></a>
+### Or without a computer
+
+The phone can run the same commands, on the same Wi-Fi as the watch. This should work but hasn't been tried with Wren.
+
+1. Install [Termux](https://f-droid.org/packages/com.termux/) from F-Droid, and download `wren-watch.apk` in the phone's browser.
+2. In Termux, get adb and let Termux see your downloads:
 
 ```
 pkg install android-tools
-curl -LO https://github.com/ghorbelhamdi/buddy-android/releases/latest/download/buddy-watch.apk
+termux-setup-storage
+cd ~/storage/downloads
 ```
 
-**Old watches, over Bluetooth.** This needs a computer, and goes through the phone and its Wear OS app. Wear OS 3 and newer don't have it.
+3. Run the three `adb` commands above there.
 
-1. On the watch, in Developer options, also turn on **Debug over Bluetooth**.
-2. On the phone, turn on **USB debugging** and connect it to the computer with a cable. In the Wear OS app's settings, turn on **Debugging over Bluetooth**.
-3. On the computer, run this. Allow the computer on the watch when it asks:
+There are also file managers for the watch on Google Play that install an APK sent from the phone's browser. Those are other people's apps, some of them paid, and weren't tried either.
 
-```
-adb forward tcp:4444 localabstract:/adb-hub
-adb connect 127.0.0.1:4444
-adb -s 127.0.0.1:4444 install wren-watch.apk
-```
+### 3. Tidy up
 
-Turn ADB debugging off again.
+Turn **Wireless debugging** and **ADB debugging** off again.
 
-**To update it,** install the newer file the same way, with `install -r` in place of `install`. The connection and your settings stay. It can't look for updates itself.
+**To update it,** first look at how your Wren is signed. With [a signing key of the repository's own](../README.md#signing), install the newer file over it with `install -r`: the connection and settings stay. Without one, remove Wren from the watch, install the new file and connect it again. It can't look for updates itself.
 
 ## Connect it
 
-1. **On the phone,** open Wren or Wren Code → **Settings → Tools and connections → Other devices** and tap **Add a watch**. Android may ask for *Nearby devices* and to turn on Bluetooth. You have three minutes, and leaving this page ends the try.
-2. **On the watch,** open Wren and tap the phone button. Newer watches then ask for *Nearby devices*. If the watch knows several phones, pick yours.
+1. **On the phone,** open Wren → **Settings → Tools and connections → Other devices** and tap **Add a watch**. Android may ask for *Nearby devices*. You have three minutes, and leaving this page ends the try.
+2. **On the watch,** open Wren and tap the phone button. Allow *Nearby devices*. If the watch knows several phones, pick yours.
 3. **Compare the code.** Each shows six digits, and they must be the same. If they differ, tap **Deny** on the phone.
 4. **If they are the same,** tap **Approve** on the phone and the check mark (*Same code*) on the watch.
 
@@ -85,13 +94,14 @@ A question that comes while the app is closed shows when you open it. When a tas
 
 If your watch lets you choose its assistant app, you can pick Wren: it then listens at once, and what it heard waits for your tap.
 
+Hands-free chat and “Hey Wren” are the phone's: the watch listens only after a tap.
+
 ## What stays on the phone
 
 - **Money.** For a question about paying, buying or ordering, and for a step in a bank or payment app that needs your OK, the watch says only *Finish on your phone*, not what it is about. Wren goes by the app's name and by a list of words in English, German, French, Spanish, Portuguese and Italian: a question it doesn't recognize, say in another language, shows on the watch like any other.
 - **Incognito chats.** They never show on the watch, nor does it say that one is asking something.
 - **Signing in, and steps for your own hand.** You sign in to agents on the phone. When an agent needs you to do something on its screen, the watch says *Finish on your phone*.
 - **Long approvals.** A step whose text is longer than 1,500 characters can be denied on the watch, but only approved on the phone.
-- **Steps in other apps, in Wren Code.** With Wren MCP, a step on the phone's screen that needs your OK is approved on the phone.
 - **Giving agents more.** When you make a chat ask less, turn on Linux tools or background mode for it, or switch on a schedule or a notification rule, the phone asks you first. Making it ask more, or switching these off, works at once.
 - **Files and pictures.** Chats are text only on the watch.
 
@@ -100,11 +110,11 @@ If your watch lets you choose its assistant app, you can pick Wren: it then list
 Both are off at first, under the watch's name in **Other devices** on the phone.
 
 - **Approve while the phone is locked.** With the phone locked you can still read, write, stop, deny and answer questions from the watch, but approving needs the phone unlocked. With this on, a yes on this watch also counts while the phone is locked, for steps that need no screen.
-- **Show the phone's screen.** While an agent works, the phone button in its chat, or **Controls → Screen**, shows what it sees, one picture after the other, to look at only. Never while a money app or Wren itself is in front, nor while a question waits that only the phone shows: the watch then says that there's no picture, and goes on when there is one again. Wren Code doesn't have this switch.
+- **Show the phone's screen.** While an agent works, the phone button in its chat, or **Controls → Screen**, shows what it sees, one picture after the other, to look at only. Never while a money app or Wren itself is in front, nor while a question waits that only the phone shows: the watch then says that there's no picture, and goes on when there is one again.
 
 ## Privacy
 
-- **What you say** goes from the watch to your phone over Bluetooth, only while the watch shows that it listens. On the phone it is turned into words by the voice engine you chose in **Settings → Voice**, as when you talk to the phone: Claude's and ChatGPT's dictation send the sound to that service, the phone's own recognizer is often Google's, and Parakeet, which Wren Code doesn't have, keeps it on the phone. For a language that Claude's dictation or Parakeet doesn't know, Wren uses the phone's recognizer.
+- **What you say** goes from the watch to your phone over Bluetooth, only while the watch shows that it listens. On the phone it is turned into words by the voice engine you chose in **Settings → Voice**, as when you talk to the phone: Claude's and ChatGPT's dictation send the sound to that service, the phone's own recognizer is often Google's, and Parakeet keeps it on the phone. For a language that Claude's dictation or Parakeet doesn't know, Wren uses the phone's recognizer.
 - **No internet from the watch.** The app has no internet permission: Bluetooth to your phone is its only connection.
 - **Its own key.** Each watch gets a key when you add it. The key is never sent, everything between the two is encrypted with it on top of Bluetooth, and both sides store it encrypted, outside backups.
 - **On the watch** the app keeps the key, your phone's name and address, and its own settings. It saves none of your chats.
@@ -113,13 +123,13 @@ Both are off at first, under the watch's name in **Other devices** on the phone.
 
 What you type goes through the watch's own keyboard, and **Read aloud** (off at first, in the app's settings on the watch) uses the watch's own voice. Those aren't part of Wren.
 
-The privacy policies: [Wren](PRIVACY.md), [Wren Code](PRIVACY-CODE.md).
+More in [the privacy page](PRIVACY.md).
 
 ## Battery
 
 **On the watch,** the app is connected only while it's open and for up to a minute after. Otherwise nothing of it runs. Close the phone's screen there when you've seen enough: the pictures keep coming while the agent works, and the watch's display stays on for a minute after your last touch.
 
-**On the phone,** let Wren run without battery limits: if the Other devices page shows **Battery optimization**, tap **Fix**. Otherwise Android may stop Wren while the phone sleeps, and the watch can't reach it. The phone stays awake while a task you started on the watch goes on. In Wren Code, a notification stays while a watch is added.
+**On the phone,** let Wren run without battery limits: if the Other devices page shows **Battery optimization**, tap **Fix**. Otherwise Android may stop Wren while the phone sleeps, and the watch can't reach it. The phone stays awake while a task you started on the watch goes on.
 
 ## When it doesn't connect
 
@@ -127,7 +137,7 @@ The privacy policies: [Wren](PRIVACY.md), [Wren Code](PRIVACY-CODE.md).
 |---|---|
 | Phone out of reach | Bring the phone closer, check that its Bluetooth is on and that Wren may use *Nearby devices* (Android 12 and newer), unlock it and open Wren there once. If it keeps happening, see [Battery](#battery). The small button opens the app's settings, where you can forget that phone |
 | Your phone isn't ready | Tap **Add a watch** on the phone first, and stay on that page |
-| Wren didn't answer | Wren or Wren Code must be on the phone, 3.1.0 or newer. Tap **Add a watch** on the phone, then try again on the watch. If you have several phones, check that you picked the right one |
+| Wren didn't answer | Wren 0.4.0 or newer must be on the phone. Tap **Add a watch** on the phone, then try again on the watch. If you have several phones, check that you picked the right one |
 | No phone found | Pair the watch with the phone over Bluetooth first |
 | Your phone doesn't know this watch | It was removed on the phone, or its key no longer fits. Connect it again |
 | Bluetooth is off, Bluetooth isn't allowed | Turn it on or allow it, with the button below or in the watch's own settings |
@@ -136,4 +146,4 @@ The privacy policies: [Wren](PRIVACY.md), [Wren Code](PRIVACY-CODE.md).
 
 **It connects, but doesn't understand you?** The watch says why. If the phone's voice engine can't hear the watch, pick another one in Wren on the phone, under **Settings → Voice**: the phone's own recognizer can do it only from Android 13 on, and not on every phone.
 
-**No Add a watch on the phone?** Update Wren there. Something else, or a watch that isn't named here? Open an [issue](https://github.com/ghorbelhamdi/buddy-android/issues) with your watch's name, its Wear OS or Android version, and what worked. Good news helps too.
+**No Add a watch on the phone?** Update Wren there. Something else, or a watch that isn't named here? Open an [issue](https://github.com/NithishRamamourthy/wren-android/issues) with your watch's name, its Wear OS or Android version, and what worked.

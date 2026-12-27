@@ -122,7 +122,7 @@ The app has three tabs: **Chats**, **Sessions** and **Settings**.
 
 **Computers agents can work on:** in the same place, **Add a computer** gives agents a `run_on_computer` tool for your own computer over SSH. Give it a name, its address (its Tailscale name works) and your user there, then add the key line Wren shows to that computer's `~/.ssh/authorized_keys` (on Windows, turn on OpenSSH Server first). **Check and add** tries it. Every command shows on a card first. The key is kept out of Wren's Linux: each command gets it through a pipe, for one login only.
 
-**Your watch:** in the same place, **Add a watch** connects Wren's app for Wear OS watches with this phone over Bluetooth, to talk to Wren, follow and stop a chat and answer its questions from the wrist: [how to install and connect it](WATCH.md). Its file is `wren-watch.apk`, in each release on GitHub. It was tried on one old watch, so reports from newer ones are welcome.
+**Your watch:** in the same place, **Add a watch** connects Wren's app for Wear OS watches with this phone over Bluetooth, to talk to Wren, follow and stop a chat and answer its questions from the wrist: [how to install and connect it](WATCH.md). Its file is `wren-watch.apk`, in each release on GitHub. It has not been tried on a real Galaxy Watch yet.
 
 ### Phone tools in your own sessions
 

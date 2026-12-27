@@ -262,7 +262,8 @@ final class WakeWord {
             n.locked = app.getSystemService(KeyguardManager.class).isKeyguardLocked();
             n.saver = power.isPowerSaveMode();
             n.call = audio.getMode() != AudioManager.MODE_NORMAL;
-            n.busy = Voice.listening() || Voice.isSpeaking() || LiveTalk.on() || MicServer.recording();
+            // (remote: the user talks to their watch, and those words aren't for the phone)
+            n.busy = Voice.listening() || Voice.remote || Voice.isSpeaking() || LiveTalk.on() || MicServer.recording();
             n.other = othersRecord(audio, h);
             n.alsoLocked = Prefs.wakeLocked(app);
             n.unlockedOnly = Prefs.assistUnlockedOnly(app);
