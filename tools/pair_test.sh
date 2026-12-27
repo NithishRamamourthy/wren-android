@@ -34,15 +34,21 @@ p adb install -g "$phone_apk" || exit 1
 w adb install -g "$debug_apk" || exit 1
 for d in p w; do $d adb logcat -c; $d adb logcat -b crash -c; $d adb shell svc power stayon true; $d adb shell settings put global animator_duration_scale 0; $d adb shell svc bluetooth enable; done
 sleep 5
-at=$(p adb shell settings get secure bluetooth_address | tr -d '\r')
-echo "The phone's Bluetooth: $at, the watch's: $(w adb shell settings get secure bluetooth_address)"
+address() { # of the phone or the watch
+  { "$1" adb shell settings get secure bluetooth_address; "$1" adb shell cat /data/misc/bluedroid/bt_config.conf /data/misc/bluetooth/bt_config.conf 2>/dev/null; } \
+    | tr -d '\r' | grep -oiE '([0-9a-f]{2}:){5}[0-9a-f]{2}' | head -1 | tr a-f A-F
+}
+at=$(address p)
+echo "The phone's Bluetooth: $at, the watch's: $(address w)"
 
 echo "Bluetooth pairing, by the two systems"
 p adb shell am start -a android.settings.BLUETOOTH_SETTINGS >/dev/null; sleep 3 # (visible while that page is open)
 w adb shell am start -W -n $pkg.watch/$pkg.WearBond --es phone "$at" | grep -E "Error|Exception"
 sleep 6; shots p1-bonding
 for _ in 1 2 3; do
-  p ui tap "=Pair" 5; w ui tap "=Pair" 3 || w ui tap "=OK" 1
+  echo "  phone: $(p ui texts | cut -c1-300)"; echo "  watch: $(w ui texts | cut -c1-300)"
+  w ui tap "=Pair" 3 || w ui tap "=OK" 1 || w ui tap "=Yes" 1 || w ui tap "Confirm" 1; p ui tap "=Pair" 8
+  sleep 3
   w adb shell dumpsys bluetooth_manager | grep -A6 -i "bonded devices" | grep -q "[0-9A-F][0-9A-F]:" && break
 done
 sleep 3
