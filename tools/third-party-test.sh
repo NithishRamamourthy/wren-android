@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # How the licences sheet reads third_party/README.md (ThirdParty), on a computer: its table and the text around it.
 #   tools/third-party-test.sh     needs a JDK (javac and java, 8 or newer)
 set -eu

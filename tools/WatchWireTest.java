@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import java.io.ByteArrayOutputStream;
@@ -741,7 +742,7 @@ public final class WatchWireTest {
 
     /** Which of the two apps on a phone a watch tries, and when the other one gets its turn. */
     private static void services() {
-        String full = "a2a88b5f-61d5-4495-8caf-5b6028c7c869", code = "668019e1-f4b3-47c0-8c1e-045b3073625e";
+        String full = "a2851d6b-b56a-43b1-8dfa-753f330857b8", code = "79ab916b-e66a-4eb8-9e10-d17f72fdb6c5";
         check("the full Wren's service", WatchWire.SERVICE, full); // (another number, and no watch finds its phone again)
         check("Wren Code's service", WatchWire.SERVICE_CODE, code);
         String both = "[" + full + ", " + code + "]", turned = "[" + code + ", " + full + "]";

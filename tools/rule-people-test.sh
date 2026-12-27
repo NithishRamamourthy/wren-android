@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Whom a notification rule knows (RulePeople): conversations with the same name stay apart, one from before Wren kept
 # ids goes on as it was, and nobody else gets its chat.
 #   tools/rule-people-test.sh     needs a JDK (javac and java, 8 or newer)

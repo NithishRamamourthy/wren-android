@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- The texts of the watch app, in Simplified Chinese. Source and translator notes: watch-app/src/main/res/values/strings_watch.xml. -->
 <resources>
     <string name="wear_tap_talk">点按说话</string>

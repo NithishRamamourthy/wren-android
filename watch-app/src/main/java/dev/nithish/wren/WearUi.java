@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -23,10 +24,10 @@ import android.widget.TextView;
 
 /** The watch app's look: its colours, its sizes, and the small parts all screens are made of. For the main thread. */
 final class WearUi {
-    static final int BLACK = 0xFF000000, CARD = 0xFF1D1B19, BUTTON = 0xFF2A2724, MINE = 0xFF4A3A2E;
-    static final int TEXT = 0xFFF3EFE8, TEXT2 = 0xFFC9C3B9, MUTED = 0xFFA39D93, DARK = 0xFF1A1714, LIGHT = 0xFFFFF8F1;
-    static final int ORANGE = 0xFFE07850, RED = 0xFFF0A090, OK = 0xFF5CC08A;
-    static final int SWITCH_ON = 0xFFD0683F, SWITCH_OFF = 0xFF4A443D;
+    static final int BLACK = 0xFF000000, CARD = 0xFF1D1D1C, BUTTON = 0xFF2A2A29, MINE = 0xFF37336B;
+    static final int TEXT = 0xFFF3EFE8, TEXT2 = 0xFFC9C3B9, MUTED = 0xFFA39D93, DARK = 0xFF1A1714, LIGHT = 0xFFFFFFFF;
+    static final int ACCENT = 0xFF8F88FF, RED = 0xFFF0A090, OK = 0xFF5CC08A;
+    static final int SWITCH_ON = 0xFF6C63FF, SWITCH_OFF = 0xFF4A443D;
 
     /** The design is drawn for a round screen this wide; everything grows and shrinks with the screen's real width. */
     static final float DESIGN = 456;

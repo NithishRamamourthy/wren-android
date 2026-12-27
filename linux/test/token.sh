@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The run's token: it comes to wren-run on its input, reaches the agent and Wren's server, and is on no command line on
 # the way. The agents and curl are stand-ins; every other program is the real one, behind one that writes down how it was
 # called.

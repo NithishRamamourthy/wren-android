@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The setup command for agents in other terminals (SetupActivity.keepInBashrc), run on a .bashrc of its own: run again
 # it replaces Wren's line, and everything else in the file stays. Needs a JDK (javac and java, 8 or newer).
 #   tools/bashrc-test.sh

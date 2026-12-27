@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Activity;
@@ -417,7 +418,7 @@ abstract class WearScreen extends Activity implements DisplayManager.DisplayList
     /** The one button that stays at the bottom while the list scrolls. */
     void bottomButton(int icon, int label, Runnable tap) {
         fade(150);
-        View b = WearUi.round(this, icon, 48, WearUi.DARK, 96, WearUi.ORANGE, label, tap);
+        View b = WearUi.round(this, icon, 48, WearUi.DARK, 96, WearUi.ACCENT, label, tap);
         b.setOnTouchListener(new Drag());
         bar(page, 14, 0, b);
     }

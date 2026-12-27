@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** What comes in from outside: files another app shares, text pasted in the Terminal, a typed npm registry. */

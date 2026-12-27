@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** The bubble's menu on a screen: every set of actions, wherever the bubble is (tools/menu-place-test.sh). */

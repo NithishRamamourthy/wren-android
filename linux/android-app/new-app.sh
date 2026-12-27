@@ -1,5 +1,5 @@
 #!/bin/bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Start a new app: a complete project that builds as it is, to change from there.
 #   new-app.sh <project-dir> "<App name>"
 # Makes <project-dir> with AndroidManifest.xml, app.properties and java/com/wrenapps/<name>/MainActivity.java

@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -71,7 +72,7 @@ public class WearChat extends WearScreen {
         sends = false;
         if (drawn == null) {
             WearState.Chat x = link.state == null ? null : link.state.chat(chat);
-            rim(page).arc(x == null ? WearUi.ORANGE : x.color, -60, 120).turning(true);
+            rim(page).arc(x == null ? WearUi.ACCENT : x.color, -60, 120).turning(true);
             LinearLayout l = middle(page, 46, 62, 10);
             title(l, x == null ? "" : x.title);
         } else if (working()) {
@@ -226,14 +227,14 @@ public class WearChat extends WearScreen {
             last = t;
         }
         if (drawn.agent.isEmpty()) { // (the chat is gone, as that message says: nothing can be done with it)
-            l.addView(new WearRow(this, getText(R.string.wear_chats)).icon(R.drawable.ms_chat_bubble, WearUi.ORANGE).to(() -> {
+            l.addView(new WearRow(this, getText(R.string.wear_chats)).icon(R.drawable.ms_chat_bubble, WearUi.ACCENT).to(() -> {
                 startActivity(new Intent(this, WearChats.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
                 finish();
             }));
             return;
         }
         if (drawn.running) {
-            l.addView(new WearRow(this, getText(R.string.wear_working)).sub(drawn.status, WearUi.ORANGE).tile(WearUi.letters(drawn.agent), drawn.color)
+            l.addView(new WearRow(this, getText(R.string.wear_working)).sub(drawn.status, WearUi.ACCENT).tile(WearUi.letters(drawn.agent), drawn.color)
                     .more().to(() -> read(false)));
         } else if (sends) {
             l.addView(new WearRow(this, getText(R.string.wear_sending)).ink(WearUi.MUTED));
@@ -241,22 +242,22 @@ public class WearChat extends WearScreen {
             l.addView(new WearRow(this, getText(R.string.wear_not_connected)).ink(WearUi.MUTED));
         } else {
             // (a Yes that is sent as a message doesn't answer the question that waits)
-            if (asked()) l.addView(new WearRow(this, getText(R.string.wear_waits)).fill(WearUi.ORANGE, WearUi.DARK).to(() ->
+            if (asked()) l.addView(new WearRow(this, getText(R.string.wear_waits)).fill(WearUi.ACCENT, WearUi.DARK).to(() ->
                     startActivity(new Intent(this, WearCard.class))));
             else for (int words : new int[]{R.string.wear_yes, R.string.wear_go_on}) {
-                l.addView(new WearRow(this, getText(words)).icon(words == R.string.wear_yes ? R.drawable.ms_check : R.drawable.ms_redo, WearUi.ORANGE)
+                l.addView(new WearRow(this, getText(words)).icon(words == R.string.wear_yes ? R.drawable.ms_check : R.drawable.ms_redo, WearUi.ACCENT)
                         .to(() -> say(words)));
             }
         }
         if (WearType.possible(this)) {
-            l.addView(new WearRow(this, getText(R.string.wear_type)).icon(R.drawable.wear_keyboard, WearUi.ORANGE)
+            l.addView(new WearRow(this, getText(R.string.wear_type)).icon(R.drawable.wear_keyboard, WearUi.ACCENT)
                     .to(() -> WearType.open(this, WearTalk.say(this, chat, null).putExtra(WearTalk.BACK, true))));
         }
         if (drawn.team != null) {
-            l.addView(new WearRow(this, getText(R.string.wear_team)).icon(R.drawable.ms_forum, WearUi.ORANGE).to(() -> WearList.open(this, WearList.TEAM, chat)));
+            l.addView(new WearRow(this, getText(R.string.wear_team)).icon(R.drawable.ms_forum, WearUi.ACCENT).to(() -> WearList.open(this, WearList.TEAM, chat)));
         }
         if (!getIntent().getBooleanExtra(MEMBER, false)) {
-            l.addView(new WearRow(this, getText(R.string.wear_more)).icon(R.drawable.ms_more_vert, WearUi.ORANGE)
+            l.addView(new WearRow(this, getText(R.string.wear_more)).icon(R.drawable.ms_more_vert, WearUi.ACCENT)
                     .to(() -> WearList.open(this, WearList.OPTIONS, chat)));
         }
         if (out) bottomButton(R.drawable.wear_again, R.string.wear_try_again, link::again);

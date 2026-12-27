@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The command that sets up `ssh wren` in Termux (SshCommand), run in an empty home with a stand-in ssh and curl.
 #   tools/ssh-command-test.sh     needs a JDK (javac and java, 8 or newer) and ssh-keygen
 set -eu

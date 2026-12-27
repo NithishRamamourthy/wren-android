@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
+<!-- Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- What the full Wren (github and fdroid) adds to app/src/main/AndroidManifest.xml, the manifest Wren Code also
      uses. Entries are only ever added (tools/manifest.py on the phone, Gradle's merger in CI), so an entry forgotten
      here goes missing from the full Wren, where the checks see it, and never reaches Wren Code.

@@ -1,3 +1,4 @@
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 """Checks Wren's on-phone speech to text (native/stt.c with sherpa-onnx and Parakeet) on recordings, the way Wren
 feeds it: accuracy (word errors against reference texts), speed and peak memory. Run it in Termux after a sherpa-onnx
 or model update. No recordings are in the repo: use your own 16 kHz mono 16-bit WAV files.

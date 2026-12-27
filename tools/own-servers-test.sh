@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Model servers of the user's own: which hosts count as theirs (Providers.localHost: plain http and no key there), and
 # the context size read from their model lists (Relay.parseModels), and which services' addresses the add sheet folds
 # away (ServiceEditor.known). And the user's own MCP servers that run as a command, with what they need of Android made

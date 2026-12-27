@@ -1,5 +1,5 @@
 #!/bin/sh
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # GitHub Copilot CLI in Wren's Linux: Settings > Copilot links this as ~/.local/bin/copilot.
 # npm's copilot starts a single-file executable that fails under proot ("Node-API symbol ... has not been loaded");
 # the package it unpacks into Copilot's cache is plain JavaScript and runs on Alpine's Node. The newest unpacked

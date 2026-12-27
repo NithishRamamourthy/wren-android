@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Where the key of Wren's own adb lies, and its move out of the agents' reach (AdbKey): its shell lines, run by sh with
 # a stand-in adb that knows one trusted key.
 #   tools/adbkey-test.sh     needs a JDK (javac and java, 8 or newer)

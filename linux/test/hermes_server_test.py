@@ -1,3 +1,4 @@
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 """wren-hermes.py: its server's parts, with stand-ins for Hermes and for Wren (no Hermes needed). And wren-hermes: an
 update never ends a message that began just before it, and a start waits for another's repair no longer than it takes."""
 import http.client

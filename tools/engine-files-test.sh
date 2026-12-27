@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # What Wren takes from llama.cpp's archive (EngineFiles): the checked bytes, llama-server and its libraries only, and
 # each without its debug symbols, still loaded and run by this computer.
 #   tools/engine-files-test.sh     needs a JDK (javac and java, 8 or newer) and a C compiler (cc or clang), on 64-bit Linux

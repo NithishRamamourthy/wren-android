@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Which button labels ask first, which of them only send, and what a rule's countdown may approve (Guard), and the same
 # for a web page's buttons and Enter in its fields (WebRisk), on a computer.
 #   tools/button-words-test.sh     needs a JDK (javac and java, 8 or newer) and android.jar (SDK_JAR, see build-steps.sh)

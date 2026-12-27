@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
+<!-- Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- The texts of the screen layer (app/src/screen), from app/src/full/res/values-cs/strings_full.xml. -->
 <resources>
     <string name="menu_resume">Pokračovat</string>

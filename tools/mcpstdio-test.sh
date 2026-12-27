@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The user's own MCP servers that run as a command (McpStdio), against a made-up server on a computer: several agents
 # with the same request numbers, cancelling, noise, a line cut in the middle or far too long, a server that dies,
 # never answers or asks something itself; the line that starts it; and how a command line is split.

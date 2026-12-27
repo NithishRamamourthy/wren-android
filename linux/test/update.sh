@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # linux/wren-update on a stand-in npm package (named @openai/codex, from a file: nothing is downloaded) whose install
 # script hard-links one of its files, as OpenCode's does. Under proot (Wren's Linux) that link is a symlink to an
 # absolute path (as here where Android allows no hard link), which led back into the folder it was installed in once

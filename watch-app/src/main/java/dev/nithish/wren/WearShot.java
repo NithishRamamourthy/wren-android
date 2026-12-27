@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -97,7 +98,7 @@ public class WearShot extends WearScreen {
     }
 
     private int color() {
-        return listed() != null ? listed().color : opened() != null ? opened().color : WearUi.ORANGE;
+        return listed() != null ? listed().color : opened() != null ? opened().color : WearUi.ACCENT;
     }
 
     @Override
@@ -107,7 +108,7 @@ public class WearShot extends WearScreen {
         view = null;
         if (!error.isEmpty()) {
             WearTrouble.page(this, page, R.drawable.wear_face_sad, error, null,
-                    WearUi.round(this, R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_try_again, () -> {
+                    WearUi.round(this, R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_try_again, () -> {
                         error = "";
                         remake();
                     }));

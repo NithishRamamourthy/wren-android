@@ -1,4 +1,4 @@
-<!-- Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
+<!-- Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <resources>
     <string name="onboarding_skip_title">Přeskočit průvodce nastavením?</string>
     <string name="onboarding_skip_text">Průvodce můžete kdykoli dokončit v nastavení. Do té doby nebudete moct používat chaty.</string>

@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -24,7 +25,7 @@ import org.json.JSONObject;
 /**
  * A phone inside the watch app, to try it without one: it speaks the real protocol over two pipes, has a few made-up chats,
  * hears the same words in whatever is said, and works for some seconds on every message. Only in a build for testing
- * (WREN_DEBUG=1); tools/guard.py refuses it in a release.
+ * (./gradlew :watch:assembleDebug); tools/check_apk.py refuses it in a release.
  */
 final class WearStub implements WearLink.Demo {
     private static final String CLAUDE = "#E89A7C", CODEX = "#9DB3FF", ANTI = "#BFA9FF", OPEN = "#7FD6A7";

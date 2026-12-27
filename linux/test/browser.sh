@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The weekly update of the background browser's Chromium (linux/wren-browser update), with a stand-in for apk that
 # keeps its installed version, what it could download and what it did in a folder of this test. Nothing goes in place
 # before the app says go, a failed or incomplete download changes nothing, and the version is read from apk's own list.

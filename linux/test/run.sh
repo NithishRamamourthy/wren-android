@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The helper's translation of each agent's output, tested on real recorded runs: every fixtures/<agent>/<case>_<cli
 # version>.jsonl goes through wren-run's stream_<agent>, and its events must match <case>_<cli version>.expected.jsonl
 # (compared as sorted JSON). When an agent update changes its output, add the new version's recording next to the old

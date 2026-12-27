@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.bluetooth.BluetoothAdapter;
@@ -122,7 +123,7 @@ public class WearPair extends WearScreen {
     void make() {
         float bottom = WearUi.low(26, 13);
         View cancel = WearUi.round(this, R.drawable.ms_close, 40, WearUi.TEXT, 84, WearUi.BUTTON, R.string.wear_cancel, this::finish);
-        View again = WearUi.round(this, R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_try_again, this::begin);
+        View again = WearUi.round(this, R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_try_again, this::begin);
         if (choice != null && choice.size() > 1) {
             LinearLayout l = list(30, 90, 42, 10);
             head(l, getText(R.string.wear_which_phone));
@@ -133,20 +134,20 @@ public class WearPair extends WearScreen {
                 } catch (SecurityException e) {
                     // (the address says it as well)
                 }
-                l.addView(new WearRow(this, name == null ? d.getAddress() : name).icon(R.drawable.ms_smartphone, WearUi.ORANGE).to(() -> pair(d)));
+                l.addView(new WearRow(this, name == null ? d.getAddress() : name).icon(R.drawable.ms_smartphone, WearUi.ACCENT).to(() -> pair(d)));
             }
         } else if (link.code != null) {
             code(bottom, cancel);
         } else if (refused) {
             WearTrouble.page(this, page, R.drawable.wear_face_sad, getText(R.string.wear_bluetooth_no), null, cancel,
-                    WearUi.round(this, R.drawable.ms_check, 50, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_allow, this::begin));
+                    WearUi.round(this, R.drawable.ms_check, 50, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_allow, this::begin));
         } else if (choice != null) {
             WearTrouble.page(this, page, R.drawable.wear_face_sad, getText(off ? R.string.wear_bluetooth_off : R.string.wear_no_phone),
                     off ? null : getText(R.string.wear_no_phone_sub), cancel, !off ? again
-                            : WearUi.round(this, R.drawable.ms_check, 50, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_turn_on,
+                            : WearUi.round(this, R.drawable.ms_check, 50, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_turn_on,
                                     () -> WearTrouble.bluetooth(this)));
         } else if (link.at == WearLink.At.CALLING || !tried) {
-            rim(page).arc(WearUi.ORANGE, -60, 120).turning(true);
+            rim(page).arc(WearUi.ACCENT, -60, 120).turning(true);
             LinearLayout l = middle(page, 58, 40, 12);
             l.addView(WearUi.face(this, R.drawable.wear_face, 124));
             l.addView(WearUi.line(this, getText(R.string.wear_connecting), 34, WearUi.TEXT, 700));
@@ -157,7 +158,7 @@ public class WearPair extends WearScreen {
     }
 
     private void code(float bottom, View cancel) {
-        rim(page).arc(WearUi.ORANGE, -60, 120).turning(true);
+        rim(page).arc(WearUi.ACCENT, -60, 120).turning(true);
         LinearLayout l = middle(page, 60, 44, 14);
         View face = WearUi.face(this, R.drawable.wear_face, WearUi.low(104, 88));
         l.addView(face);
@@ -166,7 +167,7 @@ public class WearPair extends WearScreen {
         l.addView(WearUi.line(this, getText(!same ? R.string.wear_same_ask : link.allowed ? R.string.wear_moment : R.string.wear_approve_on), 27,
                 WearUi.TEXT2, 400));
         bar(page, bottom, 28, cancel, same ? null
-                : WearUi.round(this, R.drawable.ms_check, 52, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_same, this::tapped));
+                : WearUi.round(this, R.drawable.ms_check, 52, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_same, this::tapped));
         fit(l, face, bottom + 108);
     }
 

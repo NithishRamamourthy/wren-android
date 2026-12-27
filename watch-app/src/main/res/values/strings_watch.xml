@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- The texts of the watch app, as short as they can be (wear_). What the phone says about watches is in
      app/src/main/res/values/strings.xml (watch_). -->
 <resources>

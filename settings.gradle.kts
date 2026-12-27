@@ -16,3 +16,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "wren"
 include(":app")
+// Wren on a watch
+include(":watch")
+project(":watch").projectDir = file("watch-app")

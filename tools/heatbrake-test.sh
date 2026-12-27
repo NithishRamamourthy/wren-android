@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # How a llama.cpp model slows down and pauses on a hot phone (HeatBrake), on a computer.
 #   tools/heatbrake-test.sh     needs a JDK (javac and java, 8 or newer)
 set -eu
