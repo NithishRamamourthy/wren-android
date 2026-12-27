@@ -153,7 +153,7 @@ jobs:
       - name: Hands-free chat and "Hey Wren"
         run: tools/smoke_voice.sh smoke
       - name: Move from the last release
-        if: always()
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -191,14 +191,16 @@ jobs:
           export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
           tools/emulator.sh watch 5554 "system-images;android-34;android-wear;x86_64" wearos_large_round 1536
       - name: Open every screen of the watch app
+        timeout-minutes: 12
         env:
           ANDROID_SERIAL: emulator-5554
         run: tools/smoke_watch.sh wren-watch.apk wren-watch-debug.apk smoke
       - name: Start a phone beside it
-        if: always()
+        if: ${{ !cancelled() }}
         run: tools/emulator.sh phone 5556 "system-images;android-34;google_apis;x86_64" pixel_6 3072
       - name: Add the watch to the phone
-        if: always()
+        timeout-minutes: 12
+        if: ${{ !cancelled() }}
         run: tools/pair_test.sh wren.apk wren-watch.apk wren-watch-debug.apk smoke
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
