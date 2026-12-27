@@ -58,6 +58,9 @@ adb push "$T/wren.xml" $data/shared_prefs/wren.xml >/dev/null
 echo '{"id":"smoke","title":"Smoke","backend":"claude","dev":false,"messages":[]}' > "$T/smoke.json"
 adb push "$T/smoke.json" $data/files/chats/smoke.json >/dev/null
 adb shell "chown -R $own:$own $data/no_backup $data/shared_prefs $data/files/chats; chmod -R 700 $data/no_backup; restorecon -R $data"
+# (the system starts Wren again some seconds after a stop, for its Quick Settings tile: maybe before the chat was there)
+[ -n "$(adb shell pidof $pkg)" ] && echo "     Wren had started by itself meanwhile"
+adb shell am force-stop $pkg
 
 echo "The helper itself, on Android"
 lib=$(adb shell pm path $pkg | head -1 | tr -d '\r' | sed 's/^package://; s#/base.apk$#/lib/arm64#')
@@ -95,6 +98,7 @@ sleep 1; shot 94-hands-free
 said=$(for _ in 1 2 3; do adb shell dumpsys notification --noredact | grep -o "Hands-free chat with [A-Za-z ]*" | head -1; sleep 1; done | sort -u)
 check "it starts, with its notification" "Hands-free chat with Claude Code" "$said"
 sleep 5; shot 95-hands-free-later
+[ -n "$said" ] || { adb shell dumpsys activity activities | grep -m3 -E "ResumedActivity|Hist"; adb logcat -d | grep -E "Start proc .*$pkg|Killing .*$pkg|Force stopping $pkg" | tail; }
 adb logcat -d | grep -iE "toast|Hands-free" | grep -i "$pkg\|hands" | tail -3
 adb shell input keyevent SLEEP
 talks() { adb shell dumpsys notification --noredact | sed -n '/Notification List/,/^  *$/p' | grep -c 'Hands-free chat with'; }
