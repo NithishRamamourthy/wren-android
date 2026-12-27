@@ -39,8 +39,10 @@ adb uninstall $pkg >/dev/null
 
 echo "The build for testing, with its sample phone"
 adb install -g "$debug" || exit 1
+echo "Animations: $(adb shell settings get global animator_duration_scale)"
+adb shell settings put global animator_duration_scale 0
 open WearPair
-code=$(ui find '^\d{3} ?\d{3}$' 30) && ok "adding a phone shows a code: $code" || bad "no code: $code"
+code=$(ui find '^\d{3}\D?\d{3}$' 30) && ok "adding a phone shows a code: $code" || bad "no code: $code"
 shot w03b-code
 tap "Same code"
 sleep 5; open WearHome

@@ -7,7 +7,9 @@ mkdir -p "$ANDROID_AVD_HOME"
 "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" emulator platform-tools "$image" </dev/null | tail -1
 echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n "$name" -k "$image" -d "$device"
 # (a runner has little room, least of all for two)
+sed -i '/^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/$name.avd/config.ini"
 echo "disk.dataPartition.size=2G" >> "$ANDROID_AVD_HOME/$name.avd/config.ini"
+df -h "$ANDROID_AVD_HOME" | tail -1
 nohup "$ANDROID_HOME/emulator/emulator" -avd "$name" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot \
   -gpu swiftshader_indirect -memory "$memory" -packet-streamer-endpoint default > "emulator-$name.log" 2>&1 &
 sleep 10; kill -0 $! || { cat "emulator-$name.log"; exit 1; }

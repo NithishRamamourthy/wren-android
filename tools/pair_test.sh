@@ -75,10 +75,10 @@ for _ in 1 2 3 4 5 6; do p ui see "=Add a watch" 1 >/dev/null && break; p adb sh
 p ui tap "=Add a watch" 5 || bad "no button to add a watch"
 sees "the phone waits for a watch" p "pick this phone"
 w adb shell am start -W -n $pkg.watch/$pkg.WearPair | grep -E "Error|Exception"
-code=$(w ui find '^\d{3} ?\d{3}$' 60) || bad "the watch shows no code: $code"
-shown=$(p ui find '\b\d{3} ?\d{3}\b' 30) || bad "the phone shows no code: $shown"
+code=$(w ui find '^\d{3}\D?\d{3}$' 60) || bad "the watch shows no code: $code"
+shown=$(p ui find '\b\d{3}\D?\d{3}\b' 30) || bad "the phone shows no code: $shown"
 shots p2-code
-if [ -n "$code" ] && [ "${code// /}" = "${shown// /}" ]; then ok "both show the same six digits"; else bad "the watch shows $code, the phone $shown"; fi
+if [ -n "$code" ] && [ "${code//[^0-9]/}" = "${shown//[^0-9]/}" ]; then ok "both show the same six digits"; else bad "the watch shows $code, the phone $shown"; fi
 [ $failed = 1 ] && finish
 p ui tap "Approve" 10; w ui tap "Same code" 10; sleep 4; shots p3-added
 sees "the phone has the watch" p "is added"
