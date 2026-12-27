@@ -28,7 +28,7 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0, a
 | Floating bubble, steps shown as they happen, Stop | In | With Wren's bird |
 | Approve, deny or change cards, enforced by the app | In | |
 | Ask before every tap | Added | From Wren 0.1: Settings → Safety and approvals |
-| Permissions for each app, safety reviewer, money apps on a hard limit | In | |
+| Permissions for each app, safety reviewer, money apps set to Ask first | In | |
 | Never types passwords, codes or card details | In | |
 | "Show me how": points at each step | In | |
 | Notification rules, replies with a countdown | In | |
