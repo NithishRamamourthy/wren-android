@@ -1,3 +1,4 @@
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 """wren-hermes.py: how a tool's start and end in Hermes's words become Wren's steps (no Hermes needed)."""
 import json
 import pathlib

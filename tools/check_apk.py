@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Checks a built Wren APK: check_apk.py <apk> [--no-engine]
+"""Checks a built Wren APK: check_apk.py <apk> [--no-engine], and the watch app's: check_apk.py --watch <apk>
 
 - the native programs Wren runs are in it, for arm64, laid out for phones with 16 KB memory pages, and stored so that
   Android extracts them to disk (they are run as programs, which only works from disk);
 - the files Wren reads from its assets are there, licences included;
 - every component the manifests in app/src declare is a class in the source.
+
+The watch app: no internet nor any other permission that its manifest doesn't ask for, no native libraries, and not the
+made-up phone of the build for testing.
 """
 import os
 import re
@@ -22,14 +25,18 @@ ENGINE = ["libbuddyengine.so", "libc++_shared.so"]
 AARCH64 = 183
 
 
-def components():
+WATCH = "watch-app/src/main/AndroidManifest.xml"
+
+
+def components(folders=("app/src/main", "app/src/screen", "app/src/full", "app/src/watch"),
+               manifests=("app/src/main/AndroidManifest.xml", "app/src/full/AndroidManifest.xml")):
     """Each .Name the manifests declare, without a class of that name in the source."""
     java = set()
-    for top in ("main", "screen", "full"):
-        for d, _, files in os.walk(os.path.join(ROOT, "app/src", top, "java")):
+    for top in folders:
+        for d, _, files in os.walk(os.path.join(ROOT, top, "java")):
             java.update(f[:-5] for f in files if f.endswith(".java"))
     missing = []
-    for m in ("app/src/main/AndroidManifest.xml", "app/src/full/AndroidManifest.xml"):
+    for m in manifests:
         text = re.sub(r"<!--.*?-->", "", open(os.path.join(ROOT, m), encoding="utf-8").read(), flags=re.S)
         for tag in re.findall(r"<(?:application|activity|service|receiver|provider)\s[^>]*>", text):
             name = re.search(r'android:name="\.([\w$]+)"', tag)
@@ -38,7 +45,32 @@ def components():
     return missing
 
 
+def watch(path):
+    problems = ["no class for the component " + n for n in components(("watch-app/src/main", "app/src/watch"), (WATCH,))]
+    asked = set(re.findall(r'uses-permission\s+android:name="([\w.]+)"', open(os.path.join(ROOT, WATCH), encoding="utf-8").read()))
+    with zipfile.ZipFile(path) as apk:
+        names = apk.namelist()
+        problems += ["a native library: " + n for n in names if n.startswith("lib/")]
+        # the manifest is binary: its texts are in it as UTF-16 or as UTF-8
+        text = apk.read("AndroidManifest.xml")
+        there = set()
+        for raw in (text.decode("utf-16-le", "ignore"), text[1:].decode("utf-16-le", "ignore"), text.decode("latin-1")):
+            there.update(re.findall(r"android\.permission\.[A-Z_]+", raw))
+        problems += ["a permission it doesn't ask for: " + p for p in sorted(there - asked)]
+        problems += ["not asked for: " + p for p in sorted(asked - there)]
+        if any(b"Ldev/nithish/wren/WearStub;" in apk.read(n) for n in names if n.endswith(".dex")):
+            problems.append("the made-up phone of the build for testing is in it")
+    print("%s: %.1f MB, permissions: %s" % (path, os.path.getsize(path) / 1e6, ", ".join(sorted(p.split(".")[-1] for p in there))))
+    return problems
+
+
 def main(argv):
+    if argv[0] == "--watch":
+        problems = watch(argv[1])
+        for p in problems:
+            print("  PROBLEM " + p)
+        print("check_apk: " + ("FAIL" if problems else "PASS"))
+        return 1 if problems else 0
     problems = ["no class for the component " + n for n in components()]
     engine = "--no-engine" not in argv
     argv = [a for a in argv if a != "--no-engine"]

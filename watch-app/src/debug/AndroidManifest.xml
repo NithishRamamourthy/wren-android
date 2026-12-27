@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only in a build for testing. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Pairs the watch with a phone over Bluetooth, which on a real watch its own app does (tools/pair_test.sh) -->
+        <activity
+            android:name=".WearBond"
+            android:exported="true" />
+    </application>
+</manifest>

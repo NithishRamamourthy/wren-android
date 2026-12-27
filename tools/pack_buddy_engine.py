@@ -1,3 +1,4 @@
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 """Append an explicitly staged local Buddy Engine to an unsigned developer APK."""
 import argparse
 import hashlib

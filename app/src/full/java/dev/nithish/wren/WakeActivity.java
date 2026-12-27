@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Activity;
@@ -6,6 +6,7 @@ import android.app.KeyguardManager;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -63,7 +64,14 @@ public class WakeActivity extends Activity {
         TextView t = title(this, getString(R.string.schedule_screen_title), 20);
         t.setGravity(Gravity.CENTER);
         c.addView(t);
-        // the phone's own unlock (PIN, pattern, fingerprint): only the user gets past it
+        // the phone's own unlock (PIN, pattern, fingerprint): only the user gets past it. The button says so, and a tap
+        // anywhere else does the same
+        Button unlock = button(this, getString(R.string.wake_unlock), true);
+        unlock.setPaddingRelative(dp(this, 32), 0, dp(this, 32), 0);
+        unlock.setOnClickListener(v -> km.requestDismissKeyguard(this, gone));
+        LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(this, 52));
+        up.topMargin = dp(this, 24);
+        c.addView(unlock, up);
         c.setOnClickListener(v -> km.requestDismissKeyguard(this, gone));
         setContentView(c);
         c.postDelayed(this::finish, SHOW_MS);

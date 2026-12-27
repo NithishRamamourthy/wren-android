@@ -1,7 +1,7 @@
 # Third-party components
 
-Wren is built on **Buddy** 3.0.0 by Hamdi Ghorbel (https://github.com/ghorbelhamdi/buddy-android, commit
-`e064944143`, Apache-2.0, [licence](buddy/LICENSE)). Most of `app/`, `linux/`, `mcp-bridge/`, `native/` and `tools/` is
+Wren is built on **Buddy** 3.1.0 by Hamdi Ghorbel (https://github.com/ghorbelhamdi/buddy-android, commit
+`744c05f3`, Apache-2.0, [licence](buddy/LICENSE)). Most of `app/`, `linux/`, `mcp-bridge/`, `native/` and `tools/` is
 Buddy's code, changed: see [NOTICE](../NOTICE) for what was changed and how to see it. Buddy's name, logo and artwork
 aren't used for Wren.
 
@@ -15,13 +15,14 @@ uses (`talloc.c`, `talloc.h`, `lib/replace/replace.h`), unchanged from the tallo
 
 | File in the APK | Component | Version | Licence | Source |
 |---|---|---|---|---|
+| most of the app | Buddy, by Hamdi Ghorbel, changed for Wren | 3.1.0 | Apache-2.0 ([text](buddy/LICENSE)) | https://github.com/ghorbelhamdi/buddy-android |
 | `libproot.so`, `libproot-loader.so` | PRoot (Termux fork) | 5.1.107.102 | GPL-2.0 ([text](proot-LICENSE.txt)) | [`proot/`](proot), https://github.com/termux/proot (tag v5.1.107.102) |
 | `libtalloc.so` | talloc | 2.5.0 | LGPL-3.0-or-later ([text](talloc-LICENSE.txt)) | [`talloc/`](talloc), from https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz |
 | `libandroid-shmem.so` | libandroid-shmem | 0.7 | BSD-3-Clause ([text](libandroid-shmem-LICENSE.txt)) | [`libandroid-shmem/`](libandroid-shmem), https://github.com/termux/libandroid-shmem (tag v0.7) |
 | `libwrenstt.so` | Buddy's on-phone speech to text ([`native/stt.c`](../native/stt.c)), built with sherpa-onnx's C API header | 2.0.1 | Apache-2.0 ([text](sherpa-onnx-LICENSE.txt)) | [`sherpa-onnx/c-api.h`](sherpa-onnx), unchanged from https://github.com/k2-fsa/sherpa-onnx (tag v2.0.1) |
-| `libwrenwake.so` | Wren's keyword helper for “Hey Wren” ([`native/wake.c`](../native/wake.c)), built with sherpa-onnx's C API header | 2.0.1 | Apache-2.0 ([text](sherpa-onnx-LICENSE.txt)) | as above |
-| `libbuddyengine.so`, `assets/buddy-engine` | The Buddy Engine by Hamdi Ghorbel, which runs Qwen4 | the commit in [`tools/ENGINE_COMMIT`](../tools/ENGINE_COMMIT) | Apache-2.0 (its licences are in `assets/buddy-engine/licenses`) | https://github.com/ghorbelhamdi/buddy-engine |
-| `libc++_shared.so` | LLVM's C++ library, from the Android NDK | the NDK's | Apache-2.0 with LLVM exception | [text](../tools/engine-licenses/LICENSE-libcxx-LLVM.TXT) |
+| `libwrenwake.so` | Wren's keyword helper for “Hey Wren” ([`native/wake.c`](../native/wake.c)), built with sherpa-onnx's C API header | 2.0.1 | Apache-2.0 ([text](sherpa-onnx-LICENSE.txt)) | as above, https://github.com/k2-fsa/sherpa-onnx (tag v2.0.1) |
+| `libbuddyengine.so`, `assets/buddy-engine` | The Buddy Engine by Hamdi Ghorbel, which runs Qwen4 | the commit in [`tools/ENGINE_COMMIT`](../tools/ENGINE_COMMIT) | Apache-2.0 ([text](buddy/LICENSE)); those of its parts are in `assets/buddy-engine/licenses` | https://github.com/ghorbelhamdi/buddy-engine |
+| `libc++_shared.so` | LLVM's C++ library, from the Android NDK | the NDK's | Apache-2.0 with LLVM exception ([text](libcxx-LICENSE.txt)) | https://github.com/llvm/llvm-project |
 | `classes.dex`, `assets/third_party/jlatexmath/res` | JLaTeXMath (Scilab), Android port by noties | 0.2.0, changed (see its README) | GPL-2.0-or-later with a linking exception; fonts: Knuth's licence, the dsrom licence and SIL OFL 1.1 ([texts](jlatexmath-LICENSE.txt)) | [`jlatexmath/`](jlatexmath), https://github.com/noties/jlatexmath-android (tag v0.2.0) |
 
 Downloaded at runtime, not bundled: Alpine Linux (minirootfs and packages, various open-source licences,

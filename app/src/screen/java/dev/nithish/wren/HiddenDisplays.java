@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -40,7 +40,10 @@ interface HiddenDisplays {
     /** The same for a chat, whose background mode goes off with it. Unavailable: the chat is gone. */
     String bringToScreen(String chat) throws Unavailable;
 
-    /** One finger along the points, in that time (a tap or a long press: one point). False: it didn't happen. */
+    /**
+     * One finger along the points, in that time (a tap or a long press: one point). False: it didn't happen. An
+     * IllegalStateException says why when the hidden screen is dark and can't be woken.
+     */
     boolean gesture(Context c, String key, List<float[]> points, long ms);
 
     /** One request to the helper, its parts apart by tabs, and its answer. */

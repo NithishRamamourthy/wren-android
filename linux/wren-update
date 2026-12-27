@@ -1,5 +1,5 @@
 #!/bin/sh
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Brings an agent installed from npm to npm's newest version (Check for updates on its page, Update in a chat's agent
 # menu: Account.update runs this). The new version is installed beside the one in use, tried there, and only then put
 # in its place, where it must answer again before the old one goes: until then the old one can always come back, so
@@ -23,12 +23,13 @@
 # links to it before it moves.
 mode=update
 case ${1:-} in --cancel|--recover) mode=${1#--}; a=${2:-} ;; *) a=${1:-} ;; esac
-flags=""
+flags="" allow=""
 case "$a" in
   codex) pkg=@openai/codex; bin=codex ;;
   pi) pkg=@earendil-works/pi-coding-agent; bin=pi; flags=--ignore-scripts ;;
   copilot) pkg=@github/copilot; bin=copilot ;;
-  opencode) pkg=@opencode/cli; bin=opencode ;;
+  # (its install script puts its program in place, and npm 12 runs one only when told; an older npm warns and goes on)
+  opencode) pkg=@opencode/cli; bin=opencode; allow=--allow-scripts=$pkg ;;
   *) echo "wren-update: no agent \"$a\"" >&2; exit 2 ;;
 esac
 # (other folders, and a package file and version, for the tests: never the ones in use)
@@ -165,7 +166,7 @@ if [ -z "${WREN_UPDATE_SPEC:-}" ] && [ -f "${0%/*}/wren-progress" ]; then
   sh "${0%/*}/wren-progress" npm "$pkg@$v" $flags 2>/dev/null </dev/null 9>&- &
   looks=$!
 fi
-npm install -g --prefix "$NEW" --no-fund --no-audit --loglevel http $flags "${WREN_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
+npm install -g --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${WREN_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
   || fail install "npm couldn't install $pkg $v."
 [ -z "$looks" ] || kill "$looks" 2>/dev/null
 looks=""

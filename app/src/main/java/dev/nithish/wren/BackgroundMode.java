@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Activity;
@@ -101,10 +101,10 @@ interface BackgroundMode {
     /** May Wren switch Wireless debugging on by itself? */
     boolean canSwitchWireless(Context c);
 
-    /** The user switched "Start again after a restart". */
+    /** The user switched "After a restart". */
     void setRestart(Context c, boolean on);
 
-    /** The user switched "Start again without Wi-Fi": the fixed port is asked for, or given up. */
+    /** The user switched "Without Wi-Fi": the fixed port is asked for, or given up. */
     void setFixedPort(Context c, boolean on);
 
     /** The user switched "Mute apps on hidden screens": those apps are silenced, or heard again. */

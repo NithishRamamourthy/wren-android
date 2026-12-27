@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /**
@@ -78,6 +78,18 @@ final class ClaudePrompt {
             sb.append(lines[i]).append('\n');
         }
         return sb.toString();
+    }
+
+    /** "/voice hold" was sent waited ms ago: is it still too early to hold the key? */
+    static boolean voiceStarting(String screen, long waited) {
+        // Never sooner than the fixed wait there was, and never much longer: a later Claude Code may word it differently
+        return waited < 1500 || waited < 6000 && !voiceOn(screen);
+    }
+
+    /** Claude Code says that its voice mode is on: its answer to "/voice hold", or its hint about the key. */
+    static boolean voiceOn(String screen) {
+        String s = outsideBox(screen).toLowerCase(java.util.Locale.ROOT);
+        return s.contains("turned on voice mode") || s.contains("hold space to record");
     }
 
     /** One of the input box's rules: a line of ─, the top one maybe with "↑ 1 more" in it. */

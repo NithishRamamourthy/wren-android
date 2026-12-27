@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -426,7 +426,7 @@ final class TakeOver {
                 McpServer.CALLER_CHAT.set(s.chat);
                 // (closed by Wren itself once the user decides another way, on the bar or the team's screens)
                 a = WrenCore.get().askQuestion(svc.getString(R.string.takeover_reminder, s.name), java.util.Arrays.asList(give, more, stop),
-                        false, () -> s.outcome != null ? "decided" : null, "read_screen");
+                        false, () -> s.outcome != null ? "decided" : null, "read_screen", false);
             } catch (InterruptedException e) {
                 return;
             }

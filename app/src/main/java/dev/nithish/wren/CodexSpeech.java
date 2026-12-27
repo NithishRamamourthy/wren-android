@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.annotation.SuppressLint;
@@ -73,6 +73,9 @@ final class CodexSpeech {
         opened = System.currentTimeMillis();
         web = new WebView(app);
         web.getSettings().setJavaScriptEnabled(true);
+        // (it can call Wren's methods, and needs no files or content of the phone's: the page is in the app)
+        web.getSettings().setAllowFileAccess(false);
+        web.getSettings().setAllowContentAccess(false);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
         final WebView mine = web;
         web.addJavascriptInterface(new Object() {

@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -25,8 +25,8 @@ final class ChatCards {
     /** A notification rule's chat: "Check again" has the agent look at the conversation now (see Triggers.recheck). */
     static Button recheck(Context c, Sessions.Session ses) {
         Button b = button(c, c.getString(R.string.rules_recheck), false);
-        b.setMinHeight(dp(c, 40));
-        b.setMinimumHeight(dp(c, 40));
+        b.setMinHeight(dp(c, 44));
+        b.setMinimumHeight(dp(c, 44));
         b.setOnClickListener(v -> {
             String err = Triggers.recheck(c, ses);
             if (err != null) Toast.makeText(c, err, Toast.LENGTH_LONG).show();
@@ -36,7 +36,7 @@ final class ChatCards {
 
     /** Check again's place: as wide as its words, in the middle. */
     static LinearLayout.LayoutParams recheckParams(Context c) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(c, 40));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(c, 44));
         p.gravity = Gravity.CENTER_HORIZONTAL;
         p.bottomMargin = dp(c, 8);
         return p;
@@ -48,7 +48,7 @@ final class ChatCards {
         LinearLayout card = column(c);
         card.setBackground(rounded(c, CARD, 14));
         card.setPaddingRelative(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 10));
-        card.addView(text(c, c.getString(R.string.chat_interrupted, ses.brainName()), 14, TEXT));
+        card.addView(text(c, c.getString(R.string.chat_interrupted_note, ses.brainName()), 14, TEXT));
         LinearLayout btns = row(c);
         btns.setPaddingRelative(0, dp(c, 10), 0, 0);
         Button dismiss = button(c, c.getString(R.string.chat_interrupted_dismiss), false);
@@ -104,7 +104,10 @@ final class ChatCards {
         return card;
     }
 
-    /** One line per message scheduled for later, into list: when and what (a tap on it goes to tap), and ✕ to cancel. */
+    /**
+     * A row per message scheduled for later, into list: when and what. A tap on it, or on its ✕, goes to tap: the
+     * sheet with all of it and Cancel message, as one that is gone can't be brought back.
+     */
     static void later(Context c, Sessions.Session ses, LinearLayout list, Consumer<Schedules.Later> tap) {
         for (Schedules.Later l : ses.later) {
             LinearLayout r = row(c);
@@ -113,17 +116,32 @@ final class ChatCards {
             r.setPaddingRelative(dp(c, 12), 0, dp(c, 2), 0);
             r.addView(icon(c, R.drawable.ms_schedule, ACCENT_TEXT, 18));
             TextView t = text(c, c.getString(R.string.later_item, Schedules.when(c, l.at), l.text.replace('\n', ' ')), 13, TEXT);
-            t.setSingleLine(true);
+            t.setMaxLines(2);
             t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            t.setPaddingRelative(dp(c, 8), 0, dp(c, 4), 0);
-            t.setOnClickListener(v -> tap.accept(l));
+            t.setPaddingRelative(dp(c, 8), dp(c, 8), dp(c, 4), dp(c, 8));
+            r.setForeground(c.getDrawable(ripple(c, false)));
+            r.setOnClickListener(v -> tap.accept(l));
             r.addView(t, weight1());
-            ImageButton x = iconButton(c, R.drawable.ms_close, c.getString(R.string.later_cancel), MUTED);
-            x.setOnClickListener(v -> Schedules.cancelLater(c, ses, l.id));
-            r.addView(x, new LinearLayout.LayoutParams(dp(c, 40), dp(c, 40)));
+            ImageButton x = iconButton(c, R.drawable.ms_close, c.getString(cancelLabel(l)), MUTED);
+            x.setOnClickListener(v -> tap.accept(l));
+            r.addView(x, new LinearLayout.LayoutParams(dp(c, 44), dp(c, 44)));
             LinearLayout.LayoutParams rp = full();
             rp.bottomMargin = dp(c, 6);
             list.addView(r, rp);
         }
+    }
+
+    static int cancelLabel(Schedules.Later l) {
+        return l.remind ? R.string.later_cancel_reminder : R.string.later_cancel;
+    }
+
+    /**
+     * A message or a reminder scheduled for later: when, all of its text, Close and the red Cancel. protect: from a
+     * screen that agents can't touch (Settings → Scheduled).
+     */
+    static void laterSheet(android.app.Activity a, Sessions.Session ses, Schedules.Later l, boolean protect) {
+        String when = Schedules.when(a, l.at);
+        messageSheet(a, l.remind ? a.getString(R.string.schedules_reminder) + " · " + when : a.getString(R.string.later_title, when),
+                l.text, a.getString(cancelLabel(l)), true, protect, () -> Schedules.cancelLater(a, ses, l.id));
     }
 }

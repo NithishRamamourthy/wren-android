@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import java.io.File;
@@ -22,6 +22,7 @@ public final class BuddyEngineTest {
             check(!BuddyEngine.available("qwen3.5-2b", dir));
             check(Arrays.equals(BuddyEngine.targets("auto", false), new String[]{"gpu", "cpu"}));
             check(BuddyEngine.targets("npu", false).length == 0);
+            check(BuddyEngine.hasRoom(0) && BuddyEngine.hasRoom(8L << 30) && !BuddyEngine.hasRoom(4L << 30));
             for (String target : BuddyEngine.targets("auto", false)) {
                 boolean gpu = "gpu".equals(target);
                 File first = new File(dir, "first.gguf"), second = new File(dir, "second.gguf");

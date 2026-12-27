@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import java.util.ArrayList;
@@ -35,9 +35,14 @@ final class HeardWords {
 
     /** All that was heard so far. */
     String all() {
-        if (before.isEmpty() || part.isEmpty()) return before + part;
-        boolean close = unspaced(before.codePointBefore(before.length())) && unspaced(part.codePointAt(0));
-        return before + (close ? "" : " ") + part;
+        return join(before, part);
+    }
+
+    /** One part after another, with no space between them in Japanese, say. */
+    static String join(String a, String b) {
+        if (a.isEmpty() || b.isEmpty()) return a + b;
+        boolean close = unspaced(a.codePointBefore(a.length())) && unspaced(b.codePointAt(0));
+        return a + (close ? "" : " ") + b;
     }
 
     /** The same part, longer or corrected (not the next one). */

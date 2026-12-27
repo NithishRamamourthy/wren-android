@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 """Turns Buddy's source, as imported from https://github.com/ghorbelhamdi/buddy-android, into Wren's names.
 
   tools/rename_from_buddy.py <folder>
 
-Run on a fresh import of Buddy's folders (app, linux, native, tools, mcp-bridge, docs), before Wren's own changes. It
-renames the Java package, the classes, the files, the paths in the built-in Linux and the app's name in every
-language, and moves the local ports so that Wren and Buddy can be installed side by side. What stays Buddy's: the
-on-phone engine, a separate project with that name (its files, its settings and its model files), and third_party.
+Run on a fresh import of Buddy's folders (app, watch-app, linux, native, tools, mcp-bridge, docs), before Wren's own
+changes. It renames the Java package, the classes, the files, the paths in the built-in Linux and the app's name in
+every language, and moves the local ports and the watch's Bluetooth services, so that Wren and Buddy can be installed
+side by side. What stays Buddy's: the on-phone engine, a separate project with that name (its files, its settings and
+its model files), and third_party.
 """
 import os
 import re
@@ -24,6 +26,9 @@ KEEP = re.compile(
 ENGINE_FILES = ("BuddyEngine.java", "BuddyEngineTest.java")
 PORTS = {"8765": "8785", "8766": "8786", "8767": "8787", "8771": "8791", "8772": "8792", "8773": "8793",
          "8774": "8794", "8775": "8795"}
+# The Bluetooth services a watch looks for: with Buddy's, a watch would reach whichever of the two apps began to listen first
+SERVICES = {"a2a88b5f-61d5-4495-8caf-5b6028c7c869": "a2851d6b-b56a-43b1-8dfa-753f330857b8",
+            "668019e1-f4b3-47c0-8c1e-045b3073625e": "79ab916b-e66a-4eb8-9e10-d17f72fdb6c5"}
 PORT = re.compile(r"(?<![\w.])(%s)(?![\w])" % "|".join(PORTS))
 
 
@@ -61,6 +66,9 @@ def text(path, s):
     s = "".join(out + [words(s[at:])])
     if engine:  # the engine's own environment names
         s = re.sub(r"\bWREN_(?=[A-Z0-9_]+)", "BUDDY_", s)
+    for a, b in SERVICES.items():
+        s = s.replace(a, b)
+    s = s.replace("WearUi.ORANGE", "WearUi.ACCENT")  # (Wren's isn't)
     s = PORT.sub(lambda m: PORTS[m.group()], s)
     return suffixes(path, s)
 

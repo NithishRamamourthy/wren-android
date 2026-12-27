@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
+<!-- Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- The texts of the screen layer (app/src/screen), from app/src/full/res/values-in/strings_full.xml. -->
 <resources>
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
@@ -20,7 +20,7 @@
     <!-- ===== Settings, the built-in Linux, terminal and sessions (SetupActivity, Linux, Terminal*, MonitorActivity) ===== -->
     <string name="first_app_question">Ini pertama kalinya agen bekerja di %1$s. Bolehkah ia bekerja sendiri di sana, atau harus bertanya dulu? Anda bisa mengubahnya nanti di %2$s.</string>
     <string name="first_app_trust">%1$s: bekerja sendiri</string>
-    <string name="first_app_hard">%1$s: bertanya dulu</string>
+    <string name="first_app_hard">%1$s: Kirim, Bayar, Hapus… perlu persetujuan saya</string>
 
     <!-- ===== Approvals and app permissions, tool cards, dictation (AppPermissionsActivity, Guard, Tools, Reviewer, dictation) ===== -->
     <string name="background_brought">Dipindahkan ke layar Anda: langkah ini memerlukan Anda. Mode latar belakang kini nonaktif untuk chat ini.</string>
@@ -59,10 +59,12 @@
     <string name="routines_blanks">Isian: %1$s</string>
     <string name="routines_last_run">Dijalankan %1$s</string>
     <string name="routines_stopped_at">berhenti di langkah %1$d</string>
+    <string name="routines_stopped_last">Terakhir kali berhenti di langkah %1$d</string>
     <string name="routines_card_waiting">Ada kartu yang menunggu jawaban Anda: rutinitas mulai setelah Anda menjawabnya.</string>
     <string name="routines_hidden">Jalankan di layar tersembunyi</string>
     <string name="routines_hidden_info">Rutinitas yang dimulai di sini berjalan di layarnya sendiri, jadi Anda tetap bisa memakai ponsel. Kartu dan pertanyaan tetap muncul untuk Anda.</string>
     <string name="routines_run">Jalankan</string>
+    <string name="routines_show_steps">Langkah</string>
     <string name="routines_running">Berjalan…</string>
     <string name="routines_delete">Hapus</string>
     <string name="routines_delete_title">Hapus “%1$s”?</string>

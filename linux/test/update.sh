@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # linux/wren-update on a stand-in npm package (named @openai/codex, from a file: nothing is downloaded) whose install
 # script hard-links one of its files, as OpenCode's does. Under proot (Wren's Linux) that link is a symlink to an
-# absolute path, which led back into the folder it was installed in once moved (2.9.1's test build 525 broke OpenCode
-# so). After an update nothing may lead there and the new version must answer; one that doesn't answer once in place,
-# one cut off midway and one stopped before it goes in place must each leave the old version answering. Needs npm.
+# absolute path (as here where Android allows no hard link), which led back into the folder it was installed in once
+# moved (2.9.1's test build 525 broke OpenCode so). After an update nothing may lead there and the new version must
+# answer; one that doesn't answer once in place, one cut off midway and one stopped before it goes in place must each
+# leave the old version answering. Needs npm.
 set -u
 cd "$(dirname "$0")" || exit 2
 U=$(cd .. && pwd)/wren-update
@@ -20,6 +21,8 @@ check() { # name, got, want
 }
 P=$T/prefix
 D=$P/lib/node_modules/@openai/codex
+# (npm 12 runs a package's install scripts only when allowed: this one is the test's own, and there is no other)
+export npm_config_dangerously_allow_all_scripts=true
 export npm_config_cache=$T/npm-cache WREN_UPDATE_LIB=$P/lib/node_modules WREN_UPDATE_BIN=$P/bin WREN_UPDATE_NEW=$T/new \
   WREN_UPDATE_GATE=$T/gate WREN_UPDATE_LOG=$T/log WREN_UPDATE_LOCK=$T/lock
 
@@ -29,10 +32,15 @@ pack() {
   mkdir -p "$d/bin" "$d/vendor"
   cat > "$d/package.json" <<EOF
 {"name": "@openai/codex", "version": "$1", "bin": {"codex": "bin/codex.js"},
- "scripts": {"postinstall": "node -e \"require('fs').linkSync('vendor/real.js', 'bin/real.js')\""}}
+ "scripts": {"postinstall": "node link.js"}}
 EOF
+  cat > "$d/link.js" <<'JS'
+const fs = require("fs");
+try { fs.linkSync("vendor/real.js", "bin/real.js"); }
+catch (e) { fs.symlinkSync(process.cwd() + "/vendor/real.js", "bin/real.js"); }
+JS
   printf 'module.exports = "%s";\n' "$1" > "$d/vendor/real.js"
-  printf '#!/usr/bin/env node\n%s\nconsole.log("codex-cli " + require("./real.js"));\n' "${2:-}" > "$d/bin/codex.js"
+  printf '#!%s\n%s\nconsole.log("codex-cli " + require("./real.js"));\n' "$(command -v node)" "${2:-}" > "$d/bin/codex.js"
   chmod +x "$d/bin/codex.js"
   tar czf "$T/codex-$1.tgz" -C "$T/src-$1" package
 }
@@ -97,7 +105,7 @@ check "says its version but fails: old one stays" "$(now)" "codex-cli 9.9.2"
 
 # cut off as it was put back, where there was no package of that name before (OpenCode 1 to 2: the old one was
 # another package): the links come back first, from what $NEW kept, then the new package goes
-cp -a "$D" "$P/lib/node_modules/old-ai"
+cp -RLp "$D" "$P/lib/node_modules/old-ai" # (its own files, no link into the folder that goes)
 old=../lib/node_modules/old-ai/bin/codex.js
 mkdir -p "$T/new" "$D.old"
 : > "$D.old/.wren-none"

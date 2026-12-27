@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Activity;
@@ -47,7 +47,7 @@ final class CoreScreenHost implements ScreenHost {
 
     @Override
     public boolean cardWaiting(ScreenCall c) {
-        return core.cards().confirming();
+        return core.cardHolds(c != null && Tools.background());
     }
 
     @Override
@@ -135,7 +135,8 @@ final class CoreScreenHost implements ScreenHost {
         boolean any = false, hidden = false;
         if (atWork) {
             for (Sessions.Session s : ChatHub.get(core).sessions.all) {
-                if (!s.running || !s.awake) continue;
+                // (or a scheduled run that may wake the phone, and had to: Background.light)
+                if (!s.running || !s.awake && !Background.litFor(core, s)) continue;
                 any = true;
                 hidden |= s.background;
             }
@@ -143,7 +144,7 @@ final class CoreScreenHost implements ScreenHost {
         // a hands-free chat, also between its turns (and on a lock screen it was started on: a dark screen ends it)
         if (HandsFree.holdsScreen()) return true;
         if (!locked) return any || Voice.listening(); // And while Wren listens (see Voice.screenHold)
-        // a hidden screen that sleeps with this one (a Pixel 6a: issue #91), and this one hasn't gone dark yet
+        // a hidden screen that sleeps with this one (issue #91), and this one is on
         return hidden && Prefs.backgroundSharedPower(core) && Hidden.setUp(core) && WrenCore.screenOn(core);
     }
 

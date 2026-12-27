@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Notification;
@@ -66,12 +66,16 @@ final class RunNotices {
      */
     static void notifyEnded(Context c, Sessions.Session ses) {
         final boolean reply = ReplyNotices.takes(c, ses);
-        if (ses.answerNotice) ReplyNotices.channel(c);
-        else channel(c);
-        int title = "stopped".equals(ses.outcome) ? R.string.run_end_stopped
+        if (ses.answerNotice) {
+            ReplyNotices.channel(c);
+            WatchDesk.told(ses.id); // (a task from a watch gets no second one)
+        } else channel(c);
+        // (interrupted: Android closed Wren in the middle of it, and outcome is still an earlier run's)
+        int title = ses.interrupted ? R.string.run_end_failed : "stopped".equals(ses.outcome) ? R.string.run_end_stopped
                 : "failed".equals(ses.outcome) ? R.string.run_end_failed : R.string.run_end_done;
-        String text = ses.outcome == null && !ses.lastReply.isEmpty() ? Ui.linkText(ses.lastReply) : ses.label();
-        if (ses.answerNotice && "failed".equals(ses.outcome)) { // (they wrote from elsewhere: why it got no answer)
+        String text = ses.interrupted ? c.getString(R.string.hub_interrupted)
+                : ses.outcome == null && !ses.lastReply.isEmpty() ? Ui.linkText(ses.lastReply) : ses.label();
+        if (ses.answerNotice && !ses.interrupted && "failed".equals(ses.outcome)) { // (they wrote from elsewhere: why it got no answer)
             String why = ReplyNotices.last(ses, Kind.ERROR);
             if (!why.isEmpty()) text = why;
         }

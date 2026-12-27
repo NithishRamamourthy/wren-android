@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # How a reply's table shares the screen's width between its columns (TableFit), on a computer.
 #   tools/tablefit-test.sh     needs a JDK (javac and java, 8 or newer)
 set -eu

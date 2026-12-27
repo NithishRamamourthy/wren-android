@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /**
@@ -50,6 +50,19 @@ final class RowText {
             inner = around;
         }
         return "";
+    }
+
+    /** Does p show two texts or more, as a row of a list does and a button doesn't? The price on a button isn't one. */
+    static boolean several(Part p) {
+        return several(p, new java.util.HashSet<>(), new int[]{40}, 0);
+    }
+
+    private static boolean several(Part p, java.util.Set<String> texts, int[] left, int depth) {
+        if (p == null || left[0]-- <= 0 || depth > 60) return false;
+        String s = p.says()[0] == null ? "" : p.says()[0].toString().trim();
+        if (s.matches("(?s).*\\p{L}.*") && !s.matches("(?s).*\\p{Sc}.*")) texts.add(s); // (an icon or a counter says nothing)
+        for (int i = 0; texts.size() < 2 && i < p.children() && left[0] > 0; i++) several(p.child(i), texts, left, depth + 1);
+        return texts.size() > 1;
     }
 
     /**

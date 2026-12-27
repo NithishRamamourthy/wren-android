@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Which phone commands are refused (ShellGuard) and which apps count as Wren's own (Ids), with the full Wren's real list
 # of its apps. And that no screen, rule, notification or picture check goes back to knowing only the app it runs in.
 #   tools/shell-guard-test.sh     needs a JDK (javac and java, 8 or newer)

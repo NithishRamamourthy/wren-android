@@ -1,6 +1,6 @@
 # Buddy's features in Wren
 
-Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, and where it stands in Wren 0.3.0.
+Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0, and where it stands in Wren 0.4.0.
 
 **In** means the code is in the app and compiles. There was no phone where this was made, so nothing here was tested on one before its release. What was tested without one, an emulator included, is at the end. The [guide](GUIDE.md) says how to use each.
 
@@ -17,6 +17,7 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, a
 | OpenRouter sign-in, other services, API keys | In | |
 | Models, effort levels, usage and limits | In | |
 | Remote Control and Codex sessions from another device | In | |
+| Send now: a message that interrupts what the agent does | In | Not in a chat with a team |
 
 ## Using the phone
 
@@ -44,14 +45,22 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, a
 | Chats with search, archive, incognito, attachments, formulas | In | |
 | Teams of agents | In | |
 | Background browser | In | |
-| Routines and scheduled tasks, also on events | In | |
-| Voice in and out, Parakeet on the phone, live voice | In | |
+| Routines and scheduled tasks, also on events and beside other chats | In | |
+| Voice in and out, Parakeet on the phone, live voice | In | Buddy's choice of the pause that ends voice input is in too. In a hands-free chat a pause always ends your turn |
 | Hands-free chat: listens again after each reply, with any agent and voice | Added | Wren 0.3. Off until switched on: [guide](GUIDE.md#hands-free) |
 | “Hey Wren”, heard on the phone itself | Added | Wren 0.3. Off until switched on. English only |
-| Skills and MCP servers | In | |
+| Skills and MCP servers, also ones that run on the phone as a command | In | |
 | Cost of a run | Added | From Wren 0.1, for Claude Code on your own Anthropic API key |
 | Backup and restore, storage, themes, setup guide | In | Wren starts on its own violet. A backup made by Buddy isn't read |
 | 20 languages | In | What Wren adds itself (tile, widget, update messages, hands-free chat, “Hey Wren”) is in English only |
+
+## On a watch
+
+| Feature | Wren | Notes |
+|---|---|---|
+| The watch app: talk, type, follow and stop chats, approve and answer, routines, rules, usage | In | With Wren's bird and violet, as `dev.nithish.wren.watch`. For Wear OS 3 or newer; Buddy's also runs on Android 6 watches. [Guide](WATCH.md) |
+| Pairing by a six-digit code, encrypted over Bluetooth, no internet permission | In | On Bluetooth services of its own, so a watch never reaches a Buddy on the same phone by mistake |
+| Approve while the phone is locked, show the phone's screen | In | Both off until switched on, for each watch |
 
 ## Linux, files and computers
 
@@ -83,7 +92,7 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0, a
 
 | Feature | Why |
 |---|---|
-| Buddy Code and Buddy MCP | Two more apps, made for Google Play's rules. Everything they do is in the full app |
+| Buddy Code and Buddy MCP | Two more apps, made for Google Play's rules, and the watch app's version for them. Everything they do is in the full app |
 | The F-Droid build, Obtainium instructions | They need a public repository |
 | Pasting a Claude `setup-token`, a Claude plan in Pi and Hermes, reading Claude's sign-in code off the screen | Anthropic's terms: a Claude plan is for Claude Code's own sign-in, and other apps may not collect it |
 | Reporting problems to Buddy's makers, its website and its MCP listings | They are Buddy's. "Report a problem" opens an issue in this repository |
@@ -98,11 +107,16 @@ With no Claude plan either, OpenCode's free models work with no account.
 ## What was tested without a phone
 
 - The whole app compiles, and the tests in `tools/run_tests.sh` pass: the approval rules, the shell guard, what each agent's recorded output turns into, limits and retries, drafts, voice, notices, teams, the page for other devices, the strings in all 20 languages.
-- The workflow builds the APK and checks that its native programs, assets and licences are inside.
-- In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 35 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
+- The workflow builds both APKs. It checks that the phone app's native programs, assets and licences are inside, and that the watch app has no permission beyond its five, none of them for the internet.
+- In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 36 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
 - There too, `tools/smoke_voice.sh`: with both voice features off Wren doesn't touch the microphone; with them on, the keyword helper runs, hears words in recordings and rests with the screen off, and a hands-free chat starts, listens and ends, also after phone control was switched off and on. The emulator has no sound, and runs the helper as an x86_64 program: the phone's arm64 one was run on a computer with qemu.
+- There too, `tools/smoke_move.sh`: a chat, its look and the hands-free switch, made in Wren 0.3.0, open in this version, both from 0.3.0's backup and from its own files.
+- In a Wear OS 5 emulator with a round screen, `tools/smoke_watch.sh`: the watch app asks for the phone and for its permission, and with a made-up phone inside it lists chats, shows one at work and a finished one, takes a message and answers a question.
+- With a phone emulator beside it, over a Bluetooth the two share, `tools/pair_test.sh`: the watch is added on the phone, both show the same six digits, the watch reads a chat, says so when the phone is out of reach, and connects again.
 - “Hey Wren” on a computer, with 200 computer-made American and British voices: 83% heard when clear, 77 to 78% when quiet or noisy, 7% of sound-alikes such as “Hey rent” and “Hey Renee” taken for it, and no false alarm in an hour of other speech. Real voices and rooms will differ.
 
-## What needs a phone
+## What needs a phone or a watch
 
 Everything on screen: installing an agent and signing in, the accessibility service, taps and typing in real apps, the bubble, background mode, notifications, voice, the browser, models on the phone, the tile and the widget.
+
+On the watch: a real Galaxy Watch, its microphone and speech into words, its battery, and installing the app over Wi-Fi.
