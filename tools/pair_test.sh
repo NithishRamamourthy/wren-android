@@ -31,7 +31,7 @@ finish() {
 p adb root >/dev/null; w adb root >/dev/null; p adb wait-for-device; w adb wait-for-device; sleep 2
 p adb install -g "$phone_apk" || exit 1
 w adb install -g "$debug_apk" || exit 1
-for d in p w; do $d adb logcat -c; $d adb logcat -b crash -c; $d adb shell svc power stayon true; $d adb shell svc bluetooth enable; done
+for d in p w; do $d adb logcat -c; $d adb logcat -b crash -c; $d adb shell svc power stayon true; $d adb shell settings put global animator_duration_scale 0; $d adb shell svc bluetooth enable; done
 sleep 5
 at=$(p adb shell settings get secure bluetooth_address | tr -d '\r')
 echo "The phone's Bluetooth: $at, the watch's: $(w adb shell settings get secure bluetooth_address)"

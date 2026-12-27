@@ -19,6 +19,7 @@ open() { adb shell am start -W -n "$pkg/dev.nithish.wren.$1" "${@:2}" 2>&1 | gre
 adb root >/dev/null; adb wait-for-device; sleep 2
 adb logcat -c; adb logcat -b crash -c
 adb shell svc power stayon true
+adb shell settings put global animator_duration_scale 0 # (tools/ui.py can't read a ring that turns)
 adb shell wm size; adb shell wm density; adb shell getprop ro.build.version.release
 
 echo "The release, on a new watch"
