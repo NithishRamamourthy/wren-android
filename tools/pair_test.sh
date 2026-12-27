@@ -82,7 +82,7 @@ shots p2-code
 if [ -n "$code" ] && [ "${code//[^0-9]/}" = "${shown//[^0-9]/}" ]; then ok "both show the same six digits"; else bad "the watch shows $code, the phone $shown"; fi
 [ $failed = 1 ] && finish
 p ui tap "=Approve" 10; w ui tap "=Same code" 10; sleep 4; shots p3-added
-sees "the phone has the watch" p "is added"
+sees "the phone has the watch" p "Last seen"
 w adb shell am start -W -n $pkg.watch/$pkg.WearHome | grep -E "Error|Exception"
 sees "the watch is connected" w "Tap to talk" 30
 w adb shell am start -W -n $pkg.watch/$pkg.WearChats | grep -E "Error|Exception"

@@ -14,7 +14,7 @@ ui() { python3 tools/ui.py "$@"; }
 sees() { local r; if r=$(ui see "$2" "${3:-20}"); then ok "$1"; else bad "$1: $r"; fi; }
 tap() { local r; r=$(ui tap "$1" "${2:-20}") || bad "tap $1: $r"; }
 shot() { adb exec-out screencap -p > "$out/$1.png"; }
-open() { adb shell am start -W -n "$pkg/dev.nithish.wren.$1" "${@:2}" 2>&1 | grep -E "Error|Exception"; sleep 2; }
+open() { adb shell am start -W --activity-clear-task -n "$pkg/dev.nithish.wren.$1" "${@:2}" 2>&1 | grep -E "Error|Exception"; sleep 2; }
 
 adb root >/dev/null; adb wait-for-device; sleep 2
 adb logcat -c; adb logcat -b crash -c
