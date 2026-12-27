@@ -9,7 +9,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 <tr><td align="center" valign="top"><b>Chats</b><br>each with its own agent</td><td align="center" valign="top"><b>A chat</b><br>what it did, step by step</td><td align="center" valign="top"><b>Approvals</b><br>nothing is sent without you</td><td align="center" valign="top"><b>Hands-free</b><br>talk back and forth</td></tr>
 </table>
 
-<sub>Screenshots of Wren 0.4.0 in an Android emulator, before an agent was installed. The chats are samples written for the pictures. The approval card is a real one, from 0.3.0: a test program asked Wren to tap Send.</sub>
+<sub>Screenshots of Wren 0.4.0 in an Android emulator, before an agent was installed. The chats are samples written for the pictures. The approval card is a real one: a test program asked Wren to tap Send.</sub>
 
 **[Download](https://github.com/NithishRamamourthy/wren-android/releases/latest)** · [Install](#install) · [Watch](docs/WATCH.md) · [Guide](docs/GUIDE.md) · [All features](docs/FEATURES.md) · [What's new](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · Built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0)
 
