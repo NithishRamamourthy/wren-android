@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
-"""Checks Wren's strings against its res folders:
+"""Checks the strings of Wren and of its watch app against their res folders:
 
 - Every R.string, R.plurals and R.array the Java names, and every name it looks up with a literal
   getIdentifier("name", "string", ...), has a default (values/) in one of the res folders. javac only proves the name
@@ -19,8 +19,11 @@ import xml.etree.ElementTree as ET
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
-JAVA = ("app/src/main/java", "app/src/screen/java", "app/src/full/java")
-RES = ("app/src/main/res", "app/src/screen/res", "app/src/full/res")
+APPS = {  # app: its Java folders, its res folders
+    "phone": (("app/src/main/java", "app/src/screen/java", "app/src/full/java", "app/src/watch/java"),
+              ("app/src/main/res", "app/src/screen/res", "app/src/full/res")),
+    "watch": (("watch-app/src/main/java", "app/src/watch/java"), ("watch-app/src/main/res",)),
+}
 
 MAIN_RES = "app/src/main/res"
 # the resource types R.string, R.plurals and R.array name, by XML element
@@ -103,9 +106,9 @@ def uses(dirs):
     return out
 
 
-def check():
+def check(app):
     problems = []
-    java, base = list(JAVA), list(RES)
+    java, base = APPS[app]
     languages = sorted(d for d in os.listdir(os.path.join(ROOT, MAIN_RES)) if LANGUAGE_DIR.match(d))
     res = {p: read_res(os.path.join(ROOT, p)) for p in base}
 
@@ -143,11 +146,14 @@ def check():
 
 
 def main():
-    problems, summary = check()
-    for p in problems:
-        print("  " + p)
-    print("strings_check: %s (%s)" % ("FAIL" if problems else "PASS", summary))
-    return 1 if problems else 0
+    failed = 0
+    for app in APPS:
+        problems, summary = check(app)
+        for p in problems:
+            print("  " + p)
+        print("strings_check %s: %s (%s)" % (app, "FAIL" if problems else "PASS", summary))
+        failed |= bool(problems)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

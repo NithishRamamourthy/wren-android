@@ -2,6 +2,7 @@
 package dev.nithish.wren;
 
 import android.app.Activity;
+import android.os.Build;
 import android.os.Bundle;
 
 /** Base for Wren's screens: applies the theme and rebuilds when the appearance settings change. */
@@ -13,7 +14,8 @@ abstract class Screen extends Activity {
         Theme.apply(this);
         themeKey = Theme.key();
         super.onCreate(state);
-        if (Edition.MCP) getWindow().setHideOverlayWindows(true); // (what agents may do is decided on its screens)
+        // (what agents may do is decided on these screens: no other app's window may cover what they say)
+        if (Build.VERSION.SDK_INT >= 31) getWindow().setHideOverlayWindows(true);
         STACK.add(this);
     }
 

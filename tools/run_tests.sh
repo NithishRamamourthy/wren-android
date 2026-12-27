@@ -8,6 +8,11 @@ trap 'rm -rf "$logs"' EXIT
 # The helper scripts run under the phone's Linux, whose sh takes what bash takes; some systems' sh takes less.
 mkdir "$logs/bin" && ln -s "$(command -v bash)" "$logs/bin/sh"
 export PATH="$logs/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
+bash tools/get-json.sh || echo "org.json couldn't be fetched: the tests that need it will fail" # (once, not by several at a time)
+# button-words-test.sh compiles against Android's classes: an installed platform's, or the ones SDK_JAR names
+if [ -z "${SDK_JAR:-}" ] && [ -n "${ANDROID_HOME:-}" ]; then
+  SDK_JAR=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -1); export SDK_JAR
+fi
 one() {
   local name; name=$(basename "$1")
   case $1 in *.py) python3 "$1" ;; *) bash "$1" ;; esac > "$2/$name.log" 2>&1 && echo "ok   $name" || { echo "FAIL $name"; touch "$2/$name.failed"; }

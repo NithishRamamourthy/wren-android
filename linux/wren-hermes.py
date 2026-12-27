@@ -511,15 +511,18 @@ class Run:
 class Door:
     """Hermes's way to Wren: /<key>/<chat>/<path at Wren> for a chat's phone and MCP servers, /<key>/-/<path> for
     the services saved in Wren. Each chat's key is its own, so one chat's address never opens another's phone tools.
-    The port and the keys stay the same from one start to the next, as Hermes's sessions keep them."""
+    The port and the keys stay the same from one start to the next, as Hermes's sessions keep them. When something else
+    has the port by then, both are new (moved), and nothing may go on using the old address: see since."""
+    PORT_WAIT = 5  # seconds for the server before this one to let go of the port
 
     def __init__(self, h):
         self.running = []  # the messages being answered (Run), the newest last
         door = self
+        self.moved = False
         try:
             port, self.secret = open(h + "/wren.door").read().split()
         except (OSError, ValueError):
-            port, self.secret = "0", secrets.token_hex(24)
+            port = "0"
 
         class Handler(http.server.BaseHTTPRequestHandler):
             protocol_version = "HTTP/1.1"
@@ -539,13 +542,21 @@ class Door:
             def verify_request(self, *_):
                 return threading.active_count() < 300
 
-        try:
-            self.http = Server(("127.0.0.1", int(port)), Handler)
-        except OSError:
-            self.http = Server(("127.0.0.1", 0), Handler)
-        with open(h + "/wren.door", "w") as f:
-            os.chmod(h + "/wren.door", 0o600)
-            f.write("%d %s" % (self.http.server_address[1], self.secret))
+        self.http, end = None, time.monotonic() + self.PORT_WAIT
+        while port != "0" and not self.http:
+            try:
+                self.http = Server(("127.0.0.1", int(port)), Handler)
+            except OSError:
+                if time.monotonic() > end:
+                    self.moved = True
+                    break
+                time.sleep(0.2)
+        if not self.http:
+            self.http, self.secret = Server(("127.0.0.1", 0), Handler), secrets.token_hex(24)
+            with open(h + "/wren.door", "w") as f:
+                os.chmod(h + "/wren.door", 0o600)
+                f.write("%d %s" % (self.http.server_address[1], self.secret))
+        self.since = os.path.getmtime(h + "/wren.door")  # when this address was made
         threading.Thread(target=self.http.serve_forever, daemon=True).start()
 
     def key(self, chat):
@@ -805,6 +816,10 @@ class Chat:
                 if same:
                     self.before = None
                     self.sid = old
+                    # (a service's address, which Hermes keeps with the session, may be the door's earlier one: picked
+                    # again, so that it's looked up anew)
+                    if model.startswith("custom:wren-") and os.path.getmtime(j["session"]) < self.door.since:
+                        model = None
                     a.open[old] = {"how": self.how, "model": model, "effort": "" if effort == "-" else effort}
                     return text
             except RuntimeError as e:
@@ -927,16 +942,21 @@ class Chat:
                     a.chats.pop(k, None)
 
 
-AGAIN = 77  # the server's exit status when Wren should start it again: Hermes or Wren was updated
+AGAIN = 77  # the server's exit status when Wren should start it again: Hermes or Wren was updated, or the phone changed zone
 
 
 def version():
-    """What a server was started from: another one is started when this changes (an update of Hermes or of Wren)."""
+    """What a server was started from: another one is started when this changes (an update of Hermes or of Wren, and the
+    phone's time zone, which a program reads only once)."""
     try:
         v = open(DIR + "/version").read().strip()
     except OSError:
         v = ""
-    return v + " " + str(int(os.path.getmtime(os.path.abspath(__file__))))
+    try:
+        zone = os.readlink("/etc/localtime")
+    except OSError:
+        zone = ""
+    return v + " " + str(int(os.path.getmtime(os.path.abspath(__file__)))) + " " + zone
 
 
 def serve(h):
@@ -953,7 +973,7 @@ def serve(h):
     sys.stderr = open(h + "/wren-times.log", "w", buffering=1)
     started = version()
     door = Door(h)
-    home(h)
+    home(h, {} if door.moved else None)  # (moved: the services' old addresses go, each message brings them anew)
     acp = Acp(h, log)
     srv = socket.socket(socket.AF_UNIX)
     os.umask(0o077)
@@ -985,7 +1005,7 @@ def serve(h):
                     old = True
                     stale.append(conn)
                     if busy[0] > len(stale):
-                        conn.sendall(b'{"type": "wren_step", "text": "Waiting for Hermes to finish another chat\'s answer (it restarts after an update)"}\n')
+                        conn.sendall(b'{"type": "wren_step", "text": "Waiting for Hermes to finish another chat\'s answer (it restarts after that)"}\n')
                     while busy[0] > len(stale):
                         with contextlib.suppress(BlockingIOError):
                             if conn.recv(1, socket.MSG_DONTWAIT | socket.MSG_PEEK) == b"":
