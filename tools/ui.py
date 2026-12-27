@@ -16,16 +16,21 @@ import xml.etree.ElementTree as ET
 
 
 def adb(*a):
-    return subprocess.run(["adb", "shell", *a], capture_output=True, text=True, timeout=60).stdout
+    return subprocess.run(["adb", "shell", *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          text=True, timeout=40).stdout
 
 
 def nodes():
-    """[(text, (x, y))] of what shows now; the text of a node, and its label."""
-    subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/ui.xml"], capture_output=True, timeout=60)
+    """[(text, (x, y))] of what shows now; the text of a node, and its label. Nothing while the screen keeps moving, which
+    uiautomator doesn't read: the tests switch animations off."""
+    adb("rm", "-f", "/sdcard/ui.xml")
     try:
+        said = adb("uiautomator", "dump", "/sdcard/ui.xml")
         root = ET.fromstring(adb("cat", "/sdcard/ui.xml"))
-    except ET.ParseError:
+    except subprocess.TimeoutExpired:
         return []
+    except ET.ParseError:
+        return [("(uiautomator: %s)" % said.strip()[:80], (0, 0))]
     out = []
     for n in root.iter("node"):
         b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]

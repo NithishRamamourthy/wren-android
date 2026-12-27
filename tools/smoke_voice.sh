@@ -96,8 +96,10 @@ said=$(for _ in 1 2 3; do adb shell dumpsys notification --noredact | grep -o "H
 check "it starts, with its notification" "Hands-free chat with Claude Code" "$said"
 sleep 5; shot 95-hands-free-later
 adb logcat -d | grep -iE "toast|Hands-free" | grep -i "$pkg\|hands" | tail -3
-adb shell input keyevent SLEEP; sleep 3
-check "the screen off ends it" 0 "$(adb shell dumpsys notification --noredact | sed -n '/Notification List/,/^  *$/p' | grep -c 'Hands-free chat with')"
+adb shell input keyevent SLEEP
+talks() { adb shell dumpsys notification --noredact | sed -n '/Notification List/,/^  *$/p' | grep -c 'Hands-free chat with'; }
+for n in $(seq 15); do [ "$(talks)" = 0 ] && break; sleep 1; done # (Android is slow to say so in an emulator)
+check "the screen off ends it" 0 "$(talks)"; echo "     after $n s"
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 1
 
 adb logcat -d > "$out/logcat-voice.txt"

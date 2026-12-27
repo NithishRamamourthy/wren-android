@@ -17,10 +17,10 @@ tap() { local r; r=$(ui tap "$1" "${2:-20}") || bad "tap $1: $r"; }
 shot() { adb exec-out screencap -p > "$out/$1.png"; }
 start() { adb shell am start -W -n $pkg/."$1" "${@:2}" 2>&1 | grep -E "Error|Exception"; sleep 2; }
 version() { adb shell dumpsys package $pkg | sed -n 's/.*versionName=//p' | head -1 | tr -d '\r'; }
-give() { # the files under $T/give, to the app that is installed now
+unpack() { # a tar of files/ and shared_prefs/ on the emulator, into the app that is installed now
   local own; own=$(adb shell stat -c %u $data | tr -d '\r')
-  adb push "$T/give/." $data/ >/dev/null
-  adb shell "chown -R $own:$own $data/files $data/shared_prefs; restorecon -R $data"
+  adb shell "tar -C $data -xf $1; chown -R $own:$own $data/files $data/shared_prefs; chmod -R u+rwX $data/files $data/shared_prefs; restorecon -RF $data"
+  adb shell ls -lZ $data $data/files/chats $data/shared_prefs | grep -E "chats|json|xml|shared_prefs"
 }
 holds() { # what Wren has now: <how it came>
   local prefs; prefs=$(adb shell cat $data/shared_prefs/wren.xml)
@@ -43,17 +43,18 @@ cat > "$T/give/files/chats/moved.json" <<'J'
 J
 adb pull $data/shared_prefs/wren.xml "$T/wren.xml" >/dev/null 2>&1 || printf '<map>\n</map>\n' > "$T/wren.xml"
 sed 's#<map */>#<map></map>#; s#</map>#<boolean name="onboarded" value="true" /><boolean name="hands_free" value="true" /><int name="accent" value="-12600950" /><string name="theme_mode">dark</string></map>#' "$T/wren.xml" > "$T/give/shared_prefs/wren.xml"
-give
+tar -C "$T/give" --owner=0 --group=0 -cf "$T/give.tar" files shared_prefs
+adb push "$T/give.tar" /data/local/tmp/give.tar >/dev/null
+unpack /data/local/tmp/give.tar
 start ChatActivity --es id moved
 sees "the earlier Wren opens the chat" "The ferry leaves at ten"
 start BackupActivity
 tap "Back up now"
-saved=$(ui find 'Wren/[^ ]+\.[a-z]+' 60) || bad "no backup: $saved"
+saved=$(ui find 'Downloads/Wren/[^ ]+\w' 60) || { bad "no backup: $saved"; saved=none; }
 name=$(basename "$saved"); echo "It made $name"
 shot 80-backup-made
 adb shell am force-stop $pkg
-rm -rf "$T/give"; mkdir -p "$T/give"
-adb pull $data/files "$T/give/files" >/dev/null; adb pull $data/shared_prefs "$T/give/shared_prefs" >/dev/null
+adb shell tar -C $data -cf /data/local/tmp/earlier.tar files shared_prefs
 adb uninstall $pkg >/dev/null
 
 adb install -g "$new" >/dev/null || exit 1
@@ -74,7 +75,7 @@ adb uninstall $pkg >/dev/null
 
 adb install -g "$new" >/dev/null || exit 1
 echo "In Wren $(version), from the earlier one's files"
-give
+unpack /data/local/tmp/earlier.tar
 start MainActivity; sleep 5
 holds "from its files"
 shot 85-chat
