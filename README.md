@@ -9,7 +9,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 <tr><td align="center" valign="top"><b>Chats</b><br>each with its own agent</td><td align="center" valign="top"><b>A chat</b><br>what it did, step by step</td><td align="center" valign="top"><b>Approvals</b><br>nothing is sent without you</td><td align="center" valign="top"><b>Hands-free</b><br>talk back and forth</td></tr>
 </table>
 
-<sub>Screenshots of Wren 0.3.0 in an Android emulator, before an agent was installed. The chats are samples written for the pictures. The approval card is a real one: a test program asked Wren to tap Send.</sub>
+<sub>Screenshots of Wren 0.4.0 in an Android emulator, before an agent was installed. The chats are samples written for the pictures. The approval card is a real one, from 0.3.0: a test program asked Wren to tap Send.</sub>
 
 **[Download](https://github.com/NithishRamamourthy/wren-android/releases/latest)** · [Install](#install) · [Watch](docs/WATCH.md) · [Guide](docs/GUIDE.md) · [All features](docs/FEATURES.md) · [What's new](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · Built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0)
 
@@ -30,7 +30,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 | **Within reach** | A floating bubble, a Quick Settings tile, a home-screen widget and the assistant gesture |
 
 <table>
-<tr><td width="25%"><img src="docs/pictures/voice.png" alt="Voice settings with the Hands-free chat and Hey Wren switches"></td><td width="25%"><img src="docs/pictures/app-permissions.png" alt="A list of apps, each set to Trust, Hard or Smart"></td><td width="25%"><img src="docs/pictures/tools.png" alt="The list of tools agents can use, in eight groups"></td><td width="25%"><img src="docs/pictures/settings.png" alt="The Settings menu, from Bubble and chat to Backup and about"></td></tr>
+<tr><td width="25%"><img src="docs/pictures/voice.png" alt="Voice settings with the Hands-free chat and Hey Wren switches"></td><td width="25%"><img src="docs/pictures/app-permissions.png" alt="A list of apps, each set to Trust, Ask first or Smart"></td><td width="25%"><img src="docs/pictures/tools.png" alt="The list of tools agents can use, in eight groups"></td><td width="25%"><img src="docs/pictures/settings.png" alt="The Settings menu, from Bubble and chat to Backup and about"></td></tr>
 <tr><td align="center" valign="top"><b>Voice</b><br>hands-free chat and “Hey Wren”</td><td align="center" valign="top"><b>App permissions</b><br>how much it may do in each app</td><td align="center" valign="top"><b>Tools</b><br>switch off what it shouldn't use</td><td align="center" valign="top"><b>Settings</b><br>each part on its own page</td></tr>
 </table>
 
@@ -82,8 +82,8 @@ Nothing you say in a hands-free chat approves a card. That takes a tap, unless y
 
 ## Safety
 
-- **The app enforces the approvals, not the agent.** Messaging, email, shopping and money apps start on **Hard**: Wren itself stops at buttons like Send, Pay and Delete until you approve.
-- **You choose for each app:** *Trust* (no cards from Wren, so asking is left to the agent), *Hard*, or *Smart* (a second AI checks each tap). **Ask before every tap** is there too.
+- **The app enforces the approvals, not the agent.** Messaging, email, shopping and money apps start on **Ask first**: Wren itself stops at buttons like Send, Pay and Delete until you approve.
+- **You choose for each app:** *Trust* (no cards from Wren, so asking is left to the agent), *Ask first*, or *Smart* (a second AI checks each tap). **Ask before every tap** is there too.
 - **It never types passwords, codes or card details.** Those steps are yours.
 - **It can't approve for you.** Agents can't tap Wren's cards or change what they're allowed to do.
 - **The main risk is text on the screen that tries to trick the agent**, in an email or on a web page. Read the cards before you approve.
