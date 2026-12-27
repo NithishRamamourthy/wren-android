@@ -26,7 +26,10 @@ echo "The release, on a new watch"
 adb install "$release" || exit 1
 adb shell input keyevent WAKEUP
 open WearHome
-ui see "Connect your phone" 5 >/dev/null || open WearHome # (the watch face comes up late after a start, over what is open)
+for _ in 1 2 3 4 5 6; do # (the watch face comes up late after a start, over what is open)
+  ui see "Connect your phone" 4 >/dev/null && break
+  adb shell input keyevent WAKEUP; open WearHome
+done
 sees "it asks for the phone" "Connect your phone"
 shot w01-new
 open WearPair
@@ -44,7 +47,7 @@ adb shell settings put global animator_duration_scale 0
 open WearPair
 code=$(ui find '^\d{3}\D?\d{3}$' 30) && ok "adding a phone shows a code: $code" || bad "no code: $code"
 shot w03b-code
-tap "Same code"
+tap "=Same code"
 sleep 5; open WearHome
 sees "Wren's face is the button to talk" "Tap to talk"
 shot w04-home

@@ -32,6 +32,7 @@ p timeout 20 adb wait-for-device && w timeout 20 adb wait-for-device || { echo "
 p adb root >/dev/null; w adb root >/dev/null; p adb wait-for-device; w adb wait-for-device; sleep 2
 p adb install -g "$phone_apk" || exit 1
 w adb install -g "$debug_apk" || exit 1
+w adb shell input keyevent WAKEUP
 for d in p w; do $d adb logcat -c; $d adb logcat -b crash -c; $d adb shell svc power stayon true; $d adb shell settings put global animator_duration_scale 0; $d adb shell svc bluetooth enable; done
 sleep 5
 address() { # of the phone or the watch
@@ -80,7 +81,7 @@ shown=$(p ui find '\b\d{3}\D?\d{3}\b' 30) || bad "the phone shows no code: $show
 shots p2-code
 if [ -n "$code" ] && [ "${code//[^0-9]/}" = "${shown//[^0-9]/}" ]; then ok "both show the same six digits"; else bad "the watch shows $code, the phone $shown"; fi
 [ $failed = 1 ] && finish
-p ui tap "Approve" 10; w ui tap "Same code" 10; sleep 4; shots p3-added
+p ui tap "=Approve" 10; w ui tap "=Same code" 10; sleep 4; shots p3-added
 sees "the phone has the watch" p "is added"
 w adb shell am start -W -n $pkg.watch/$pkg.WearHome | grep -E "Error|Exception"
 sees "the watch is connected" w "Tap to talk" 30
