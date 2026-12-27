@@ -72,7 +72,8 @@ sees "it listens" "Listening" 10
 tap "=Done" 5; sleep 1; shot w31-heard
 sleep 6; shot w32-sent; ui texts
 echo "A question"
-open WearList --ei page 14
+open WearHome # (the settings over it: the question comes up while the app is in front)
+adb shell am start -W -n $pkg/dev.nithish.wren.WearList --ei page 14 >/dev/null; sleep 2
 for _ in 1 2 3 4 5 6; do ui see "Ask to approve" 1 >/dev/null && break; adb shell input swipe 227 340 227 120 300; done
 tap "Ask to approve"
 sees "it shows what is asked" "Send this to Sami" 15

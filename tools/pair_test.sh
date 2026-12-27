@@ -43,17 +43,20 @@ at=$(address p)
 echo "The phone's Bluetooth: $at, the watch's: $(address w)"
 
 echo "Bluetooth pairing, by the two systems"
-p adb shell am start -a android.settings.BLUETOOTH_SETTINGS >/dev/null; sleep 3 # (visible while that page is open)
+p ui tap "=Wait" 1 >/dev/null
+p adb shell am start -W -a android.settings.BLUETOOTH_SETTINGS >/dev/null # (visible while that page is open)
+p ui see "Bluetooth" 60 >/dev/null || echo "  the phone is slow"
 w adb shell am start -W -n $pkg.watch/$pkg.WearBond --es phone "$at" | grep -E "Error|Exception"
 sleep 6; shots p1-bonding
-for _ in 1 2 3; do
+for _ in 1 2 3 4 5; do
   echo "  phone: $(p ui texts | cut -c1-300)"; echo "  watch: $(w ui texts | cut -c1-300)"
   w ui tap "=Pair" 3 || w ui tap "=OK" 1 || w ui tap "=Yes" 1 || w ui tap "Confirm" 1; p ui tap "=Pair" 8
   sleep 3
   w adb shell dumpsys bluetooth_manager | grep -A6 -i "bonded devices" | grep -q "[0-9A-F][0-9A-F]:" && break
+  w adb shell am start -W -n $pkg.watch/$pkg.WearBond --es phone "$at" >/dev/null; sleep 4
 done
 sleep 3
-w adb shell dumpsys bluetooth_manager | grep -A3 -i "bonded devices"
+w adb shell dumpsys bluetooth_manager | grep -A3 -i "bonded devices" | grep "[0-9A-F][0-9A-F]:" || bad "the two emulators aren't paired"
 w adb logcat -d -s WearBond | tail -3
 w adb uninstall $pkg.watch >/dev/null; w adb install -g "$watch_apk" || exit 1
 
@@ -76,8 +79,8 @@ for _ in 1 2 3 4 5 6; do p ui see "=Add a watch" 1 >/dev/null && break; p adb sh
 p ui tap "=Add a watch" 5 || bad "no button to add a watch"
 sees "the phone waits for a watch" p "pick this phone"
 w adb shell am start -W -n $pkg.watch/$pkg.WearPair | grep -E "Error|Exception"
-code=$(w ui find '^\d{3}\D?\d{3}$' 60) || bad "the watch shows no code: $code"
-shown=$(p ui find '\b\d{3}\D?\d{3}\b' 30) || bad "the phone shows no code: $shown"
+code=$(w ui find '^\d{3}\D?\d{3}$' 60) || { bad "the watch shows no code: $code"; code=; }
+shown=$(p ui find '\b\d{3}\D?\d{3}\b' 30) || { bad "the phone shows no code: $shown"; shown=; }
 shots p2-code
 if [ -n "$code" ] && [ "${code//[^0-9]/}" = "${shown//[^0-9]/}" ]; then ok "both show the same six digits"; else bad "the watch shows $code, the phone $shown"; fi
 [ $failed = 1 ] && finish
