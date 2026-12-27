@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Hands-free chat (HandsFree) and "Hey Wren" (WakeWord). In English only for now, like full/res/values/strings_wren.xml. -->
 <resources>
+    <!-- Heading over both in Settings → Voice -->
+    <string name="hands_section" translatable="false">Hands-free</string>
     <!-- Settings → Voice, and the sheet beside the mic; %1$s: the chat's agent -->
     <string name="hands_option" translatable="false">Hands-free chat</string>
     <string name="hands_option_sub" translatable="false">Talk back and forth with %1$s. Wren listens again after each reply.</string>

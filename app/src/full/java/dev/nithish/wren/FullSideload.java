@@ -29,7 +29,7 @@ final class FullSideload implements Sideload {
     @Override
     public String[] newer() throws Exception {
         Updates.Release r = Updates.latest(WrenApp.context());
-        return r.newer() ? new String[]{r.version, r.notes} : null;
+        return r.newer() ? new String[]{r.version, r.brief()} : null;
     }
 
     @Override

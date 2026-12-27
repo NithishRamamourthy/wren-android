@@ -126,6 +126,6 @@ final class PiSignIn {
 
     void cancel() {
         cancelled = true;
-        p.destroy();
+        Linux.stop(p);
     }
 }

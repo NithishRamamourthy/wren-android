@@ -323,7 +323,7 @@ final class HandsFree {
         if (Voice.listening() || Voice.isSpeaking()) return; // (the next look says what it is)
         Ear e = new Ear();
         ear = e;
-        String err = Voice.listen(app, e);
+        String err = Voice.listenForAnswer(app, e); // (a pause ends the user's turn, whatever the setting for the mic says)
         if (err == null) {
             status();
             return;

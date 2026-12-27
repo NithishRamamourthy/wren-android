@@ -54,6 +54,8 @@ public final class Updates extends BroadcastReceiver {
         final String version, notes, apkUrl;
         /** The repository is private: the release came through the user's own GitHub sign-in (GitHub.java), and so does its APK. */
         final boolean viaGh;
+        /** How much of the notes an agent gets. */
+        private static final int BRIEF = 1200;
 
         Release(String version, String notes, String apkUrl, boolean viaGh) {
             this.viaGh = viaGh;
@@ -64,6 +66,17 @@ public final class Updates extends BroadcastReceiver {
 
         boolean newer() {
             return compare(version, BuildInfo.VERSION) > 0;
+        }
+
+        /** The notes' beginning, for an agent. */
+        String brief() {
+            return notes.length() > BRIEF ? notes.substring(0, BRIEF) + "…" : notes;
+        }
+
+        /** The notes for the sheet, where Ui.markdown draws them: without the HTML GitHub allows (pictures, comments). */
+        String shown() {
+            return notes.replace("\r", "").replaceAll("<(https?://[^>\\s]+)>", "$1")
+                    .replaceAll("(?s)<!--.*?-->|</?[a-zA-Z][^>]*>", "").replaceAll("\n\\s*\n\\s*\n", "\n\n").trim();
         }
     }
 
@@ -92,9 +105,7 @@ public final class Updates extends BroadcastReceiver {
             String url = a.optString("browser_download_url");
             if ("wren.apk".equals(a.optString("name")) && url.startsWith(REPO + "/releases/download/")) apk = url;
         }
-        String notes = rel.optString("body").trim();
-        if (notes.length() > 1200) notes = notes.substring(0, 1200) + "…";
-        return new Release(rel.optString("tag_name").replaceFirst("^v", ""), notes, apk, viaGh);
+        return new Release(rel.optString("tag_name").replaceFirst("^v", ""), rel.optString("body").trim(), apk, viaGh);
     }
 
     /** Result of {@link #install}: the installer is open, or Android's "allow installs" page is (then try again). */
@@ -307,7 +318,9 @@ public final class Updates extends BroadcastReceiver {
         c.addView(sub);
         if (!r.notes.isEmpty()) {
             ScrollView sv = new ScrollView(a);
-            TextView notes = text(a, r.notes.replace("**", "").replace("## ", "").replace("### ", ""), 14, TEXT);
+            TextView notes = text(a, "", 14, TEXT);
+            notes.setText(Ui.markdown(r.shown(), null));
+            Ui.linkifyForService(notes, null); // (the notes ask people to do things: join a test, open a guide)
             notes.setPaddingRelative(dp(a, 12), dp(a, 10), dp(a, 12), dp(a, 10));
             sv.addView(notes);
             sv.setBackground(rounded(a, BG, 12));
