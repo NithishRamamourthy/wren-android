@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.RemoteInput;
@@ -129,7 +130,7 @@ public class WearType extends WearScreen {
         });
         l.addView(e, WearUi.wide());
         LinearLayout row = WearUi.across(this, 0);
-        TextView delete = pill("\u232B", WearUi.BUTTON, WearUi.TEXT), send = pill(getText(R.string.wear_send), WearUi.ORANGE, WearUi.DARK);
+        TextView delete = pill("\u232B", WearUi.BUTTON, WearUi.TEXT), send = pill(getText(R.string.wear_send), WearUi.ACCENT, WearUi.DARK);
         delete.setContentDescription(getText(R.string.wear_delete));
         WearUi.tap(delete, () -> {
             int at = e.length();

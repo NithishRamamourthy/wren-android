@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Scheduled tasks that wait for their start (DueTasks) on a computer: how long each reason holds one up, a task due again
 # while it waits, what a restart of Wren keeps, and a time of day that a time zone change brings a second time.
 #   tools/due-tasks-test.sh     needs a JDK (javac and java, 8 or newer)

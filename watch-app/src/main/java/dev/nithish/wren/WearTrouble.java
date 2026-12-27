@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.Manifest;
@@ -24,7 +25,7 @@ final class WearTrouble {
         String more = "";
         WearLink.Trouble why = link.at == WearLink.At.NEW ? null : link.trouble;
         if (why == null && !WearLink.debuggable(s) && !s.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH)) {
-            page(s, in, R.drawable.wear_face, s.getText(R.string.wear_for_watch), "github.com/ghorbelhamdi/buddy-android");
+            page(s, in, R.drawable.wear_face, s.getText(R.string.wear_for_watch), "github.com/NithishRamamourthy/wren-android");
             return;
         }
         if (why == null) {
@@ -68,7 +69,7 @@ final class WearTrouble {
         // (a phone that isn't there may be a phone that is gone: only the settings can forget it)
         page(s, in, face, s.getText(title), sub != 0 ? s.getText(sub) : more, why != WearLink.Trouble.FAR ? null
                         : WearUi.round(s, R.drawable.ms_tune, 40, WearUi.TEXT, 84, WearUi.BUTTON, R.string.wear_settings, () -> WearList.open(s, WearList.SETTINGS)),
-                WearUi.round(s, icon, 48, WearUi.DARK, 100, WearUi.ORANGE, label, help));
+                WearUi.round(s, icon, 48, WearUi.DARK, 100, WearUi.ACCENT, label, help));
     }
 
     /** The ring without a piece, a face, a title and a line, and buttons. What the phone says may be longer than the screen. */

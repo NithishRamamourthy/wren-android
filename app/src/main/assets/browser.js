@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // Wren's background browser: run in the page by Browser.java (Runtime.evaluate, in an isolated world the page's own
 // scripts can't reach) for the agents' browser tools.
 // It reads the whole page as text with numbered items ([12]), and finds an item again by its number. The numbers

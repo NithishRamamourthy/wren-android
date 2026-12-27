@@ -72,25 +72,39 @@ jobs:
             echo "SIGNED=Signed with a key made for this build only: uninstall any earlier Wren first." >> "$GITHUB_ENV"
           fi
 
-      - name: Build the APK
+      - name: Build the phone app and the watch app
         env:
           WREN_KEYSTORE_PASSWORD: ${{ secrets.WREN_KEYSTORE_PASSWORD }}
         run: |
-          ./gradlew --no-daemon assembleRelease
+          ./gradlew --no-daemon :app:assembleRelease :watch:assembleRelease :watch:assembleDebug
           cp app/build/outputs/apk/full/release/app-full-release.apk wren.apk
+          cp watch-app/build/outputs/apk/release/watch-release.apk wren-watch.apk
+          mkdir -p testing && cp watch-app/build/outputs/apk/debug/watch-debug.apk testing/wren-watch-debug.apk
 
-      - name: Check the APK
+      - name: Check the APKs
         run: |
           python3 tools/check_apk.py wren.apk
+          python3 tools/check_apk.py --watch wren-watch.apk
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$tools/apksigner" verify --print-certs wren.apk
-          "$tools/aapt2" dump badging wren.apk | grep -E "^(package|minSdkVersion|targetSdkVersion|native-code)"
+          for a in wren.apk wren-watch.apk; do
+            "$tools/apksigner" verify --print-certs $a
+            "$tools/aapt2" dump badging $a | grep -E "^(package|minSdkVersion|targetSdkVersion|native-code)"
+          done
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wren-apk
-          path: wren.apk
+          path: |
+            wren.apk
+            wren-watch.apk
           retention-days: 14
+      # the watch app with a made-up phone inside, for the emulator below
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: github.event_name == 'pull_request'
+        with:
+          name: wren-watch-debug
+          path: testing/wren-watch-debug.apk
+          retention-days: 3
 
       - name: Publish the preview
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
@@ -100,8 +114,8 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$TAG" wren.apk --prerelease --target "$SHA" --title "Preview of pull request ${{ github.event.number }}" \
-            --notes "Built from $SHA, to try before merging. $SIGNED"
+          gh release create "$TAG" wren.apk wren-watch.apk --prerelease --target "$SHA" --title "Preview of pull request ${{ github.event.number }}" \
+            --notes "Built from $SHA, to try before merging. wren.apk is for the phone, wren-watch.apk for a watch with Wear OS (docs/WATCH.md). $SIGNED"
 
       - name: Publish the release
         if: github.ref == 'refs/heads/main'
@@ -112,8 +126,8 @@ jobs:
           if gh release view "v$version" >/dev/null 2>&1; then
             echo "::notice::v$version is out already. Raise VERSION and VERSION_CODE in BuildInfo.java to release this."
           else
-            gh release create "v$version" wren.apk --target "$GITHUB_SHA" --title "Wren $version" \
-              --notes "$SIGNED"
+            gh release create "v$version" wren.apk wren-watch.apk --target "$GITHUB_SHA" --title "Wren $version" \
+              --notes "wren.apk is for the phone, wren-watch.apk for a watch with Wear OS (docs/WATCH.md). $SIGNED"
           fi
 
   # Wren started in an emulator: it opens every screen and looks for crashes. Only for pull requests, before a merge.
@@ -121,7 +135,7 @@ jobs:
     needs: apk
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -131,21 +145,64 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          image="system-images;android-34;google_apis;x86_64"
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" emulator platform-tools "$image" </dev/null | tail -1
-          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n wren -k "$image" -d pixel_6
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd wren -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
-          sleep 10; kill -0 $! || { cat emulator.log; exit 1; }
-          timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -20 emulator.log; exit 1; }
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          tools/emulator.sh phone 5554 "system-images;android-34;google_apis;x86_64" pixel_6 4096
       - name: Open every screen
         run: tools/smoke_test.sh wren.apk smoke
       - name: Hands-free chat and "Hey Wren"
         run: tools/smoke_voice.sh smoke
+      - name: Move from the last release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p before && gh release download --repo "$GITHUB_REPOSITORY" --pattern wren.apk --dir before
+          tools/smoke_move.sh before/wren.apk wren.apk smoke
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: smoke
+          path: smoke
+          retention-days: 7
+
+  # The watch app in a Wear OS emulator, and then with the phone app in a second one, over a Bluetooth the two share.
+  watch:
+    needs: apk
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      WATCH: emulator-5554
+      PHONE: emulator-5556
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: wren-*
+          merge-multiple: true
+      - name: Start the watch
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          free -m | head -2; nproc
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "ANDROID_AVD_HOME=$RUNNER_TEMP/avd" >> "$GITHUB_ENV"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          tools/emulator.sh watch 5554 "system-images;android-34;android-wear;x86_64" wearos_large_round 1536
+      - name: Open every screen of the watch app
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: tools/smoke_watch.sh wren-watch.apk wren-watch-debug.apk smoke
+      - name: Start a phone beside it
+        if: always()
+        run: tools/emulator.sh phone 5556 "system-images;android-34;google_apis;x86_64" pixel_6 3072
+      - name: Add the watch to the phone
+        if: always()
+        run: tools/pair_test.sh wren.apk wren-watch.apk wren-watch-debug.apk smoke
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: smoke-watch
           path: smoke
           retention-days: 7

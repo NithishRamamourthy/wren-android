@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Links in Wren's Linux and the app's own reading and writing there (LinuxPath), in a folder made here.
 #   tools/linux-path-test.sh     needs a JDK (javac and java, 8 or newer)
 set -eu

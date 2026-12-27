@@ -1,5 +1,5 @@
 #!/bin/bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # One-time setup of the Android build tools inside Wren's Linux (about 400 MB). Safe to run again.
 #   aapt2/zipalign: Alpine's android-build-tools (edge/testing, built for ARM)
 #   javac: OpenJDK 17;  d8 + apksigner: Google's build-tools jars;  android.jar: the Android 36 platform

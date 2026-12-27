@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** Stand-ins for what Untrusted names of the rest of Wren (tools/chat-words-test.sh). */

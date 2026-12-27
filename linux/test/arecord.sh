@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # arecord, Wren's stand-in recorder: what it asks for on the microphone's socket, and that it passes the sound on.
 # A small stand-in for busybox's nc and for the app (python3).
 set -u

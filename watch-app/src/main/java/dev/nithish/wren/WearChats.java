@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Activity;
@@ -20,7 +21,7 @@ public class WearChats extends WearScreen {
         list = list(30, 100, 42, 10);
         head(list, find.isEmpty() ? getText(R.string.wear_chats) : find);
         if (find.isEmpty()) {
-            list.addView(new WearRow(this, getText(R.string.wear_new_chat)).icon(R.drawable.ms_add, WearUi.DARK).fill(WearUi.ORANGE, WearUi.DARK)
+            list.addView(new WearRow(this, getText(R.string.wear_new_chat)).icon(R.drawable.ms_add, WearUi.DARK).fill(WearUi.ACCENT, WearUi.DARK)
                     .to(() -> WearList.open(this, WearList.FRESH)));
         }
         boolean talks = WearMic.has(this) && link.state != null && link.state.talk;
@@ -76,7 +77,7 @@ public class WearChats extends WearScreen {
             String under = asks ? x.status.isEmpty() ? getString(R.string.wear_waits) : x.status
                     : x.running ? x.status.isEmpty() ? getString(R.string.wear_working) : x.status : x.preview.isEmpty() ? x.ago : x.preview;
             r.title(x.title).tile(WearUi.letters(x.agent), x.color)
-                    .sub(under, asks || x.running ? WearUi.ORANGE : x.unread ? WearUi.TEXT : WearUi.MUTED);
+                    .sub(under, asks || x.running ? WearUi.ACCENT : x.unread ? WearUi.TEXT : WearUi.MUTED);
             r.to(() -> {
                 WearState s = link.state;
                 // (what a helper asks waits in this chat, too)

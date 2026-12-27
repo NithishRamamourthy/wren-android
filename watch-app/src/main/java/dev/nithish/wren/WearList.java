@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -186,7 +187,7 @@ public class WearList extends WearScreen {
     private void waiting() {
         if (!error.isEmpty()) {
             WearTrouble.page(this, page, R.drawable.wear_face_sad, error, null,
-                    WearUi.round(this, R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_try_again, () -> {
+                    WearUi.round(this, R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_try_again, () -> {
                         error = "";
                         asked = false;
                         ask();
@@ -194,7 +195,7 @@ public class WearList extends WearScreen {
                     }));
             return;
         }
-        rim(page).arc(WearUi.ORANGE, -60, 120).turning(true);
+        rim(page).arc(WearUi.ACCENT, -60, 120).turning(true);
         LinearLayout l = middle(page, 110, 60, 14);
         l.addView(WearUi.face(this, R.drawable.wear_face_work, 128));
     }
@@ -263,7 +264,7 @@ public class WearList extends WearScreen {
     @Override
     void asking() {
         if (changing == null) return;
-        changing.sub(getText(R.string.wear_confirm), WearUi.ORANGE);
+        changing.sub(getText(R.string.wear_confirm), WearUi.ACCENT);
         stayOn(60_000);
     }
 
@@ -359,7 +360,7 @@ public class WearList extends WearScreen {
         } else {
             head(l, getText(R.string.wear_type));
         }
-        row(l, getText(R.string.wear_new_chat)).icon(R.drawable.ms_add, WearUi.DARK).fill(WearUi.ORANGE, WearUi.DARK).to(() -> type(null));
+        row(l, getText(R.string.wear_new_chat)).icon(R.drawable.ms_add, WearUi.DARK).fill(WearUi.ACCENT, WearUi.DARK).to(() -> type(null));
     }
 
     /**
@@ -427,7 +428,7 @@ public class WearList extends WearScreen {
     }
 
     private static WearRow sign(WearRow r, String agent) {
-        if (AUTO.equals(agent)) return r.icon(R.drawable.ms_auto_awesome, WearUi.ORANGE);
+        if (AUTO.equals(agent)) return r.icon(R.drawable.ms_auto_awesome, WearUi.ACCENT);
         return r.tile(WearUi.letters(agent), WearUi.agent(agent));
     }
 
@@ -448,7 +449,7 @@ public class WearList extends WearScreen {
         who(l);
         places(l);
         if (WearType.possible(this)) {
-            row(l, getText(R.string.wear_type)).icon(R.drawable.wear_keyboard, WearUi.ORANGE).to(() -> {
+            row(l, getText(R.string.wear_type)).icon(R.drawable.wear_keyboard, WearUi.ACCENT).to(() -> {
                 if (isFinishing()) return;
                 WearType.open(this, WearTalk.say(this, null, chosen()).putExtra(WearTalk.AGENT, named(array(data, "agents"), now("agent"))));
                 finish();
@@ -483,7 +484,7 @@ public class WearList extends WearScreen {
             if (x == null) continue;
             String id = WearState.text(x, "id");
             WearRow r = sign(row(l, WearState.text(x, "name")).sub(WearState.text(x, "about")), id);
-            if (id.equals(now)) r.tail(R.drawable.ms_check, WearUi.ORANGE);
+            if (id.equals(now)) r.tail(R.drawable.ms_check, WearUi.ACCENT);
             r.to(() -> {
                 // (another agent has other models)
                 if (chat == null) {
@@ -509,7 +510,7 @@ public class WearList extends WearScreen {
             }
             String id = WearState.text(x, "id");
             WearRow r = row(l, WearState.text(x, "name")).twoLines();
-            if (id.equals(now)) r.tail(R.drawable.ms_check, WearUi.ORANGE);
+            if (id.equals(now)) r.tail(R.drawable.ms_check, WearUi.ACCENT);
             r.to(() -> {
                 // (another model may not think as hard as was chosen)
                 if (chat == null && key.equals("model")) fresh.remove("effort");
@@ -600,7 +601,7 @@ public class WearList extends WearScreen {
                 r.arc(m.color, from + 5, step - 10);
                 from += step;
             }
-            WearRow row = row(l, m.name).sub(m.state, m.running ? WearUi.ORANGE : WearUi.MUTED).tile(WearUi.letters(m.agent), m.color);
+            WearRow row = row(l, m.name).sub(m.state, m.running ? WearUi.ACCENT : WearUi.MUTED).tile(WearUi.letters(m.agent), m.color);
             if (!m.chat.isEmpty()) row.to(() -> {
                 if (m.chat.equals(chat)) WearChat.open(this, chat);
                 else WearChat.member(this, m.chat);
@@ -627,12 +628,12 @@ public class WearList extends WearScreen {
             if (x == null) continue;
             boolean on = x.optBoolean("on"), runs = x.optBoolean("running");
             row(l, WearState.text(x, "name")).sub(runs ? getText(R.string.wear_working) : on ? WearState.text(x, "when") : getText(R.string.wear_off),
-                            runs ? WearUi.ORANGE : WearUi.MUTED)
-                    .icon(R.drawable.ms_schedule, on ? WearUi.ORANGE : WearUi.MUTED)
+                            runs ? WearUi.ACCENT : WearUi.MUTED)
+                    .icon(R.drawable.ms_schedule, on ? WearUi.ACCENT : WearUi.MUTED)
                     .to(() -> startActivity(new Intent(this, WearList.class).putExtra(PAGE, ROUTINE).putExtra(ITEM, WearState.text(x, "id"))));
         }
         if (WearMic.has(this)) {
-            row(l, getText(R.string.wear_new_routine)).icon(R.drawable.ms_mic_fill, WearUi.DARK).fill(WearUi.ORANGE, WearUi.DARK)
+            row(l, getText(R.string.wear_new_routine)).icon(R.drawable.ms_mic_fill, WearUi.DARK).fill(WearUi.ACCENT, WearUi.DARK)
                     .to(() -> startActivity(WearTalk.say(this, null, null).putExtra(WearTalk.HEAD, R.string.wear_new_routine)));
         } else if (a.length() == 0) {
             l.addView(WearUi.line(this, getText(R.string.wear_none), 27, WearUi.MUTED, 400));
@@ -655,7 +656,7 @@ public class WearList extends WearScreen {
         TextView when = WearUi.clip(WearUi.line(this, about.isEmpty() ? WearState.text(x, "when") : about, 27, WearUi.TEXT2, 400), 4);
         when.setPadding(0, 0, 0, WearUi.px(8));
         l.addView(when);
-        WearRow run = row(l, getText(R.string.wear_run_now)).icon(R.drawable.ms_auto_awesome, WearUi.DARK).fill(WearUi.ORANGE, WearUi.DARK);
+        WearRow run = row(l, getText(R.string.wear_run_now)).icon(R.drawable.ms_auto_awesome, WearUi.DARK).fill(WearUi.ACCENT, WearUi.DARK);
         run.to(() -> change(run, WearLink.json("routine", "routine", id, "do", "run"), R.string.wear_started, this::finish));
         // (saved steps have no time of their own, so there is nothing to switch)
         WearRow on = !x.optBoolean("canSwitch", true) ? null : row(l, getText(R.string.wear_on)).toggle(x.optBoolean("on"));
@@ -690,7 +691,7 @@ public class WearList extends WearScreen {
         for (int i = 0; i < a.length() && !many; i++) {
             JSONObject x = a.optJSONObject(i);
             if (x == null || !x.has("percent")) continue;
-            rim(page).size(radius[rings++], 20).arc(WearUi.color(WearState.text(x, "color"), WearUi.ORANGE), 0,
+            rim(page).size(radius[rings++], 20).arc(WearUi.color(WearState.text(x, "color"), WearUi.ACCENT), 0,
                     360 * Math.min(100, Math.max(0, x.optInt("percent"))) / 100f);
         }
         LinearLayout l = many ? list(30, 90, 92, 6) : list(112, 100, 92, 6);
@@ -698,7 +699,7 @@ public class WearList extends WearScreen {
         for (int i = 0; i < a.length(); i++) {
             JSONObject x = a.optJSONObject(i);
             if (x == null) continue;
-            int color = WearUi.color(WearState.text(x, "color"), WearUi.ORANGE), percent = x.optInt("percent");
+            int color = WearUi.color(WearState.text(x, "color"), WearUi.ACCENT), percent = x.optInt("percent");
             if (x.has("percent")) l.addView(WearUi.line(this, NumberFormat.getPercentInstance().format(percent / 100.0), 54, color, 700));
             if (x.has("percent") && many) l.addView(used(color, percent));
             String until = WearState.text(x, "until"), name = WearState.text(x, "name");
@@ -749,7 +750,7 @@ public class WearList extends WearScreen {
                 }
             });
         } else {
-            row(l, getText(R.string.wear_connect)).icon(R.drawable.ms_smartphone, WearUi.ORANGE).to(() -> startActivity(new Intent(this, WearPair.class)));
+            row(l, getText(R.string.wear_connect)).icon(R.drawable.ms_smartphone, WearUi.ACCENT).to(() -> startActivity(new Intent(this, WearPair.class)));
         }
         if (WearLink.debuggable(this)) testing(l);
     }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE. -->
 <!-- Wren on a watch: its whole manifest. It is a window to the Wren on the phone, over Bluetooth, and no more: no INTERNET,
-     as nothing in it uses the network, and tools/guard.py refuses every permission that isn't here. It has no native
-     libraries: extractNativeLibs is only here because Gradle adds it, and the phone build must make the same. -->
+     as nothing in it uses the network, and tools/check_apk.py refuses every permission that isn't here. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.hardware.type.watch" />
@@ -36,7 +36,6 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/no_backup"
         android:supportsRtl="true"
-        android:extractNativeLibs="false"
         android:theme="@style/WearTheme">
 
         <!-- It does nothing without Wren on the phone -->

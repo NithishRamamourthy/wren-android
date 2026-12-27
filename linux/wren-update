@@ -1,5 +1,5 @@
 #!/bin/sh
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Brings an agent installed from npm to npm's newest version (Check for updates on its page, Update in a chat's agent
 # menu: Account.update runs this). The new version is installed beside the one in use, tried there, and only then put
 # in its place, where it must answer again before the old one goes: until then the old one can always come back, so

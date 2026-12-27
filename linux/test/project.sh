@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # What a project folder may start (linux/wren-run), with stand-ins for the agents that write down how they were
 # called: with Linux tools off, and in a notification rule's run, none of the project's own hooks, MCP servers and
 # plugins, but its instructions; with them on, everything as the agent does it by itself.

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # What comes in from outside: a file another app shares (FilesProvider.theirs), text pasted in the Terminal
 # (TermSession.pasted), the addresses of a download server of one's own (Mirrors.address, npm).
 #   tools/input-rules-test.sh     needs a JDK (javac and java, 8 or newer)

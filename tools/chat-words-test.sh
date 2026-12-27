@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # What an agent is told of a chat it takes over or of its team (ChatWords), and what the reviewer of its steps is asked
 # (ReviewWords): no text in there passes for another speaker's or for the user's own.
 #   tools/chat-words-test.sh     needs a JDK (javac and java, 8 or newer)

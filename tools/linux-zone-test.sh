@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The phone's time zone in Wren's Linux (LinuxZone), on a stand-in for Android's zone file and an empty Linux, and the
 # times programs there print (FreeUsage.iso). Needs a JDK (javac and java, 8 or newer) and python3, which reads the
 # zone files as a program in the Linux would.

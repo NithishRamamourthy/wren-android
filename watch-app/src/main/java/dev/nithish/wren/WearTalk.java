@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.Manifest;
@@ -359,7 +360,7 @@ public class WearTalk extends WearScreen implements WearMic.Ear {
         float bottom = WearUi.low(26, 13);
         View cancel = WearUi.round(this, R.drawable.ms_close, 42, WearUi.TEXT, 84, WearUi.BUTTON, R.string.wear_cancel, this::finish);
         if (stage == Stage.START || stage == Stage.THINK) {
-            rim(page).arc(WearUi.ORANGE, -60, 120).turning(true);
+            rim(page).arc(WearUi.ACCENT, -60, 120).turning(true);
             LinearLayout l = middle(page, 58, 60, 10);
             l.addView(WearUi.face(this, stage == Stage.START ? R.drawable.wear_face : R.drawable.wear_face_work, 128));
             boolean on = link.at == WearLink.At.ON;
@@ -367,7 +368,7 @@ public class WearTalk extends WearScreen implements WearMic.Ear {
                     36, WearUi.TEXT, 600));
             bar(page, bottom, 28, cancel);
         } else if (stage == Stage.LISTEN) {
-            WearRim r = rim(page).arc(WearUi.ORANGE, 0, 360);
+            WearRim r = rim(page).arc(WearUi.ACCENT, 0, 360);
             LinearLayout l = middle(page, 58, 50, 10);
             l.addView(WearUi.face(this, R.drawable.wear_face_listen, WearUi.low(128, 104)));
             title = WearUi.line(this, getText(R.string.wear_listening), 36, WearUi.TEXT, 600);
@@ -375,7 +376,7 @@ public class WearTalk extends WearScreen implements WearMic.Ear {
             l.addView(title);
             l.addView(new Bars(this, r), new LinearLayout.LayoutParams(WearUi.px(172), WearUi.px(60)));
             bar(page, bottom, 28, cancel,
-                    WearUi.round(this, R.drawable.ms_check, 52, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_done, this::done));
+                    WearUi.round(this, R.drawable.ms_check, 52, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_done, this::done));
         } else if (stage == Stage.NO) {
             boolean type = WearType.possible(this) && !getIntent().getBooleanExtra(FIND, false);
             boolean asked = noMic && !allowed();
@@ -384,7 +385,7 @@ public class WearTalk extends WearScreen implements WearMic.Ear {
                         WearType.open(this, new Intent(getIntent()));
                         finish();
                     }) : cancel,
-                    WearUi.round(this, asked ? R.drawable.ms_tune : R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ORANGE,
+                    WearUi.round(this, asked ? R.drawable.ms_tune : R.drawable.wear_again, 50, WearUi.DARK, 100, WearUi.ACCENT,
                             asked ? R.string.wear_allow : R.string.wear_try_again, () -> {
                                 // (after two refusals Android doesn't ask any more, and then only its settings help)
                                 if (!asked || shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) again();
@@ -404,20 +405,20 @@ public class WearTalk extends WearScreen implements WearMic.Ear {
                 : head != 0 ? getText(head) : getIntent().hasExtra(CARD) ? getText(R.string.wear_answer)
                 : x != null ? x.title : chat != null ? "" : with == null ? getText(R.string.wear_new_chat) : getString(R.string.wear_new_with, with);
         LinearLayout l = list(74, 150, 54, 14);
-        l.addView(WearUi.clip(WearUi.line(this, where, 24, note.isEmpty() ? x != null ? x.color : WearUi.ORANGE : WearUi.RED, 600), 3));
+        l.addView(WearUi.clip(WearUi.line(this, where, 24, note.isEmpty() ? x != null ? x.color : WearUi.ACCENT : WearUi.RED, 600), 3));
         // long words get smaller, so that more of them can be seen before they go
         l.addView(WearUi.line(this, text, text.length() > 90 ? 27 : 34, WearUi.TEXT, 600));
         fade(170);
         WearRim r = rim(page);
         if (stage == Stage.SENDING) {
-            r.arc(WearUi.ORANGE, -60, 120).turning(true);
+            r.arc(WearUi.ACCENT, -60, 120).turning(true);
             return;
         }
-        if (goes) r.clock(WearUi.ORANGE, COUNT_MS, COUNT_MS);
+        if (goes) r.clock(WearUi.ACCENT, COUNT_MS, COUNT_MS);
         bar(page, bottom, 28, WearMic.has(this) && !getIntent().hasExtra(TEXT)
                         ? WearUi.round(this, R.drawable.wear_again, 42, WearUi.TEXT, 84, WearUi.BUTTON, R.string.wear_say_again, this::again)
                         : WearUi.round(this, R.drawable.ms_close, 42, WearUi.TEXT, 84, WearUi.BUTTON, R.string.wear_cancel, this::finish),
-                WearUi.round(this, R.drawable.ms_arrow_upward, 52, WearUi.DARK, 100, WearUi.ORANGE, R.string.wear_send, this::send));
+                WearUi.round(this, R.drawable.ms_arrow_upward, 52, WearUi.DARK, 100, WearUi.ACCENT, R.string.wear_send, this::send));
     }
 
     /** Ten bars that show that the microphone hears something. */
@@ -430,7 +431,7 @@ public class WearTalk extends WearScreen implements WearMic.Ear {
         Bars(Context c, WearRim rim) {
             super(c);
             this.rim = rim;
-            paint.setColor(WearUi.ORANGE);
+            paint.setColor(WearUi.ACCENT);
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         }
 

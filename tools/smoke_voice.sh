@@ -103,14 +103,7 @@ adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 1
 adb logcat -d > "$out/logcat-voice.txt"
 # the pictures, small, in the log too: for whoever can read that but not download the files
 python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --break-system-packages pillow
-python3 - "$out" <<'P'
-import base64, io, sys
-from PIL import Image
-for n in ("92-voice-settings", "93-hey-wren-settings", "94-hands-free", "95-hands-free-later"):
-    m = Image.open(f"{sys.argv[1]}/{n}.png").convert("RGB"); m.thumbnail((420, 940))
-    b = io.BytesIO(); m.save(b, "JPEG", quality=40)
-    print("PICTURE", n, base64.b64encode(b.getvalue()).decode())
-P
+python3 tools/pictures_in_log.py "$out" 92-voice-settings+93-hey-wren-settings+94-hands-free+95-hands-free-later
 if adb logcat -d -b crash | grep -A25 "Process: $pkg" > "$out/crashes-voice.txt"; then echo "── Wren crashed"; head -80 "$out/crashes-voice.txt"; exit 1; fi
 if [ $failed = 1 ]; then grep -iE "wren|AudioRecord|AudioPolicy|AudioFlinger" "$out/logcat-voice.txt" | grep -vE "ImeTracker|WindowManager|AudioFlinger: mixer" | tail -60 | cut -c1-220; adb shell dumpsys audio | grep -iA12 "recording activity" | cut -c1-220 | head -40; fi
 [ $failed = 0 ] && echo "No crash, all as expected"

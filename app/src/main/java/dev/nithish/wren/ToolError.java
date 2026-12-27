@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** What an agent is told of a tool that failed. Plain Java, so tools/tool-error-test.sh runs it on a computer. */

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Ending what Wren keeps running in its Linux (LinuxRuns), on real processes: all of a session goes, also a program
 # that left its tree or ignores SIGTERM, and another session stays.
 #   tools/linux-runs-test.sh          with a stand-in for proot, which ignores SIGTERM as proot does

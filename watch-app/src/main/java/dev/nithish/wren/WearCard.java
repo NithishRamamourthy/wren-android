@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Intent;
@@ -145,7 +146,7 @@ public class WearCard extends WearScreen {
         if (result != 0) {
             result();
         } else if (asking) {
-            rim(page).arc(WearUi.ORANGE, -60, 120).turning(true);
+            rim(page).arc(WearUi.ACCENT, -60, 120).turning(true);
             LinearLayout l = middle(page, 110, 60, 14);
             l.addView(WearUi.face(this, R.drawable.wear_face_work, 128));
             l.addView(WearUi.line(this, getText(R.string.wear_moment), 34, WearUi.TEXT, 600));
@@ -168,9 +169,9 @@ public class WearCard extends WearScreen {
 
     /** Only the phone may answer this one, and the watch isn't told more. */
     private void phone() {
-        rim(page).arc(WearUi.ORANGE, 0, 360);
+        rim(page).arc(WearUi.ACCENT, 0, 360);
         LinearLayout l = middle(page, 74, 40, 16);
-        View icon = WearUi.icon(this, R.drawable.ms_smartphone, 96, WearUi.ORANGE);
+        View icon = WearUi.icon(this, R.drawable.ms_smartphone, 96, WearUi.ACCENT);
         l.addView(icon);
         l.addView(WearUi.line(this, getText(R.string.wear_on_phone), 34, WearUi.TEXT, 700));
         l.addView(WearUi.line(this, getText(R.string.wear_on_phone_sub), 26, WearUi.TEXT2, 400));
@@ -182,7 +183,7 @@ public class WearCard extends WearScreen {
     /** Who asks: the chat's agent in its colour, or for a team's member and another session the name the phone gives. */
     private TextView who() {
         WearState.Chat x = link.state.chat(card.chat);
-        return WearUi.clip(WearUi.line(this, x == null ? card.title : getString(R.string.wear_asks, x.name), 25, x == null ? WearUi.ORANGE : x.color, 600), 2);
+        return WearUi.clip(WearUi.line(this, x == null ? card.title : getString(R.string.wear_asks, x.name), 25, x == null ? WearUi.ACCENT : x.color, 600), 2);
     }
 
     private void choose() {
@@ -193,7 +194,7 @@ public class WearCard extends WearScreen {
         q.setPadding(WearUi.px(14), 0, WearUi.px(14), WearUi.px(8));
         l.addView(q);
         if (!card.open) { // (a step on the phone comes first)
-            l.addView(WearUi.line(this, getText(R.string.wear_on_phone), 27, WearUi.ORANGE, 600));
+            l.addView(WearUi.line(this, getText(R.string.wear_on_phone), 27, WearUi.ACCENT, 600));
             return;
         }
         for (String option : card.options) {
@@ -201,12 +202,12 @@ public class WearCard extends WearScreen {
         }
         Intent own = WearTalk.say(this, card.chat, null).putExtra(WearTalk.CARD, card.id);
         if (WearMic.has(this) && link.state.talk) {
-            l.addView(new WearRow(this, getText(R.string.wear_say_else)).icon(R.drawable.ms_mic_fill, WearUi.ORANGE).to(() -> {
+            l.addView(new WearRow(this, getText(R.string.wear_say_else)).icon(R.drawable.ms_mic_fill, WearUi.ACCENT).to(() -> {
                 if (!early()) startActivity(own);
             }));
         }
         if (WearType.possible(this)) {
-            l.addView(new WearRow(this, getText(R.string.wear_type)).icon(R.drawable.wear_keyboard, WearUi.ORANGE).to(() -> {
+            l.addView(new WearRow(this, getText(R.string.wear_type)).icon(R.drawable.wear_keyboard, WearUi.ACCENT).to(() -> {
                 if (!early()) WearType.open(this, own);
             }));
         }
@@ -232,9 +233,9 @@ public class WearCard extends WearScreen {
             l.addView(box);
         }
         boolean yes = !"phone".equals(card.approve), locked = WearState.Card.UNLOCK.equals(card.approve);
-        if (!yes || locked) l.addView(WearUi.line(this, getText(yes ? R.string.wear_unlock : R.string.wear_approve_phone), 24, WearUi.ORANGE, 600));
+        if (!yes || locked) l.addView(WearUi.line(this, getText(yes ? R.string.wear_unlock : R.string.wear_approve_phone), 24, WearUi.ACCENT, 600));
         if (card.ends > 0) {
-            TextView t = WearUi.line(this, getText(R.string.wear_by_itself), 24, WearUi.ORANGE, 600);
+            TextView t = WearUi.line(this, getText(R.string.wear_by_itself), 24, WearUi.ACCENT, 600);
             t.setGravity(Gravity.CENTER);
             t.setPadding(WearUi.px(8), WearUi.px(8), WearUi.px(8), WearUi.px(8));
             t.setBackground(WearUi.press(WearUi.CARD, WearUi.px(30), 0));
@@ -259,7 +260,7 @@ public class WearCard extends WearScreen {
         // (behind the text: a list that is longer than the screen has its scroll bar on the ring)
         page.removeView(r);
         page.addView(r, 0);
-        if (card.ends > 0) r.clock(WearUi.ORANGE, card.ends - SystemClock.elapsedRealtime(), card.lasts);
-        else r.arc(WearUi.ORANGE, 0, 360);
+        if (card.ends > 0) r.clock(WearUi.ACCENT, card.ends - SystemClock.elapsedRealtime(), card.lasts);
+        else r.arc(WearUi.ACCENT, 0, 360);
     }
 }

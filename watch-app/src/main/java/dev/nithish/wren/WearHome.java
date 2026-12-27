@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Intent;
@@ -110,7 +111,7 @@ public class WearHome extends WearScreen {
         boolean asks = on && link.state != null && (link.state.card != null || link.state.phoneCard);
         WearUi.set(label, getText(!on ? R.string.wear_connecting : asks ? R.string.wear_waits
                 : WearMic.has(this) ? R.string.wear_tap_talk : R.string.wear_tap_type));
-        label.setTextColor(asks ? WearUi.ORANGE : WearUi.TEXT);
+        label.setTextColor(asks ? WearUi.ACCENT : WearUi.TEXT);
         WearUi.tap(label, asks ? () -> startActivity(new Intent(this, WearCard.class)) : null);
         StringBuilder now = new StringBuilder();
         boolean calls = false;
@@ -121,7 +122,7 @@ public class WearHome extends WearScreen {
             n++;
             now.append(x.color).append(' ');
         }
-        chats.setColorFilter(calls ? WearUi.ORANGE : WearUi.TEXT);
+        chats.setColorFilter(calls ? WearUi.ACCENT : WearUi.TEXT);
         if (now.toString().equals(ring)) return;
         ring = now.toString();
         rim.clear();

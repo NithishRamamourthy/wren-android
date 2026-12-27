@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The effort of each member of a chat's team (TeamEffort): kept through save and load, dropped where a new model lacks
 # the level, and what a member never picked for works on.
 #   tools/teameffort-test.sh     needs a JDK (javac and java, 8 or newer)

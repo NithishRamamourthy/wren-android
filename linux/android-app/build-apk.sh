@@ -1,5 +1,5 @@
 #!/bin/bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Build a signed APK from a plain-Java Android project, on the phone, without Gradle.
 #   build-apk.sh <project-dir>
 # Project layout:

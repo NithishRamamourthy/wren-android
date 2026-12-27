@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import java.io.ByteArrayOutputStream;
@@ -53,16 +54,15 @@ import javax.crypto.spec.SecretKeySpec;
  * Nothing here has a time limit, as a Bluetooth read has none: the caller closes the socket from another thread, and what
  * waited ends with an IOException. Every IOException means that this connection is over, except TooBig. A Refused says why.
  *
- * Plain Java with nothing of Android in it, so tools/watch-wire-test.sh runs it on a computer, and only what Android 6 has
- * (tools/api_check.py looks at the finished watch app).
+ * Plain Java with nothing of Android in it, so tools/watch-wire-test.sh runs it on a computer.
  */
 final class WatchWire {
     /**
      * The services the phone listens on and the watch connects to: the full Wren's, and Wren Code's. With one for both, a
      * watch would reach whichever of the two apps began to listen first (Edition.WATCH_SERVICE). They never change.
      */
-    static final UUID SERVICE = UUID.fromString("a2a88b5f-61d5-4495-8caf-5b6028c7c869"),
-            SERVICE_CODE = UUID.fromString("668019e1-f4b3-47c0-8c1e-045b3073625e");
+    static final UUID SERVICE = UUID.fromString("a2851d6b-b56a-43b1-8dfa-753f330857b8"),
+            SERVICE_CODE = UUID.fromString("79ab916b-e66a-4eb8-9e10-d17f72fdb6c5");
     /** The oldest and the newest version of the protocol this class speaks. */
     static final int LOW = 1, HIGH = 1;
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Models on this phone (Wren's OnPhone) and Parakeet's speech to text: fetches llama.cpp's engine, the models,
 # sherpa-onnx's libraries and the speech model, each checked against its SHA-256.
 #   onphone-get engine <url> <sha256>              llama.cpp's official Android build → $D/tmp/engine.tgz, which

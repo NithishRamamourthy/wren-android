@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # What Wren's settings hold of its chats, as a backup takes it (BackupWords): nothing of an incognito chat. And a
 # backup's chats as a restore puts them on the phone (BackupChats), from any version.
 #   tools/backup-words-test.sh     needs a JDK (javac and java, 8 or newer)

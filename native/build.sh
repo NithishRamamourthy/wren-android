@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Builds Wren's native libraries for arm64 Android, all from source, into app/src/main/jniLibs/arm64-v8a:
 #   libproot.so + libproot-loader.so  PRoot (Termux's fork), runs the built-in Linux
 #   libtalloc.so                      talloc, PRoot's memory allocator

@@ -1,3 +1,4 @@
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 /** See tools/stroke-press-test.sh. A 1080 x 2400 screen at density 3, with a button 900 wide and 150 high. */

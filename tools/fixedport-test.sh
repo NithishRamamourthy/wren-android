@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The fixed port of background mode (FixedPort): its shell lines, run by sh with a stand-in adb.
 #   tools/fixedport-test.sh     needs a JDK (javac and java, 8 or newer)
 set -eu

@@ -46,6 +46,7 @@ android {
 
     // One app from two source sets. main: the chats, the agents and the Linux they run in, the way Buddy lays them out.
     // full: phone control and everything built on it, with a manifest of its own that Gradle merges into main's.
+    // src/watch, how the phone and the watch app talk, is in both apps.
     flavorDimensions += "app"
     productFlavors {
         create("full") {
@@ -56,7 +57,7 @@ android {
     sourceSets {
         getByName("main") {
             java.directories.clear()
-            java.directories.addAll(listOf("src/main/java", "../third_party/jlatexmath/java").map { file(it).path })
+            java.directories.addAll(listOf("src/main/java", "src/watch/java", "../third_party/jlatexmath/java").map { file(it).path })
             // app/src/engine is made by tools/engine_for_gradle.sh; without it the app has no Qwen4 engine
             assets.directories.addAll(listOf(file("src/engine/assets").path))
             jniLibs.directories.addAll(listOf(file("src/engine/jniLibs").path))

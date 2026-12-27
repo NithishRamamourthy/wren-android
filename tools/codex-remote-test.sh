@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # The Codex session (linux/codex-remote) with a stand-in for codex, and what Wren makes of its lines (CodexRemote):
 # ready only once the server answers, connected only while ChatGPT is. Needs a JDK (javac and java, 8 or newer).
 #   tools/codex-remote-test.sh
