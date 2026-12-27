@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // Wren's phone tools over stdio: a small MCP server that passes each request on to Wren's own MCP server on the
 // phone, for MCP clients that start servers as commands instead of connecting to a URL. No dependencies.
 //

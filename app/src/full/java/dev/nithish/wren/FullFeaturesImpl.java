@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Activity;
@@ -35,6 +35,11 @@ final class FullFeaturesImpl implements FullFeatures {
     @Override
     public void settingsRows(SetupActivity a, String place, LinearLayout into) {
         FullSettings.rows(a, place, into);
+    }
+
+    @Override
+    public String settingsLine(Context c, String page) {
+        return FullSettings.line(c, page);
     }
 
     @Override

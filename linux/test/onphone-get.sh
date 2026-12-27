@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # onphone-get's downloads for Parakeet (stt-lib, stt-model) and what every download shares, offline: a stand-in curl
 # serves local files (resuming as curl -C - does) or fails the way curl does. Run by run.sh; exits 1 when a case fails.
 set -u

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 # Wren's stand-in for arecord (and SoX's rec): the phone's microphone as raw signed 16-bit PCM on stdout.
 # Lets Claude Code's /voice work in Wren's terminal. Only works while Wren's Terminal is on screen.
 #   arecord -f S16_LE -r 16000 -c 1 -t raw -q -
@@ -12,7 +12,8 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-tok=$(cat /root/.wren/mic-token 2>/dev/null) || { echo "arecord: Wren's microphone is off (open Wren's Terminal)" >&2; exit 1; }
+sock=${WREN_MIC_SOCKET:-/root/.wren/mic.sock}
+[ -S "$sock" ] || { echo "arecord: Wren's microphone is off (open Wren's Terminal)" >&2; exit 1; }
 # nc keeps reading after the request line; Claude Code stops recording by ending this process
-# (on the microphone port the app passes: each Wren app has its own, and the default is the full Wren's)
-{ echo "$tok $rate $ch"; exec sleep 2147483647; } | exec nc 127.0.0.1 "${WREN_MIC_PORT:-8786}"
+# (busybox's own nc, which takes a socket's path; the 1 is the port it wants to be told all the same)
+{ echo "$rate $ch"; exec sleep 2147483647; } | exec busybox nc "local:$sock" 1

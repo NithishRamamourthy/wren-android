@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 // Draws the web page for other devices (app/src/main/assets/web/index.html) without a browser: its script runs here with
 // a stand-in for the browser's document and for the phone's answers. It opens every view, then on a fresh page each time
 // presses every button, tick and list of that view. tools/web-caps-test.sh says what is checked and runs this:
@@ -362,6 +362,7 @@ function phone(app, t) {
       case '/web/ticket': return {t: 'x1'};
       case '/web/schedule': return {next: 'tomorrow'};
       case '/web/take-back': return {text: body.text};
+      case '/web/send-now': return {};
       case '/web/unsent': return {text: ''}; // (after Stop: the agent had every word)
       case '/web/set': case '/web/answer': case '/web/plan': case '/web/routine': case '/web/team': case '/web/fs': case '/web/next': case '/web/stop':
       case '/web/edit': case '/web/delete': case '/web/device-remove': case '/web/computer-remove': case '/web/computer-add': case '/web/close-screen':

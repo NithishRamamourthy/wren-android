@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Dialog;
@@ -570,7 +570,7 @@ public class FilesActivity extends Screen {
         if (here.equals(project)) list.addView(note(getString(R.string.files_project_here)), full());
         else if (chat != null && project == null && here.equals(work)) list.addView(note(getString(R.string.files_project_hint)), full());
         if (listError != null) list.addView(note(getString(R.string.files_list_failed, listError)), full());
-        else if (items.isEmpty() && jobsHere == 0) list.addView(note(getString(R.string.files_empty)), full());
+        else if (items.isEmpty() && jobsHere == 0) list.addView(note(getString(underAttachments() ? R.string.files_empty : R.string.files_empty_upload)), full());
         int n = Math.min(shown, items.size());
         for (int i = 0; i < n; i++) list.addView(entryRow(items.get(i)), full());
         if (n < items.size()) {

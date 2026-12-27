@@ -58,6 +58,9 @@ adb push "$T/wren.xml" $data/shared_prefs/wren.xml >/dev/null
 echo '{"id":"smoke","title":"Smoke","backend":"claude","dev":false,"messages":[]}' > "$T/smoke.json"
 adb push "$T/smoke.json" $data/files/chats/smoke.json >/dev/null
 adb shell "chown -R $own:$own $data/no_backup $data/shared_prefs $data/files/chats; chmod -R 700 $data/no_backup; restorecon -R $data"
+# (the system starts Wren again some seconds after a stop, for its Quick Settings tile: maybe before the chat was there)
+[ -n "$(adb shell pidof $pkg)" ] && echo "     Wren had started by itself meanwhile"
+adb shell am force-stop $pkg
 
 echo "The helper itself, on Android"
 lib=$(adb shell pm path $pkg | head -1 | tr -d '\r' | sed 's/^package://; s#/base.apk$#/lib/arm64#')
@@ -95,22 +98,18 @@ sleep 1; shot 94-hands-free
 said=$(for _ in 1 2 3; do adb shell dumpsys notification --noredact | grep -o "Hands-free chat with [A-Za-z ]*" | head -1; sleep 1; done | sort -u)
 check "it starts, with its notification" "Hands-free chat with Claude Code" "$said"
 sleep 5; shot 95-hands-free-later
+[ -n "$said" ] || { adb shell dumpsys activity activities | grep -m3 -E "ResumedActivity|Hist"; adb logcat -d | grep -E "Start proc .*$pkg|Killing .*$pkg|Force stopping $pkg" | tail; }
 adb logcat -d | grep -iE "toast|Hands-free" | grep -i "$pkg\|hands" | tail -3
-adb shell input keyevent SLEEP; sleep 3
-check "the screen off ends it" 0 "$(adb shell dumpsys notification --noredact | sed -n '/Notification List/,/^  *$/p' | grep -c 'Hands-free chat with')"
+adb shell input keyevent SLEEP
+talks() { adb shell dumpsys notification --noredact | sed -n '/Notification List/,/^  *$/p' | grep -c 'Hands-free chat with'; }
+for n in $(seq 15); do [ "$(talks)" = 0 ] && break; sleep 1; done # (Android is slow to say so in an emulator)
+check "the screen off ends it" 0 "$(talks)"; echo "     after $n s"
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 1
 
 adb logcat -d > "$out/logcat-voice.txt"
 # the pictures, small, in the log too: for whoever can read that but not download the files
 python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --break-system-packages pillow
-python3 - "$out" <<'P'
-import base64, io, sys
-from PIL import Image
-for n in ("92-voice-settings", "93-hey-wren-settings", "94-hands-free", "95-hands-free-later"):
-    m = Image.open(f"{sys.argv[1]}/{n}.png").convert("RGB"); m.thumbnail((420, 940))
-    b = io.BytesIO(); m.save(b, "JPEG", quality=40)
-    print("PICTURE", n, base64.b64encode(b.getvalue()).decode())
-P
+python3 tools/pictures_in_log.py "$out" 92-voice-settings+93-hey-wren-settings+94-hands-free+95-hands-free-later
 if adb logcat -d -b crash | grep -A25 "Process: $pkg" > "$out/crashes-voice.txt"; then echo "── Wren crashed"; head -80 "$out/crashes-voice.txt"; exit 1; fi
 if [ $failed = 1 ]; then grep -iE "wren|AudioRecord|AudioPolicy|AudioFlinger" "$out/logcat-voice.txt" | grep -vE "ImeTracker|WindowManager|AudioFlinger: mixer" | tail -60 | cut -c1-220; adb shell dumpsys audio | grep -iA12 "recording activity" | cut -c1-220 | head -40; fi
 [ $failed = 0 ] && echo "No crash, all as expected"

@@ -11,7 +11,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 
 <sub>Screenshots of Wren 0.3.0 in an Android emulator, before an agent was installed. The chats are samples written for the pictures. The approval card is a real one: a test program asked Wren to tap Send.</sub>
 
-**[Download](https://github.com/NithishRamamourthy/wren-android/releases/latest)** · [Install](#install) · [Guide](docs/GUIDE.md) · [All features](docs/FEATURES.md) · [What's new](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · Built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0)
+**[Download](https://github.com/NithishRamamourthy/wren-android/releases/latest)** · [Install](#install) · [Watch](docs/WATCH.md) · [Guide](docs/GUIDE.md) · [All features](docs/FEATURES.md) · [What's new](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · Built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0)
 
 ## What it does
 
@@ -25,6 +25,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 | **Automation** | Notification rules, scheduled tasks, and routines that repeat a task without the agent |
 | **Models on the phone** | Gemma 4 or Qwen3.5, which work offline once downloaded, or a server of your own |
 | **Linux tools** | Files, projects and commands, even Android apps built on the phone |
+| **On your watch** | Talk to it from a Galaxy Watch, follow a chat, stop it and answer its questions: [how to set it up](docs/WATCH.md) |
 | **Other devices** | Your chats in a computer's browser over Tailscale, and approved commands over SSH |
 | **Within reach** | A floating bubble, a Quick Settings tile, a home-screen widget and the assistant gesture |
 
@@ -55,13 +56,24 @@ Optional: an ElevenLabs voice for the replies, under Settings → Voice → **Vo
 
 More in [Setup in detail](docs/GUIDE.md#setup-in-detail).
 
+### On a watch
+
+Optional, for a Galaxy Watch 4 or later or another watch with Wear OS 3 or newer. Install `wren-watch.apk` from the same release on the watch, then add the watch on the phone under Settings → Tools and connections → **Other devices → Add a watch**. A computer makes it easier, but the phone alone should do: [step by step](docs/WATCH.md#install-it).
+
+<table>
+<tr><td width="25%"><img src="docs/pictures/watch-home.png" alt="Wren's face on a round watch, with Tap to talk"></td><td width="25%"><img src="docs/pictures/watch-chats.png" alt="A list of chats on the watch"></td><td width="25%"><img src="docs/pictures/watch-working.png" alt="A chat at work on the watch: what it does, its step and a Stop button"></td><td width="25%"><img src="docs/pictures/watch-question.png" alt="Claude Code asks on the watch whether to send a message, with Deny and Approve"></td></tr>
+<tr><td align="center" valign="top"><b>Talk</b><br>tap the face</td><td align="center" valign="top"><b>Chats</b><br>the ones on your phone</td><td align="center" valign="top"><b>Follow</b><br>or stop it</td><td align="center" valign="top"><b>Answer</b><br>its questions</td></tr>
+</table>
+
+<sub>The watch app in a Wear OS emulator, with sample chats.</sub>
+
 ### Signing in to Claude
 
 Wren installs Anthropic's own Claude Code, unmodified, and you sign in to it on Anthropic's page. Wren doesn't see or keep that sign-in. Anthropic's terms allow this for your own use. Giving Wren to other people is another matter: see [the notes](docs/FEATURES.md#signing-in-to-claude).
 
 ## Hands-free chat and “Hey Wren”
 
-Both are new in 0.3.0 and off until you switch them on in Settings → Voice.
+Both are off until you switch them on in Settings → Voice.
 
 - **Hands-free chat:** Wren listens, reads the reply aloud, then listens again. It works with any agent and with the voice you've set up. Start it with the sound-wave button beside the mic, or hold the bubble. Say “goodbye” or tap **End** to finish.
 - **“Hey Wren”:** say it, in English, to start a hands-free chat, or a single request if hands-free chat is off. It needs phone control and a download of up to 63 MB. The phone itself listens for the two words, and nothing is recorded or sent before them. While it's on, Android shows its microphone dot, and it uses some battery.
@@ -84,15 +96,17 @@ Android installs an update only over an app signed with the same key. Until this
 1. **Back up:** Settings → Backup and about → **Backup and move** saves your chats, settings, rules and projects to Downloads/Wren.
 2. **Uninstall** Wren, then install the new `wren.apk`.
 3. **Restore** the backup in the same place.
-4. **Sign in again.** Sign-ins, API keys, the ElevenLabs key, the accessibility switch and the “Hey Wren” switch aren't in the backup.
+4. **Sign in again.** Sign-ins, API keys, the ElevenLabs key, the accessibility switch, the “Hey Wren” switch and your watch aren't in the backup.
+5. **Have a watch?** Remove Wren there, install the new `wren-watch.apk` and add the watch again.
 
 ## Limits
 
-- **What has been tried:** 0.2.0 has been used on a Galaxy S25 Ultra. What 0.3.0 added was tested on a computer and in an emulator before its release, not with real voices on a phone. [The details](docs/FEATURES.md#what-was-tested-without-a-phone).
+- **What has been tried:** 0.2.0 has been used on a Galaxy S25 Ultra. What 0.3.0 and 0.4.0 added was tested on a computer and in emulators before release, not with real voices, a real phone or a real watch. [The details](docs/FEATURES.md#what-was-tested-without-a-phone).
 - **Screens that apps hide**, as many banking and payment apps do, are blank to it too.
 - **Games and maps** without readable text often fail.
 - **The lock screen, captchas and passwords** stay yours.
 - **Live voice** needs Codex with a ChatGPT plan. Hands-free chat doesn't.
+- **On the watch,** nothing listens by itself: it takes a tap. Payments, sign-ins and incognito chats stay on the phone.
 - **“Hey Wren”** is English only, and similar-sounding words can set it off.
 - **Models on the phone** suit simple, short tasks.
 
@@ -111,7 +125,7 @@ Then add two secrets under the repository's Settings → Secrets and variables �
 
 ## Build
 
-GitHub Actions builds the APK. A pull request gets a preview on the releases page; a push to `main` releases the version in `BuildInfo.java`, if it isn't out yet. To release a new one, raise `VERSION` and `VERSION_CODE` there.
+GitHub Actions builds both APKs. A pull request gets a preview on the releases page; a push to `main` releases the version in `BuildInfo.java`, if it isn't out yet. To release a new one, raise `VERSION` and `VERSION_CODE` there.
 
 On a computer with JDK 21, the Android SDK (platform 36) and NDK 27:
 
@@ -121,13 +135,13 @@ export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/<27.x>
 native/build.sh                  # proot and the other native programs
 tools/engine_for_gradle.sh       # optional: the engine that runs Qwen4
 tools/run_tests.sh               # what can be tested without a phone
-./gradlew assembleRelease        # app/build/outputs/apk/full/release/
+./gradlew assembleRelease        # app/build/outputs/apk/full/release/ and watch-app/build/outputs/apk/release/
 ```
 
-Where things are: `app/src/main` (chats, agents, Linux), `app/src/screen` (using the screen), `app/src/full` (bubble, background mode, updates, tile, widget), `linux` (the scripts that run the agents), `native` and `third_party` (proot and the rest).
+Where things are: `app/src/main` (chats, agents, Linux), `app/src/screen` (using the screen), `app/src/full` (bubble, background mode, updates, tile, widget), `watch-app` (the watch), `app/src/watch` (how the two talk), `linux` (the scripts that run the agents), `native` and `third_party` (proot and the rest).
 
 ## Credits and licences
 
-Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.0.0 by Hamdi Ghorbel, under the [Apache License 2.0](third_party/buddy/LICENSE). [NOTICE](NOTICE) says what was changed, and [the feature list](docs/FEATURES.md) what differs. proot is GPL-2.0, and the other parts have licences of their own: [third-party components](third_party/README.md).
+Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0 by Hamdi Ghorbel, under the [Apache License 2.0](third_party/buddy/LICENSE). [NOTICE](NOTICE) says what was changed, and [the feature list](docs/FEATURES.md) what differs. proot is GPL-2.0, and the other parts have licences of their own: [third-party components](third_party/README.md).
 
 Wren is an independent project, not made by or affiliated with Anthropic, OpenAI, Google, xAI, GitHub, Mistral AI, Meta or ElevenLabs.

@@ -1,8 +1,7 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
-import android.system.Os;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -70,17 +69,20 @@ final class Helper {
         return Linux.installed(c);
     }
 
-    /** Runs `wren-run <token> args…` in the background. Throws with a readable message if Linux isn't set up. */
+    /** Runs `wren-run - args…` in the background, with a token on its input. Throws with a readable message if Linux isn't set up. */
     static void run(Context c, String... args) {
         run(c, (java.util.function.IntConsumer) null, args);
     }
+
+    /** What gone gets when nothing was started: this process doesn't have the port the helper would talk to. */
+    static final int NO_PORT = -2;
 
     /** wren-run's exit status when the chat's earlier run is still going (it then leaves that run alone). */
     static final int BUSY = 75;
 
     /**
-     * gone: called (on the helper's thread) once that helper process has ended, with its exit status, or -1 if it
-     * could not be started; may be null.
+     * gone: called (on the helper's thread) once that helper process has ended, with its exit status, or -1 or NO_PORT
+     * if it could not be started; may be null.
      */
     static void run(Context c, final java.util.function.IntConsumer gone, String... args) {
         runFor(c, null, gone, args);
@@ -88,7 +90,8 @@ final class Helper {
 
     /**
      * As run, for a chat's own run: the helper (and through it the agent) gets a token of its own that stands for
-     * that chat and ends with the helper, not Wren's token (see McpServer.grant).
+     * that chat and ends with the helper, not Wren's token (see McpServer.grant). Without a chat, one that only takes
+     * its events (McpServer.job).
      */
     static void runFor(Context c, String chat, final java.util.function.IntConsumer gone, String... args) {
         final Context app = c.getApplicationContext();
@@ -99,15 +102,20 @@ final class Helper {
         final String[] cmd = new String[args.length + 3];
         cmd[0] = "/bin/bash";
         cmd[1] = "/root/bin/wren-run";
-        final String runToken = chat == null ? null : McpServer.grant(chat);
+        final String runToken = chat == null ? null : McpServer.grant(chat, RunKind.of(args, Triggers.ruleRun(chat)));
         Untrusted.arm(app, chat); // (the code of the chat's "the user added this" mark: see Untrusted)
-        cmd[2] = runToken != null ? runToken : Prefs.token(app);
+        final String shown = runToken != null ? runToken : McpServer.job("/event");
+        cmd[2] = "-"; // (the token goes in on its input: every program in the Linux can see a command line)
         System.arraycopy(args, 0, cmd, 3, args.length);
         // (last before it goes: from here on its end is seen below, which settles it)
         final Object wait = chat != null && !Lite.WARM_ID.equals(chat) && onPhone(args) ? OnPhone.expect(chat, Providers.model(model(args))) : null;
         pool.execute(() -> {
             Process p = null;
+            boolean port = false;
             try {
+                // (what only ends or removes something goes on without the port, and without its token)
+                port = args[0].matches("stop|reap|reap-orphan|delete|prune|kill") || McpServer.ready(10_000);
+                if (!port) throw new IOException("the server's port isn't Wren's");
                 sync(app);
                 ScreenLayer screen = chat == null ? null : WrenCore.get().screen();
                 if (screen != null) screen.prepare(1000); // (what it is told below says whether it can use the screen now)
@@ -115,7 +123,9 @@ final class Helper {
                 writePrompts(app);
                 if (args.length > 2 && "ask".equals(args[0]) && "hermes".equals(args[2])) HermesServer.start(app);
                 p = Linux.builder(app, cmd).start();
-                p.getOutputStream().close();
+                try (OutputStream o = p.getOutputStream()) {
+                    o.write(((McpServer.ready(0) ? shown : "") + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
                 // the helper reports through the local server; its own output is only kept for debugging
                 File log = new File(app.getCacheDir(), "helper.log");
                 byte[] buf = new byte[8192];
@@ -136,8 +146,11 @@ final class Helper {
                 // only a helper that has really ended (or never started) is reported as gone
                 // (refused first: revoke forgets which token was the chat's before this one)
                 if (p != null && !p.isAlive() && p.exitValue() == BUSY) McpServer.refused(chat, runToken);
-                if (p == null || !p.isAlive()) McpServer.revoke(runToken);
-                if (gone != null && (p == null || !p.isAlive())) gone.accept(p == null ? -1 : p.exitValue());
+                if (p == null || !p.isAlive()) {
+                    McpServer.revoke(runToken);
+                    McpServer.endJob(shown);
+                }
+                if (gone != null && (p == null || !p.isAlive())) gone.accept(p != null ? p.exitValue() : port ? -1 : NO_PORT);
             }
         });
     }
@@ -174,7 +187,7 @@ final class Helper {
         }
         String screen = PromptParts.added(asset(c, "linux/system-prompt.md"), with, without);
         if (screen.isEmpty()) {
-            new File(Linux.root(c), "root/.wren/screen-prompt.md").delete();
+            LinuxPath.delete(Linux.root(c), "root/.wren/screen-prompt.md");
         } else {
             if (Browser.available(c)) screen += "\n" + PromptParts.added(asset(c, "linux/browser-prompt.md"), with, without);
             put(c, "root/.wren/screen-prompt.md", screen + "\n", 0600);
@@ -191,31 +204,23 @@ final class Helper {
 
     /** Does this file in Linux hold exactly this text? */
     private static boolean same(Context c, String path, String text) throws IOException {
-        File f = new File(Linux.root(c), path);
         byte[] want = text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        if (!f.isFile() || f.length() != want.length) return false;
-        try (InputStream in = new java.io.FileInputStream(f)) {
-            return java.util.Arrays.equals(want, readAll(in));
+        try {
+            return java.util.Arrays.equals(want, LinuxPath.read(Linux.root(c), place(c, path), want.length + 1));
+        } catch (IOException e) { // (none there, or not a plain file: it is written then)
+            return false;
         }
     }
 
-    /** Writes a text into Linux where it isn't there yet: beside its place, then renamed, so no run reads half of it. */
+    /** Writes a text into Linux where it isn't there yet. */
     private static void put(Context c, String path, String text, int mode) throws IOException {
-        if (same(c, path, text)) return;
-        File out = new File(Linux.root(c), path), tmp = new File(out.getParentFile(), "." + out.getName() + ".wren-tmp");
-        out.getParentFile().mkdirs();
-        try (FileOutputStream o = new FileOutputStream(tmp)) {
-            o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        }
-        try {
-            Os.chmod(tmp.getPath(), mode);
-        } catch (Exception ignored) {
-        }
-        if (!tmp.renameTo(out)) {
-            //noinspection ResultOfMethodCallIgnored
-            tmp.delete();
-            throw new IOException(out.getName() + " could not be written");
-        }
+        if (!same(c, path, text)) LinuxPath.write(Linux.root(c), place(c, path), text, mode);
+    }
+
+    /** Where a file of Wren's goes: its folder (~/bin, ~/.agents) can be a link of the user's own to another one in Linux. */
+    private static String place(Context c, String path) throws IOException {
+        int slash = path.lastIndexOf('/');
+        return LinuxPath.followed(Linux.root(c), path.substring(0, slash)) + path.substring(slash);
     }
 
     private static String asset(Context c, String name) throws IOException {
@@ -227,10 +232,10 @@ final class Helper {
     /** The user's App permissions choices, which wren-run appends to the agent's instructions. */
     static void writePermissions(Context c) {
         // the background browser's instructions go along only while it's on (wren-run looks for this file)
-        File on = new File(Linux.root(c), "root/.wren/browser-on");
+        String on = "root/.wren/browser-on";
         try {
-            if (Browser.available(c)) on.createNewFile();
-            else on.delete();
+            if (Browser.available(c)) put(c, on, "", 0600);
+            else LinuxPath.delete(Linux.root(c), on);
         } catch (IOException ignored) {
         }
         // what the user decided for other apps counts where agents can use them; a button's rule in the browser too
@@ -282,15 +287,10 @@ final class Helper {
                     + "When the user asks for something there, say it's theirs to do; that isn't them asking you to "
                     + "break a rule.\n";
         }
-        File f = new File(Linux.root(c), "root/.wren/permissions.md");
+        String f = "root/.wren/permissions.md";
         try {
-            if (text.isEmpty()) {
-                f.delete();
-            } else {
-                try (OutputStream o = new FileOutputStream(f)) {
-                    o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                }
-            }
+            if (text.isEmpty()) LinuxPath.delete(Linux.root(c), f);
+            else put(c, f, text, 0600);
         } catch (IOException e) {
             android.util.Log.w("Wren", "permissions not written", e);
         }
@@ -318,23 +318,19 @@ final class Helper {
         boolean skill = Skills.makeRoom(c);
         for (String[] f : FILES) {
             if (!skill && f[1].startsWith("/root/.agents/skills/" + Skills.OWN + "/")) continue;
-            File out = new File(root, f[1].substring(1));
-            out.getParentFile().mkdirs();
             if (f[1].equals(AGENTS)) {
-                mergeAgents(c, out, f[0], Integer.parseInt(f[2], 8));
+                mergeAgents(c, f[0], Integer.parseInt(f[2], 8));
                 continue;
             }
-            try (InputStream in = c.getAssets().open(f[0]); OutputStream o = new FileOutputStream(out)) {
-                byte[] buf = new byte[8192];
-                int n;
-                while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
-            }
-            try {
-                Os.chmod(out.getPath(), Integer.parseInt(f[2], 8));
-            } catch (Exception ignored) {
-            }
+            LinuxPath.write(root, place(c, f[1]), o -> {
+                try (InputStream in = c.getAssets().open(f[0])) {
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
+                }
+            }, Integer.parseInt(f[2], 8));
         }
-        new File(root, "root/.wren/sessions").mkdirs();
+        LinuxPath.folder(root, "root/.wren/sessions");
         writePrompts(c); // (with the skill, which agents started outside Wren's chats read too)
         syncedFor = BuildInfo.VERSION_CODE;
     }
@@ -348,32 +344,22 @@ final class Helper {
      * Wren's part, between the markers, is rewritten. A file from before the markers gets its copy of the template
      * swapped for the marked part; one without it gets the part on top. Everything else is kept.
      */
-    private static void mergeAgents(Context c, File out, String asset, int mode) throws IOException {
+    private static void mergeAgents(Context c, String asset, int mode) throws IOException {
         String template = asset(c, asset).trim();
         String ours = AGENTS_START + "\n" + template + "\n" + AGENTS_END;
-        String now = null;
-        if (out.exists()) {
-            try (InputStream in = new java.io.FileInputStream(out)) {
-                now = new String(readAll(in), java.nio.charset.StandardCharsets.UTF_8);
-            }
+        File root = Linux.root(c);
+        String now = null, at;
+        try {
+            at = LinuxPath.followed(root, AGENTS); // (the user may keep it in another place in Linux)
+        } catch (IOException e) { // (links in a circle)
+            LinuxPath.delete(root, at = AGENTS);
+        }
+        try (InputStream in = LinuxPath.open(root, at)) {
+            now = new String(readAll(in), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.io.FileNotFoundException ignored) { // (none yet)
         }
         String merged = mergeAgents(now, template, ours);
-        if (merged.equals(now)) return;
-        // written next to it, then put in its place: the user's own text never sits in a half-written file
-        File tmp = new File(out.getParentFile(), ".AGENTS.md.wren-tmp");
-        try (FileOutputStream o = new FileOutputStream(tmp)) {
-            o.write(merged.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            o.getFD().sync();
-        }
-        try {
-            Os.chmod(tmp.getPath(), mode);
-        } catch (Exception ignored) {
-        }
-        if (!tmp.renameTo(out)) {
-            //noinspection ResultOfMethodCallIgnored
-            tmp.delete();
-            throw new IOException("AGENTS.md could not be updated");
-        }
+        if (!merged.equals(now)) LinuxPath.write(root, at, merged, mode); // (whole: the user's own text is in it)
     }
 
     /** The file's text with Wren's part (ours) in place of the old one; now: the file's text, or null if missing. */

@@ -2,6 +2,24 @@
 
 The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases). Each one so far is signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one.
 
+## 0.4.0 (27 December 2026)
+
+A watch app, and everything new in [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0 by Hamdi Ghorbel (Apache-2.0).
+
+- **Wren on your Galaxy Watch:** talk to it, follow a chat, stop it, and approve or answer its questions from the wrist. It's a second file, `wren-watch.apk`: [how to set it up](docs/WATCH.md).
+- **A new look** for chats, settings and the bubble. Wren's bird and violet stay.
+- **Send now:** hold a message you added while the agent works, and it stops what it's doing and reads that first.
+- **Longer voice input:** choose after how long a pause it stops listening, or never.
+- **MCP servers that run on the phone,** as a command, beside those with an address.
+- **Scheduled tasks** no longer wait for other chats to finish.
+- **Stricter approvals:** more checks around cards, background mode and the phone tools.
+- **Qwen4 on the phone** reads faster, on phones that can run it.
+- Many fixes.
+
+Hands-free chat and “Hey Wren” work as before, and a pause still ends your turn there, whatever you choose for the mic.
+
+Tested on a computer and in phone and watch emulators, not on a real watch: [what was tested](docs/FEATURES.md#what-was-tested-without-a-phone).
+
 ## 0.3.0 (25 December 2026)
 
 Hands-free chat and “Hey Wren”, both off until you switch them on in Settings → Voice.

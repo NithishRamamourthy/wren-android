@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Activity;
@@ -29,7 +29,7 @@ final class FullSideload implements Sideload {
     @Override
     public String[] newer() throws Exception {
         Updates.Release r = Updates.latest(WrenApp.context());
-        return r.newer() ? new String[]{r.version, r.notes} : null;
+        return r.newer() ? new String[]{r.version, r.brief()} : null;
     }
 
     @Override

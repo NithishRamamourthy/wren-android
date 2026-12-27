@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -109,7 +109,8 @@ final class Usage {
             if (!p.contains(w) || reset < System.currentTimeMillis()) continue;
             int used = Math.max(0, Math.min(100, p.getInt(w, 0)));
             out.add(new FreeUsage.Gauge(used, c.getString(FIVE.equals(w) ? R.string.usage_window_five
-                    : R.string.usage_window_week, 100 - used), reset));
+                    : R.string.usage_window_week, 100 - used), reset,
+                    c.getString(FIVE.equals(w) ? R.string.usage_name_five : R.string.usage_name_week)));
         }
         return out;
     }

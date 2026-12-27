@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Dialog;
@@ -264,7 +264,7 @@ public class TerminalActivity extends Screen implements TermView.Callbacks {
         super.onResume();
         if (session != null && !session.exited) term.requestFocus();
         // the phone's microphone for Claude Code's /voice in this terminal; only while it's on screen
-        MicServer.start(this, new MicServer.Host() {
+        MicServer.Host mic = new MicServer.Host() {
             @Override
             public void needMicPermission() {
                 runOnUiThread(() -> Voice.askMic(TerminalActivity.this, 7));
@@ -279,7 +279,12 @@ public class TerminalActivity extends Screen implements TermView.Callbacks {
                     statusDot.setBackground(oval(on ? ERR : (session != null && session.exited ? MUTED : OK)));
                 });
             }
-        });
+        };
+        try {
+            MicServer.start(this, mic);
+        } catch (java.io.IOException e) { // (a program that wants to record says that it is off)
+            android.util.Log.w("Wren", "microphone for the terminal", e);
+        }
     }
 
     @Override

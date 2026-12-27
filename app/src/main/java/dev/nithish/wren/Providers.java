@@ -1,8 +1,7 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONArray;
@@ -112,14 +111,19 @@ final class Providers {
     };
 
     /**
-     * An address on this phone or on the user's own network (private IPv4 ranges, Tailscale's 100.64/10, *.local):
-     * plain http is accepted there, and no API key is needed.
+     * An address on this phone or on the user's own network (private IPv4 ranges, Tailscale's 100.64/10, *.local,
+     * a device's full Tailscale name): plain http is accepted there, and no API key is needed.
      */
     static boolean isLocal(String url) {
-        String h = url == null || url.isEmpty() ? null : android.net.Uri.parse(url).getHost();
+        return localHost(url == null || url.isEmpty() ? null : android.net.Uri.parse(url).getHost());
+    }
+
+    static boolean localHost(String h) {
         if (h == null) return false;
         h = h.toLowerCase(java.util.Locale.ROOT);
         if (h.equals("localhost") || h.endsWith(".local")) return true;
+        // (device.tailnet.ts.net, whole: the host comes decoded, and "example.com/.ts.net" is no device)
+        if (h.matches("([a-z0-9-]+\\.){2,}ts\\.net")) return true;
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d+)\\.(\\d+)\\.\\d+\\.\\d+").matcher(h);
         if (!m.matches()) return false;
         int a = Integer.parseInt(m.group(1)), b = Integer.parseInt(m.group(2));
@@ -213,6 +217,7 @@ final class Providers {
         if (p == null) return;
         all().remove(p);
         Secrets.remove(c, secretName(id));
+        Relay.forgetVpn(c, id);
         for (Account a : Account.ALL) { // an agent that used it by default goes back to its own
             if (id.equals(idOf(Prefs.agentDefault(c, a.agent)))) Prefs.setAgentDefault(c, a.agent, "");
         }
@@ -242,13 +247,12 @@ final class Providers {
         JSONArray a = new JSONArray();
         for (P p : all()) a.put(json(p).put("models", p.models));
         Prefs.setProviders(c, a.toString());
-        File dir = new File(Linux.root(c), "root/.wren/providers");
+        String at = "root/.wren/providers";
         java.util.Set<String> keep = new java.util.HashSet<>();
         for (P p : all()) keep.add(p.id + ".json");
-        File[] old = dir.listFiles();
-        if (old != null) for (File f : old) if (!keep.contains(f.getName())) f.delete();
         if (!Linux.installed(c)) return;
-        dir.mkdirs();
+        String[] old = LinuxPath.folder(Linux.root(c), at).list();
+        if (old != null) for (String f : old) if (!keep.contains(f)) LinuxPath.delete(Linux.root(c), at + "/" + f);
         for (P p : all()) {
             // Anthropic's and OpenAI's own models take pictures; elsewhere only the ones the service says do
             // (Pi leaves pictures out for a model that isn't known to take them)
@@ -259,12 +263,12 @@ final class Providers {
                 windows.put(m.getString("id"), new JSONObject().put("name", m.optString("name"))
                         .put("window", m.optLong("window")).put("image", pictures || m.optBoolean("image")));
             }
-            Linux.write(new File(dir, p.id + ".json"), new JSONObject().put("name", p.name)
+            LinuxPath.write(Linux.root(c), at + "/" + p.id + ".json", new JSONObject().put("name", p.name)
                     .put("anthropic", !p.anthropic.isEmpty())
                     .put("openai", p.openai.isEmpty() ? "" : p.chatOnly() ? "chat" : "responses")
                     .put("openai_own", !p.openai.isEmpty() && Relay.isOpenAi(p.openai)) // Codex keeps its extras there
                     .put("local", p.local()) // a model on the user's computer: the agents wait longer for it
-                    .put("models", windows).toString());
+                    .put("models", windows).toString(), 0600);
         }
     }
 
@@ -306,14 +310,17 @@ final class Providers {
     /**
      * The optional Check now, off the main thread: one very small request per address, reported in the service's own
      * words. Nothing depends on it: a problem it doesn't find shows as the agent's error on first use. Returns the
-     * report and the OpenAI-style address that answered, if it needs /v1 added. Throws when the key lists no models.
+     * report, the OpenAI-style address that answered, if it needs /v1 added, and "bad" when an address didn't clearly
+     * work. Throws when the key lists no models.
      */
     static String[] check(String key, String anthropic, String openai) throws Exception {
         JSONArray models = list(key, anthropic, openai);
         StringBuilder out = new StringBuilder();
         String better = "";
+        boolean bad = false;
         if (!anthropic.isEmpty()) {
             Relay.Probe m = ask(2, key, anthropic, models);
+            bad = !Relay.YES.equals(m.result);
             out.append(line(WrenApp.str(R.string.api_keys_anthropic_hint), m, false));
         }
         if (!openai.isEmpty()) {
@@ -327,10 +334,11 @@ final class Providers {
                     break;
                 }
             }
+            bad |= !chat && !Relay.YES.equals(r.result);
             if (out.length() > 0) out.append('\n');
             out.append(line(WrenApp.str(R.string.api_keys_openai_hint), r, chat));
         }
-        return new String[]{out.toString(), better};
+        return new String[]{out.toString(), better, bad ? "bad" : ""};
     }
 
     private static String line(String label, Relay.Probe p, boolean chat) {
@@ -436,8 +444,9 @@ final class Providers {
     private static final List<Runnable> waiting = new ArrayList<>();
 
     /**
-     * For a Claude Code run outside a chat (the smart reviewer) when Claude Code has no plan: the relay settings for
-     * its default service (or the first it can use), every model name mapped to that service's model. "" otherwise.
+     * For a Claude Code run outside a chat (the smart reviewer) when Claude Code has no plan: shell lines that set the
+     * relay's address for its default service (or the first it can use), with every model name mapped to that service's
+     * model, and read a token for it (McpServer.job) from their input. "" otherwise.
      */
     static String claudeEnv(Context c) {
         if (SetupState.ownModels(c, "claude")) return "";
@@ -448,8 +457,8 @@ final class Providers {
         if (!m.matches("[A-Za-z0-9._:/-]+")) m = "";
         String models = m.isEmpty() ? "" : " ANTHROPIC_MODEL=" + m + " ANTHROPIC_DEFAULT_OPUS_MODEL=" + m
                 + " ANTHROPIC_DEFAULT_SONNET_MODEL=" + m + " ANTHROPIC_DEFAULT_HAIKU_MODEL=" + m;
-        return "env -u ANTHROPIC_API_KEY ANTHROPIC_BASE_URL=" + Relay.url(p.id, true) + " ANTHROPIC_AUTH_TOKEN="
-                + Prefs.token(c) + models + " ";
+        return "read -r ANTHROPIC_AUTH_TOKEN; unset ANTHROPIC_API_KEY; export ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL="
+                + Relay.url(p.id, true) + models + "; ";
     }
 
     /** A new id: short, from the name, unique. */
@@ -495,12 +504,8 @@ final class Providers {
                     if (p.anthropic.isEmpty()) p.anthropic = pr[1];
                     if (p.openai.isEmpty()) p.openai = pr[2];
                 }
-                File f = new File(Linux.root(c), "root/.wren/" + agent + "-key");
-                String model = "";
-                try {
-                    model = new String(java.nio.file.Files.readAllBytes(f.toPath())).trim();
-                } catch (Exception ignored) {
-                }
+                String f = "root/.wren/" + agent + "-key", model = LinuxPath.text(Linux.root(c), f, 1000);
+                model = model == null ? "" : model.trim();
                 if (!model.isEmpty()) {
                     p.model = model;
                     Prefs.setAgentDefault(c, agent, ref(p, model));
@@ -510,8 +515,8 @@ final class Providers {
                 save(c, p, key);
                 Secrets.remove(c, old);
                 Prefs.setApiBase(c, agent, "");
-                f.delete();
-                new File(Linux.root(c), "root/.wren/" + agent + "-models").delete();
+                LinuxPath.delete(Linux.root(c), f);
+                LinuxPath.delete(Linux.root(c), "root/.wren/" + agent + "-models");
                 Prefs.setKeyModels(c, agent, "");
             } catch (Exception ignored) {
             }

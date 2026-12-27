@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -27,15 +27,14 @@ final class HermesServer {
         java.util.List<Sessions.Msg> all = new java.util.ArrayList<>(s.messages);
         int end = all.size() - 1; // (the message being answered is the last one that started a run)
         while (end >= 0 && all.get(end).kind != Kind.USER && !all.get(end).turn) end--;
-        StringBuilder b = new StringBuilder();
+        ChatWords said = new ChatWords();
         for (int i = 0; i < end; i++) {
             Sessions.Msg m = all.get(i);
             // (a rule's line holds someone else's message)
             if (m.rule || m.kind != Kind.USER && m.kind != Kind.WREN || m.text == null || m.text.trim().isEmpty()) continue;
-            b.append(m.kind == Kind.USER ? "User: " : m.from.isEmpty() ? "You: " : m.fromName + " (team member): ")
-                    .append(m.text.trim()).append("\n\n");
+            said.add(m.byAgent ? ChatWords.SCHEDULED : m.kind == Kind.USER ? ChatWords.USER : m.from.isEmpty() ? "You" : m.fromName + " (team member)", m.text);
         }
-        return b.toString();
+        return said.text(Integer.MAX_VALUE);
     }
 
     /** Starts it if it isn't running. Returns at once: a message waits for it on its own. */

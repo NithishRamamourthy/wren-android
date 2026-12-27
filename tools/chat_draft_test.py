@@ -1,3 +1,4 @@
+# Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 """Run ChatActivity's composer initialization on a JDK without Android (issue #153)."""
 from pathlib import Path
 import subprocess

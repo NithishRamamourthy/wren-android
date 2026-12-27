@@ -14,6 +14,7 @@
     <string name="wren_widget_setup" translatable="false">Finish setup in Wren</string>
     <!-- Settings → Safety and approvals -->
     <string name="wren_every_tap" translatable="false">Ask before every tap</string>
+    <string name="wren_every_tap_short" translatable="false">A card for each tap, in every app</string>
     <string name="wren_every_tap_info" translatable="false">Shows a card before each tap in your apps, also in apps you trust, not only before Send, Pay or Delete. Slow, but nothing is pressed unseen.</string>
     <!-- Under a finished run that is billed per use to an Anthropic API key. %1$s: dollars, like 0.034 -->
     <string name="wren_run_cost" translatable="false">About US$%1$s on your Anthropic key, by Claude Code\'s own count</string>

@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -175,7 +175,7 @@ final class Lite {
     static JSONArray filter(JSONArray all, Sessions.Session ses) throws JSONException {
         JSONArray out = new JSONArray();
         final boolean screen = Edition.screenReady(), own = own();
-        if (!screen && Tools.ruleRun()) { // (the browser isn't for a notification rule's run)
+        if (!screen && Tools.othersRun()) { // (the browser isn't for a notification rule's run)
             JSONArray some = new JSONArray();
             for (int i = 0; i < all.length(); i++) {
                 if (!all.getJSONObject(i).optString("name").startsWith("browser_")) some.put(all.getJSONObject(i));
@@ -273,7 +273,7 @@ final class Lite {
                     ? "Open web pages in the phone's browser with phone_open_app instead."
                     : "Give the user the page's address to open themselves.");
         }
-        if ("browser".equals(g[0]) && !screen && Tools.ruleRun()) {
+        if ("browser".equals(g[0]) && !screen && Tools.othersRun()) {
             return "The background browser isn't available in a notification rule's run.";
         }
         // the group's tools that are on for this chat (Settings, or its Chat options → Tools); "advanced" is every

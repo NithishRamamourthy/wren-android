@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.ClipData;
@@ -155,7 +155,7 @@ public class PictureActivity extends Screen {
     }
 
     private void share() {
-        Intent send = new Intent(Intent.ACTION_SEND).setType(type()).putExtra(Intent.EXTRA_STREAM, uri)
+        Intent send = new Intent(Intent.ACTION_SEND).setType(type()).putExtra(Intent.EXTRA_STREAM, FilesProvider.shared(uri))
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         send.setClipData(ClipData.newRawUri(name, uri)); // (the chooser's preview, and the read grant, go by it)
         startActivity(Intent.createChooser(send, null));

@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.Dialog;
@@ -78,7 +78,6 @@ public class StepsActivity extends Screen {
         String head = meta == null ? getString(R.string.steps_run_live, when, actions)
                 : getString(R.string.steps_run, when, DateUtils.formatElapsedTime((meta.optLong("end") - start) / 1000),
                 actions, outcome(meta.optString("outcome")));
-        if (meta != null && meta.optLong("context") > 0) head += " · " + getString(R.string.steps_context, Models.tokens(meta.optLong("context")));
         TextView h = sectionLabel(this, head);
         body.addView(h, gap(20));
         if (actions == 0) {

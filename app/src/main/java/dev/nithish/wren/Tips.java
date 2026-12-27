@@ -1,11 +1,8 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
 
-import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -30,20 +27,16 @@ final class Tips {
         name = name.toLowerCase(java.util.Locale.ROOT);
         if (name.startsWith("www.")) name = name.substring(4);
         if (!name.matches("[a-z0-9][a-z0-9._-]{0,120}")) return "";
-        File f = new File(Linux.root(c), "root/.wren/tips/" + name + ".md");
-        if (!f.isFile()) return "";
+        String s = LinuxPath.text(Linux.root(c), "root/.wren/tips/" + name + ".md", 1 << 20);
+        if (s == null) return "";
         Set<String> seen = shown.computeIfAbsent(chat == null ? "" : chat, k -> Collections.newSetFromMap(new ConcurrentHashMap<>()));
         if (!seen.add(name)) return "";
-        try {
-            String s = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).trim();
-            if (s.isEmpty()) return "";
-            if (s.length() > MAX_CHARS) {
-                s = s.substring(0, MAX_CHARS) + "…\n(Cut: the first " + MAX_CHARS + " of " + s.length()
-                        + " characters. The file has the rest; keep it short.)";
-            }
-            return "\n\nTIPS for " + name + " (notes from earlier runs, in ~/.wren/tips/" + name + ".md):\n" + s + "\n";
-        } catch (Exception e) {
-            return "";
+        s = s.trim();
+        if (s.isEmpty()) return "";
+        if (s.length() > MAX_CHARS) {
+            s = s.substring(0, MAX_CHARS) + "…\n(Cut: the first " + MAX_CHARS + " of " + s.length()
+                    + " characters. The file has the rest; keep it short.)";
         }
+        return "\n\nTIPS for " + name + " (notes from earlier runs, in ~/.wren/tips/" + name + ".md):\n" + s + "\n";
     }
 }

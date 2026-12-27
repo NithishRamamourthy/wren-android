@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.app.AlarmManager;
@@ -49,6 +49,11 @@ final class Auto {
     /** The chat is set to Auto, and it can be. */
     static boolean applies(Context c, Sessions.Session s) {
         return s != null && s.auto && eligible(c, s);
+    }
+
+    /** Auto sends the chat's next message: the chat is on Auto, and no agent picked by hand waits for its work to end. */
+    static boolean next(Context c, Sessions.Session s) {
+        return applies(c, s) && s.nextAgent.isEmpty();
     }
 
     // ------------------------------------------------------------------ routes

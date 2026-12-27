@@ -1,4 +1,4 @@
-// Changed for Wren from Buddy 3.0.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
+// Changed for Wren from Buddy 3.1.0 by Hamdi Ghorbel (Apache-2.0); see NOTICE.
 package dev.nithish.wren;
 
 import android.content.Context;
@@ -82,6 +82,11 @@ final class Rules {
             if (!on || !pkg.equals(n.pkg)) return false;
             if (!any(from, n.conversation + "\n" + n.title + "\n" + n.sender)) return false;
             return any(words, n.title + "\n" + n.text);
+        }
+
+        /** Who its From knows this message by (see RulePeople), or "": it names nobody, or the app gives no id. */
+        String person(Triggers.Note n) {
+            return from.trim().isEmpty() ? "" : RulePeople.person(any(from, n.who()), n.id, n.senderId);
         }
 
         /** "From Sarah · with “price”", or null when the rule takes every notification of its app. */
