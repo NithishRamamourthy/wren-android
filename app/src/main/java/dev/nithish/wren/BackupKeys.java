@@ -75,7 +75,7 @@ final class BackupKeys {
 
     static {
         taken(Boolean.class, "accent_wallpaper", "ask_every_tap", "assist_unlocked_only", "bg_default", "bg_mute", "browser", "bubble",
-                "bubble_hide_in_app", "debug_lock", "files_hidden", "had_reply", "hands_free", "listen_pause_media", "live_continue",
+                "bubble_hide_in_app", "debug_lock", "files_hidden", "had_reply", "hands_free", "instant", "listen_pause_media", "live_continue",
                 "live_hint_shown", "local_setup", "menu_hinted", "new_chat_default_agent", "onboarded",
                 "phone_control_off_listed", "routines_hidden", "rules_on", "speak", "speak_pause_media",
                 "tap_to_talk", // (from before tap_action)

@@ -190,6 +190,7 @@ abstract class ScreenService extends AccessibilityService implements ScreenLayer
 
     /** Stops offering the tools; Android may still take a moment to unbind the service (main thread). */
     final void letGo() {
+        Teach.end();
         if (instance == this) instance = null;
         disconnected();
     }
@@ -233,6 +234,7 @@ abstract class ScreenService extends AccessibilityService implements ScreenLayer
     private final BroadcastReceiver lockReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context c, Intent i) {
+            if (!Intent.ACTION_USER_PRESENT.equals(i.getAction())) Teach.end();
             keepAwake.update(); // locked: the screen may sleep; unlocked: a long task keeps it on again
             if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) onUnlocked(true);
             else if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) onScreenOff();
@@ -293,6 +295,10 @@ abstract class ScreenService extends AccessibilityService implements ScreenLayer
             noteToast(event);
             return;
         }
+        if (teaching && (type == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED || type == AccessibilityEvent.TYPE_VIEW_CLICKED)) {
+            Teach.event(event); // (only while the user teaches a routine: teachEvents)
+            return;
+        }
         if (type == AccessibilityEvent.TYPE_VIEW_CLICKED) { // only while a mark waits for a tap (listenForClicks)
             marks.onClicked(event.getSource(), event.getEventTime());
             return;
@@ -323,6 +329,7 @@ abstract class ScreenService extends AccessibilityService implements ScreenLayer
         // (e.g. the keyboard opening or closing over it).
         AccessibilityNodeInfo root = app == null ? null : app.getRoot();
         CharSequence pkg = root == null ? null : root.getPackageName();
+        if (teaching) Teach.screen(pkg, top);
         // This app's own windows don't count (the text cursor's handle over the bubble is one)
         if (pkg == null || ownApp(pkg)) return;
         String front = pkg.toString();
@@ -381,6 +388,23 @@ abstract class ScreenService extends AccessibilityService implements ScreenLayer
         if (types == info.eventTypes) return;
         info.eventTypes = types;
         setServiceInfo(info);
+    }
+
+    /** The user teaches a routine (Teach, main thread): typing and the Back button are heard too, and all at once. */
+    private boolean teaching;
+
+    void teachEvents(boolean on) {
+        AccessibilityServiceInfo info = getServiceInfo();
+        teaching = on;
+        if (info == null) return;
+        final int types = AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED | AccessibilityEvent.TYPE_VIEW_CLICKED;
+        info.eventTypes = on ? info.eventTypes | types : info.eventTypes & ~types;
+        info.notificationTimeout = on ? 0 : 200; // (accessibility_config.xml's)
+        setServiceInfo(info);
+    }
+
+    ScreenTools tools() {
+        return screenTools;
     }
 
     // ------------------------------------------------------------------ the app in front and pictures (any thread)

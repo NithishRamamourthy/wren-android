@@ -150,14 +150,14 @@ final class WakeWord {
         }
     }
 
-    /** Switched off and removed (main thread). The libraries stay while Parakeet's model needs them. */
+    /** Switched off and removed (main thread). The libraries stay while Parakeet or George needs them. */
     static void delete(Context c, Runnable done) {
         final Context app = c.getApplicationContext();
         Prefs.setWakeWord(app, false);
         sync(app);
         new Thread(() -> {
             Linux.deleteTree(dir(app));
-            if (!Parakeet.downloaded(app)) Parakeet.deleteLibs(app);
+            Parakeet.dropLibs(app);
             failed = null;
             main.post(done);
         }, "wake-delete").start();

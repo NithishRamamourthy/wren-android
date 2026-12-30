@@ -1,6 +1,15 @@
 # What's new in Wren
 
-The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases). Each one so far is signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one.
+The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases). Up to 0.4.0 each one was signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one. From the first one with [this repository's own key](README.md#signing), a new version installs over the old one.
+
+## 0.5.0 (30 December 2026)
+
+- **George:** a British voice for the replies that runs on the phone itself, free and with no account. Download him under Settings → Voice → When Wren speaks → Voice. He speaks English; other languages stay with the phone's voice. [More](docs/GUIDE.md#george).
+- **Instant commands:** Wren does timers, alarms, the torch, the volume, Wi-Fi and Bluetooth itself, at once, without your agent. Wi-Fi and Bluetooth need background mode, or your tap on Android's own switch. [More](docs/GUIDE.md#instant).
+- **Speed check:** times each part of your requests and gives a summary to send on, without your words in it. [More](docs/GUIDE.md#speed-check).
+- **Updates without uninstalling:** [how to give the repository a signing key](README.md#signing), tried out step by step on Windows. A build says which part is wrong when the key doesn't fit.
+- **Memory across chats:** short notes about you that every chat gets, whichever agent it is. Say “remember that…” or “forget that…” and approve the card, or edit the list under Settings → Tools and connections → Memory. [More](docs/GUIDE.md#memory).
+- **Teach a routine by doing it:** Settings → Background and automation → Routines → Teach a routine, then do the task once yourself. You check, trim and name the steps before they're saved. [More](docs/GUIDE.md#teach).
 
 ## 0.4.0 (27 December 2026)
 

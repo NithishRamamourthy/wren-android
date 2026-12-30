@@ -105,8 +105,10 @@ final class Approvals {
             ScreenLayer layer = core.screen();
             if (layer != null) layer.showStatus(core.getString(R.string.tools_status_checking_tap));
             Tools.REVIEWED.set(true);
+            final long since = android.os.SystemClock.elapsedRealtime();
             Reviewer.Decision d = Reviewer.review(core, harness, asked,
                     what(r) + (r.app == null ? "" : " in " + r.app), r.reviewScreen);
+            Speed.checked(since);
             String why = core.getString("block".equals(d.decision) ? R.string.tools_card_reviewer_block : R.string.tools_card_reviewer_ask,
                     d.by, d.reason);
             detail = (r.draft == null || r.draft.isEmpty() ? "" : core.getString(R.string.tools_card_quote, r.draft) + "\n") + why;

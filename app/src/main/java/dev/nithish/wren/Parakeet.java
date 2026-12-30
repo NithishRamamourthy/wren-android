@@ -117,9 +117,14 @@ final class Parakeet {
         return n;
     }
 
+    /** Bytes of the libraries' archive downloaded so far, of LIB_SIZE. */
+    static long libProgress(Context c) {
+        return libsReady(c) ? LIB_SIZE : new File(dir(c), "tmp/sherpa.tar.bz2").length();
+    }
+
     /** Bytes downloaded so far, of size(). */
     static long progress(Context c) {
-        long n = libsReady(c) ? LIB_SIZE : new File(dir(c), "tmp/sherpa.tar.bz2").length();
+        long n = libProgress(c);
         for (String[] f : FILES) {
             File taken = new File(modelDir(c), f[0]), done = new File(dir(c), "model/" + f[0]);
             n += taken.isFile() ? taken.length() : done.isFile() ? done.length() : new File(dir(c), "model/" + f[0] + ".part").length();
@@ -187,8 +192,9 @@ final class Parakeet {
         return err == null ? takeLibs(c) : err;
     }
 
-    static void deleteLibs(Context c) {
-        Linux.deleteTree(libDir(c));
+    /** Removes the libraries, unless Parakeet, "Hey Wren" or George still runs on them. */
+    static void dropLibs(Context c) {
+        if (!downloaded(c) && !WakeWord.modelReady(c) && !George.modelReady(c)) Linux.deleteTree(libDir(c));
     }
 
     /**
@@ -197,16 +203,21 @@ final class Parakeet {
      * is deleted; one whose copy stopped (Cancel, no room) stays, for the next try.
      */
     private static String takeModel(Context c, String[] f) {
-        File from = new File(dir(c), "model/" + f[0]), to = new File(modelDir(c), f[0]), fresh = new File(modelDir(c), f[0] + ".new");
+        return take(c, new File(dir(c), "model/" + f[0]), new File(modelDir(c), f[0]), f, () -> cancelled);
+    }
+
+    /** takeModel for any file: f is its name, size and SHA-256. */
+    static String take(Context c, File from, File to, String[] f, java.util.function.BooleanSupplier cancelled) {
+        File fresh = new File(to.getPath() + ".new");
         long size = Long.parseLong(f[1]), n = 0;
         try {
-            modelDir(c).mkdirs();
+            to.getParentFile().mkdirs();
             java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
             try (InputStream in = new FileInputStream(from); OutputStream out = new FileOutputStream(fresh)) {
                 byte[] b = new byte[65536];
                 int got;
                 while (n <= size && (got = in.read(b)) > 0) { // (never more than one byte past its size)
-                    if (cancelled) return "";
+                    if (cancelled.getAsBoolean()) return "";
                     got = (int) Math.min(got, size + 1 - n);
                     md.update(b, 0, got);
                     out.write(b, 0, got);
@@ -299,8 +310,8 @@ final class Parakeet {
             synchronized (HELPER) { // (a listen still finishing can't start the helper again on half-deleted files)
                 stop();
                 Linux.deleteTree(dir(app));
-                if (WakeWord.modelReady(app)) Linux.deleteTree(modelDir(app)); // ("Hey Wren" runs on the same libraries)
-                else Linux.deleteTree(libDir(app).getParentFile());
+                Linux.deleteTree(modelDir(app));
+                dropLibs(app); // ("Hey Wren" and George run on the same libraries)
             }
             if ("parakeet".equals(Prefs.voiceEngine(app))) Prefs.setVoiceEngine(app, "phone");
             failed = null;

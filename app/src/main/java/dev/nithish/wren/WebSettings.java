@@ -622,6 +622,8 @@ final class WebSettings {
             out.add(new String[]{"chatgpt", "ChatGPT"});
         }
         out.add(new String[]{"elevenlabs", "ElevenLabs"});
+        // (George once he's downloaded, which is done on the phone)
+        if (George.downloaded(c) || "george".equals(Prefs.speechEngine(c))) out.add(new String[]{"george", George.NAME});
         // (once its address is set, which is done on the phone; the choice and its card say which server it is)
         if (SpeechServer.ready(c)) out.add(new String[]{"server", SpeechServer.label(c)});
         heading(R.string.voice_you_speak);
@@ -668,7 +670,8 @@ final class WebSettings {
         // (the card names the service the replies go to)
         if (!"phone".equals(Prefs.speechEngine(c))) changes.get("speak").detail = t(R.string.setup_voice) + " · "
                 + ("chatgpt".equals(Prefs.speechEngine(c)) ? "ChatGPT"
-                : "server".equals(Prefs.speechEngine(c)) ? SpeechServer.label(c) : "ElevenLabs");
+                : "server".equals(Prefs.speechEngine(c)) ? SpeechServer.label(c)
+                : "george".equals(Prefs.speechEngine(c)) ? George.NAME : "ElevenLabs");
         // Another speech service gets what Wren reads aloud (replies, cards): the phone agrees to it.
         ArrayList<String> outside = new ArrayList<>();
         for (String[] o : out) if (!"phone".equals(o[0]) && !o[0].equals(Prefs.speechEngine(c))) outside.add(o[0]);

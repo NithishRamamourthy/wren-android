@@ -2704,7 +2704,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
 
     /**
      * Which voice reads replies aloud: the phone's (Android's TTS engine: Marmalade, Google, Samsung…), ChatGPT's,
-     * ElevenLabs' or the user's own speech server. A tap on the speaker still turns reading on and off; this is its
+     * ElevenLabs', George (on the phone) or the user's own speech server. A tap on the speaker still turns reading on and off; this is its
      * long-press.
      */
     private void voiceOutputSheet() {
@@ -2715,14 +2715,16 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         if (!SetupState.planSignedIn(this, "codex")) noVoice.add("chatgpt");
         if (!ElevenLabs.signedIn(this)) noVoice.add("elevenlabs");
         if (!SpeechServer.ready(this)) noVoice.add("server");
+        if (!George.downloaded(this)) noVoice.add("george");
         String speech = Prefs.speechEngine(this);
-        LinearLayout pick = segmented(this, new String[][]{{"phone", getString(R.string.setup_voice_phone)},
+        LinearLayout pick = segmented(this, new String[][]{{"phone", getString(R.string.setup_voice_phone)}, {"george", George.NAME},
                         {"chatgpt", "ChatGPT"}, {"elevenlabs", "ElevenLabs"}, {"server", getString(R.string.setup_voice_server)}},
                 speech, false, v -> {
                     Prefs.setSpeechEngine(this, v);
                     Voice.stopSpeaking();
                     if (sheet[0] != null) sheet[0].dismiss();
                     if ("phone".equals(v)) Voice.speak(this, getString(R.string.setup_voice_sample));
+                    if ("george".equals(v)) Voice.speak(this, getString(R.string.george_sample));
                     refresh();
                 }, noVoice, v -> { // a voice not set up yet: its setup is where that is done
                     if (sheet[0] != null) sheet[0].dismiss();
@@ -2737,6 +2739,7 @@ public class ChatActivity extends Screen implements ChatHub.Listener, Browser.Li
         c.addView(text(this, getString("chatgpt".equals(speech) ? R.string.setup_voice_output_chatgpt
                 : "elevenlabs".equals(speech) ? R.string.setup_voice_output_elevenlabs
                 : "server".equals(speech) ? R.string.setup_voice_output_server
+                : "george".equals(speech) ? R.string.setup_voice_output_george
                 : R.string.setup_voice_output_phone), 13, MUTED), noteParams);
         if ("phone".equals(speech)) { // which installed engine, and where to change it
             String pkg = Voice.wantedEngine(this); // (drops a pin whose engine is gone)

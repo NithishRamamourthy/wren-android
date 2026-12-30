@@ -990,6 +990,39 @@ $MSG"
     fi ;;
 esac
 
+# What Wren remembers for the user (Memory.java writes it before a run that may have it), read once: no copy stays here.
+# Claude Code and Grok get their instructions anew for each run, so it goes with those. The others keep what a message
+# told them: it comes with the first one, and again when the notes have changed (lite: with each, as each is a
+# conversation of its own). What each was told is kept as a checksum, only once its run went through (as for DEV_TELL).
+MEMORY=$(cat "$S/memory.md" 2>/dev/null); rm -f "$S/memory.md"
+[ "$DEV" = rule ] && MEMORY=""
+MEM_TELL=""
+case "$BACKEND" in
+  claude|grok) [ -n "$MEMORY" ] && SYSTEM="$SYSTEM
+
+$MEMORY" ;;
+  *)
+    conv=$S/$BACKEND-session
+    case "$BACKEND" in codex) conv=$S/codex-thread ;; agy) conv=$S/agy-conversation ;; esac
+    was=none
+    [ -s "$conv" ] && was=$(cat "$S/memory-told-$BACKEND" 2>/dev/null)
+    MEM_TELL=none
+    [ -n "$MEMORY" ] && MEM_TELL=$(printf '%s' "$MEMORY" | sha256sum | cut -c1-16)
+    if [ "$DEV" = rule ] || [ "${was:-none}" = "$MEM_TELL" ]; then
+      [ -s "$conv" ] && MEM_TELL=""
+    elif [ -n "$MEMORY" ]; then
+      MSG="[Wren: $MEMORY
+This is how the notes are now: ones you were told before that aren't here no longer hold.]
+
+$MSG"
+    else
+      MSG="[Wren: its memory is off or empty for this chat now. The notes about the user you were told before no longer \
+hold: don't use or repeat them.]
+
+$MSG"
+    fi ;;
+esac
+
 # An npm agent's update cut off as it went in place (the phone restarted midway): the version before it comes back
 # first (linux/wren-update; nothing when none was cut off). Not settled (one still runs, or putting back failed): no run.
 case "$BACKEND" in
@@ -2784,6 +2817,7 @@ tools (call_mcp_tool, ServerName \"phone\") and finish the user's request."
   # only when the run went through, not one whose failure was already said (its status is 0 then, so nothing is said twice)
   [ -n "$DEV_TELL" ] && [ "$status" -eq 0 ] && [ -z "${FAILED_SAID:-}" ] && printf '%s' "$DEV" > "$S/dev-told-$BACKEND"
   [ -n "$SCREEN_TELL" ] && [ "$status" -eq 0 ] && [ -z "${FAILED_SAID:-}" ] && printf '%s' "$SCREEN_TELL" > "$S/screen-told-$BACKEND"
+  [ -n "$MEM_TELL" ] && [ "$status" -eq 0 ] && [ -z "${FAILED_SAID:-}" ] && printf '%s' "$MEM_TELL" > "$S/memory-told-$BACKEND"
   if [ "$status" -ne 0 ] && [ "$status" -ne 143 ] && [ -s "$S/last-error.log" ]; then
     # the agent's own words: all of them, unless it wrote pages (then the end, and a mark that there was more)
     more=""; [ "$(wc -c < "$S/last-error.log")" -gt 4000 ] && more="… "

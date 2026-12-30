@@ -48,6 +48,25 @@ public final class SpeechTextTest {
         return p.size() > 1;
     }
 
+    /** The pieces for George: nothing lost, soon heard, and no piece more than about twice as long as the one before. */
+    private static void growing() {
+        String sentence = "This is a sentence of the reply. ", clauses = "a clause of some length here, ";
+        for (String text : new String[]{"Done.", times(sentence, 40), times(clauses, 60), times("word ", 400), times("a", 3000),
+                "Hi. " + times(clauses, 30) + "end. " + times(sentence, 9), "First line\n\n" + times("- a point\n", 50), times("\uD83D\uDE00", 500)}) {
+            List<String> p = SpeechText.growing(text);
+            String name = "growing, " + text.substring(0, Math.min(12, text.length())).trim();
+            check(name + ": nothing lost", String.join("", p).equals(text), p);
+            check(name + ": the first is short", p.get(0).length() <= 120, p.get(0).length());
+            boolean fits = true;
+            for (int i = 0; i < p.size(); i++) fits &= p.get(i).length() <= Math.min(480, 120 << i) && !Character.isLowSurrogate(p.get(i).charAt(0));
+            check(name + ": the others grow", fits, p);
+        }
+        check("growing: at commas", SpeechText.growing(times(clauses, 60)).get(0).endsWith("here, "), "");
+        byte[] w = SpeechText.wav(new byte[]{1, 2, 3, 4}, 24000);
+        check("wav", w.length == 48 && new String(w, 0, 4).equals("RIFF") && new String(w, 8, 8).equals("WAVEfmt ")
+                && new String(w, 36, 4).equals("data") && w[40] == 4 && w[4] == 40, java.util.Arrays.toString(w));
+    }
+
     private static void pieces() {
         check("a short reply stays whole", cut("short", "Hello. How are you?").size() == 1, "");
         List<String> p = cut("sentences", times("This is a sentence of the reply. ", 100).trim());
@@ -225,6 +244,7 @@ public final class SpeechTextTest {
 
     public static void main(String[] args) throws Exception {
         pieces();
+        growing();
         request();
         addresses();
         System.out.println(n - failed + " ok, " + failed + " failed");

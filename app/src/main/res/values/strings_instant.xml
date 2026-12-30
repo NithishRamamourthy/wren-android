@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instant commands (Instant, InstantRun) and the speed check (Speed). In English only for now, like strings_voice.xml. -->
+<resources>
+    <!-- Settings → Tools and connections -->
+    <string name="instant_setting" translatable="false">Instant commands</string>
+    <string name="instant_setting_short" translatable="false">Wren does small requests itself, at once: timers, alarms, torch, volume, Wi-Fi and Bluetooth.</string>
+    <string name="instant_setting_info" translatable="false">Say or type “10 minute timer”, “wake me up at 7 am”, “torch on”, “volume 50%” or “turn off Wi-Fi”, and Wren does it without asking your agent, so there is no wait and none of your plan is used.\n\nOnly a message that is plainly one of these counts, in English. Anything else goes to your agent as before.\n\nAndroid lets no app switch Wi-Fi or Bluetooth by itself. With background mode set up and running, Wren can. Without it, Wren opens the switch for you to tap.</string>
+    <!-- Settings → Backup and about -->
+    <string name="speed_title" translatable="false">Speed check</string>
+    <string name="speed_info" translatable="false">Times each part of your requests, to find what is slow. It keeps times, counts, and the model’s name and effort, never what you said or what was on the screen.</string>
+    <string name="speed_none" translatable="false">It’s on. Now ask Wren for three or four things you often do, one of them out loud, and come back here.</string>
+    <string name="speed_copy" translatable="false">Copy</string>
+    <string name="speed_share" translatable="false">Share</string>
+    <string name="speed_copied" translatable="false">Speed check copied</string>
+</resources>
