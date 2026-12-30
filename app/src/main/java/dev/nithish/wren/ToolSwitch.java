@@ -58,7 +58,7 @@ final class ToolSwitch {
             {"info", "device_status", "notifications", "reply_notification", "location", "calendar_events",
                     "add_calendar_event", "media", "clipboard_read", "clipboard_write", "call_log", "sms_list"},
             {"quick", "set_alarm", "set_timer", "take_photo", "notify"},
-            {"talk", "confirm", "ask"},
+            {"talk", "confirm", "ask", "memory"},
             {"browser", "browser_open", "browser_read", "browser_click", "browser_type", "browser_scroll",
                     "browser_back", "browser_screenshot", "browser_tabs"},
             {"schedule", "schedule_message", "list_scheduled", "cancel_scheduled", "add_notification_rule"},
@@ -68,7 +68,7 @@ final class ToolSwitch {
             {"info", "device_status", "notifications", "reply_notification", "location", "calendar_events",
                     "add_calendar_event", "media", "clipboard_read", "clipboard_write"},
             {"quick", "set_alarm", "set_timer", "take_photo", "notify", "wait"},
-            {"talk", "confirm", "ask"},
+            {"talk", "confirm", "ask", "memory"},
             {"browser", "browser_open", "browser_read", "browser_click", "browser_type", "browser_scroll",
                     "browser_back", "browser_screenshot", "browser_tabs"},
             {"schedule", "schedule_message", "list_scheduled", "cancel_scheduled", "add_notification_rule"},
@@ -120,6 +120,7 @@ final class ToolSwitch {
      */
     static boolean offered(Context c, JSONObject schema, Sessions.Session chat) {
         String tool = schema.optString("name");
+        if (Memory.TOOL.equals(tool) && !Memory.offered(c, chat)) return false;
         return on(c, tool, chat) && (!needsScreen(tool) || WrenCore.get().screen() != null)
                 && (!ToolProvider.meta(schema).optBoolean("needsHelper") || Hidden.setUp(c));
     }

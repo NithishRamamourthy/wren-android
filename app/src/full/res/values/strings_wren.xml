@@ -33,4 +33,36 @@
     <string name="george_sample" translatable="false">Hello, I\'m George. This is how I\'ll read your replies.</string>
     <!-- %1$s = what went wrong -->
     <string name="george_failed" translatable="false">George couldn\'t read this: %1$s</string>
+    <!-- Settings → Memory: notes about the user that every chat's agent gets -->
+    <string name="memory_title" translatable="false">Memory</string>
+    <string name="memory_row_none" translatable="false">Nothing remembered yet</string>
+    <string name="memory_row_one" translatable="false">1 note</string>
+    <string name="memory_row" translatable="false">%1$d notes</string>
+    <string name="memory_row_off" translatable="false">Off</string>
+    <string name="memory_intro" translatable="false">Short notes about you that every chat gets: people, places, how you like things done. Add them here, or say “remember that…” in a chat and tap Approve on the card.</string>
+    <string name="memory_switch" translatable="false">Use memory in chats</string>
+    <string name="memory_switch_info" translatable="false">Incognito chats and notification rules never get it</string>
+    <string name="memory_none" translatable="false">Nothing yet. For example: “Sam is my brother”, or “I like window seats”.</string>
+    <string name="memory_used" translatable="false">%1$d of %2$d characters used. The notes go along with your messages to the AI you chat with, so keep passwords, codes and card numbers out.</string>
+    <string name="memory_add" translatable="false">Add a note</string>
+    <string name="memory_edit" translatable="false">Edit this note</string>
+    <string name="memory_hint" translatable="false">One short fact</string>
+    <string name="memory_save" translatable="false">Save</string>
+    <string name="memory_delete" translatable="false">Delete</string>
+    <string name="memory_clear" translatable="false">Delete all notes</string>
+    <string name="memory_clear_title" translatable="false">Delete all notes?</string>
+    <string name="memory_clear_text" translatable="false">New chats start without them. What a chat already wrote stays in that chat.</string>
+    <string name="memory_wrong_empty" translatable="false">Write something first</string>
+    <string name="memory_wrong_long" translatable="false">Keep it under %1$d characters</string>
+    <string name="memory_wrong_full" translatable="false">The memory is full. Delete a note first.</string>
+    <string name="memory_wrong_secret" translatable="false">That looks like a password, a code or a card number. Wren doesn\'t keep those.</string>
+    <string name="memory_wrong_twice" translatable="false">That note is there already</string>
+    <!-- On an approval card. %1$s: the note -->
+    <string name="memory_card_save" translatable="false">Remember this in all your chats?\n\n%1$s</string>
+    <string name="memory_card_forget" translatable="false">Forget this note?\n\n%1$s</string>
+    <!-- %1$s: the note as it is, %2$s: the new words -->
+    <string name="memory_card_change" translatable="false">Change this note?\n\nNow: %1$s\nNew: %2$s</string>
+    <string name="hub_tool_memory" translatable="false">Memory</string>
+    <string name="tool_memory" translatable="false">Memory</string>
+    <string name="tool_memory_info" translatable="false">Remembers or forgets a note about you, on your OK</string>
 </resources>

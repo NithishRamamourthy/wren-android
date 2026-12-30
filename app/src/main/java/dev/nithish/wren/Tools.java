@@ -250,6 +250,7 @@ final class Tools {
         t.put(tool("list_scheduled", "List the messages scheduled in this chat with schedule_message.", props()));
         t.put(tool("cancel_scheduled", "Cancel a message scheduled with schedule_message.",
                 props().put("id", strProp("Its id, from schedule_message or list_scheduled")), "id"));
+        t.put(Memory.schema());
         PhoneTools.list(t); // the clipboard, alarms, sharing, Downloads, status, camera, location
         if (Browser.available(svc)) BrowserTools.list(t); // the background browser (Settings)
         return merged(t);
@@ -263,7 +264,7 @@ final class Tools {
             "read_screen", "tap", "long_press", "type_text", "scroll", "swipe", "press", "open_app", "list_apps", "open_url",
             "screenshot", "wait", "wait_for", "do_steps", "run_on_computer", "routine", "collect", "find", "confirm", "ask",
             "point_out", "notify", "reply_notification", "team", "team_start", "team_change", "schedule_message",
-            "add_notification_rule", "list_scheduled", "cancel_scheduled", "phone_shell", "install_apk", "update_wren",
+            "add_notification_rule", "list_scheduled", "cancel_scheduled", "memory", "phone_shell", "install_apk", "update_wren",
             "wait_for_install",
             "clipboard_read", "clipboard_write", "set_alarm", "set_timer", "share", "save_to_downloads", "device_status",
             "take_photo", "notifications", "media", "calendar_events", "add_calendar_event", "location", "call_log",
@@ -619,6 +620,7 @@ final class Tools {
         if (shut != null) return text(shut).put("isError", true); // (before any wait for the phone to be unlocked)
         // off in Settings (Tools and connections → Tools): the agent listed its tools before the user turned this one off
         if (!ToolSwitch.onForCaller(svc, name) && !Lite.MORE.equals(name)) return text(ToolSwitch.refusal(name));
+        if (Memory.TOOL.equals(name)) return text(Memory.call(svc, McpServer.CALLER_CHAT.get(), a)); // (nothing of the screen)
         // find and collect scroll: not with scrolling off
         if (("find".equals(name) || "collect".equals(name)) && !ToolSwitch.onForCaller(svc, "scroll"))
             return text(ToolSwitch.refusal("scroll"));
