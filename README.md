@@ -22,7 +22,8 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 | **Ten agents** | Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot, Pi, Mistral Vibe, Muse Code and Hermes, alone or as a team in one chat |
 | **Voice** | Talk to it and hear the replies, [hands-free](#hands-free-chat-and-hey-wren) if you like, in the phone's voice, in George's, which runs on the phone, ElevenLabs or others |
 | **Background mode** | Works on a hidden screen while you use the phone |
-| **Automation** | Notification rules, scheduled tasks, and routines that repeat a task without the agent |
+| **Automation** | Notification rules, scheduled tasks, and routines that repeat a task without the agent: saved from an agent's work, or [taught by doing the task once](docs/GUIDE.md#teach) |
+| **Memory** | [Short notes about you](docs/GUIDE.md#memory) that every chat gets, in a list you can edit; each change from a chat needs your OK |
 | **Models on the phone** | Gemma 4 or Qwen3.5, which work offline once downloaded, or a server of your own |
 | **Linux tools** | Files, projects and commands, even Android apps built on the phone |
 | **On your watch** | Talk to it from a Galaxy Watch, follow a chat, stop it and answer its questions: [how to set it up](docs/WATCH.md) |

@@ -150,6 +150,15 @@ public class RoutinesActivity extends Screen {
         body.removeAllViews();
         body.addView(text(this, getString(R.string.routines_intro), 13, MUTED), full());
         HiddenDisplays displays = ScreenHost.get().displays();
+        Button teach = button(this, getString(Teach.result == null ? R.string.teach : R.string.teach_check), true);
+        teach.setOnClickListener(v -> {
+            if (Teach.result != null) startActivity(new Intent(this, TeachActivity.class));
+            else confirmSheet(this, getString(R.string.teach), getString(R.string.teach_how), getString(R.string.teach_start), false, true, () -> {
+                int no = Teach.start();
+                if (no != 0) Toast.makeText(this, no, Toast.LENGTH_LONG).show();
+            });
+        });
+        body.addView(teach, gap(14));
         // where Run here does them: the user's screen, or a hidden one of their own
         if (displays != null && displays.setUp(this)) {
             LinearLayout sw = switchRow(this, getString(R.string.routines_hidden), getString(R.string.routines_hidden_info),
@@ -254,7 +263,7 @@ public class RoutinesActivity extends Screen {
         return b.toString().trim();
     }
 
-    private static String describe(Context c, JSONObject st, boolean web) {
+    static String describe(Context c, JSONObject st, boolean web) {
         String text = st.optString("text"), what = !text.isEmpty() ? "“" + text + "”" : !st.optString("id").isEmpty()
                 ? st.optString("id").replaceFirst(".*/", "") : st.has("x") ? st.optInt("x") + ", " + st.optInt("y") : "";
         switch (st.optString("action")) {

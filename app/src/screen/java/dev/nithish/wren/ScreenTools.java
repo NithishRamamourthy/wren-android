@@ -1295,8 +1295,8 @@ final class ScreenTools implements ToolProvider {
         host.showActivity(c, ctx.getString(R.string.activity_routine, name));
         for (int i = 0; i < n; i++) {
             JSONObject st = new JSONObject(steps.getJSONObject(i).toString());
-            String action = st.optString("action"), blank = "type".equals(action) ? Routines.blank(st.optString("text")) : null;
-            if (blank != null) st.put("text", values.optString(blank));
+            String action = st.optString("action"), blank = Routines.blankOf(st);
+            if (blank != null) st.put("text", values.optString(blank)).remove("ask");
             String want = st.optString("app");
             // (a target found by its text is checked by its own app, see routineTarget; a point, by what's under it)
             boolean byNode = !st.optString("text").isEmpty() && !"type".equals(action) || !st.optString("id").isEmpty()
@@ -1327,8 +1327,8 @@ final class ScreenTools implements ToolProvider {
         JSONArray left = new JSONArray();
         for (int i = at; i < n; i++) {
             JSONObject st = new JSONObject(steps.getJSONObject(i).toString());
-            String blank = "type".equals(st.optString("action")) ? Routines.blank(st.optString("text")) : null;
-            if (blank != null) st.put("text", values.optString(blank));
+            String blank = Routines.blankOf(st);
+            if (blank != null) st.put("text", values.optString(blank)).remove("ask");
             left.put(st);
         }
         return out + "Stopped at step " + (at + 1) + " of " + n + ". The steps left, from that one on, for you to do "
@@ -1575,12 +1575,52 @@ final class ScreenTools implements ToolProvider {
         }
     }
 
-    /** A tap at x, y was meant for this element: near its middle, and it isn't a big area (a map, a page, a game). */
-    private boolean aimedAt(AccessibilityNodeInfo n, int x, int y) {
+    /**
+     * A touch of the user's own at x, y, while they teach a routine (Teach), as a step: what is there now, before the touch
+     * goes on to it. A finger lands anywhere on a row, so the row counts, not what of it was under the finger (its second
+     * line says something else tomorrow); a place that belongs to nothing (a map, a game) is kept as that place.
+     * Null: not to be noted, and why is in left (TeachSteps.leftOut). field[0]: it is a text field.
+     */
+    JSONObject taught(int x, int y, boolean hold, java.util.Set<String> left, boolean[] field) throws JSONException {
+        AccessibilityNodeInfo n = ScreenGuard.nodeAt(windows(), x, y);
+        String pkg = n == null ? null : String.valueOf(n.getPackageName());
+        if (pkg != null && (Ids.ours(pkg) || "com.android.systemui".equals(pkg))) return null;
+        if (pkg != null && Teach.closed(ctx, pkg)) {
+            left.add(appLabel(pkg));
+            return null;
+        }
+        if (n != null && n.isEditable() && secret(n)) {
+            left.add(TeachSteps.SECRET);
+            return null;
+        }
+        JSONObject st = new JSONObject().put("action", hold ? "long_press" : "tap");
+        AccessibilityNodeInfo on = null;
+        for (AccessibilityNodeInfo p = n; p != null && on == null; p = p.getParent())
+            if (p.isEditable() || (hold ? p.isLongClickable() : p.isClickable())) on = p;
+        if (on == null || large(on)) on = n; // (a page or a map that takes taps itself)
+        if (on == null || large(on)) {
+            st.put("x", x).put("y", y);
+            if (pkg != null) st.put("app", pkg);
+            return st;
+        }
+        field[0] = on.isEditable();
+        describe(on, st);
+        return st;
+    }
+
+    /** More than a sixth of the screen: an area, not a thing to tap. */
+    private boolean large(AccessibilityNodeInfo n) {
         Rect r = new Rect();
         n.getBoundsInScreen(r);
         DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
-        if ((long) r.width() * r.height() > (long) dm.widthPixels * dm.heightPixels / 6) return false;
+        return (long) r.width() * r.height() > (long) dm.widthPixels * dm.heightPixels / 6;
+    }
+
+    /** A tap at x, y was meant for this element: near its middle, and it isn't a big area (a map, a page, a game). */
+    private boolean aimedAt(AccessibilityNodeInfo n, int x, int y) {
+        if (large(n)) return false;
+        Rect r = new Rect();
+        n.getBoundsInScreen(r);
         int slackX = Math.max(dp(24), r.width() / 4), slackY = Math.max(dp(24), r.height() / 4);
         return Math.abs(x - r.centerX()) <= slackX && Math.abs(y - r.centerY()) <= slackY;
     }
@@ -1689,7 +1729,7 @@ final class ScreenTools implements ToolProvider {
     }
 
     /** A text field's name for a routine: its hint, else its description (never what's typed in it). */
-    private static String fieldName(AccessibilityNodeInfo n) {
+    static String fieldName(AccessibilityNodeInfo n) {
         for (CharSequence c : new CharSequence[]{n.getHintText(), n.getContentDescription()}) {
             if (empty(c)) continue;
             String t = c.toString().trim();

@@ -159,6 +159,9 @@ jobs:
       - name: Instant commands and the speed check
         if: ${{ !cancelled() }}
         run: tools/smoke_instant.sh smoke
+      - name: Memory, and a routine taught by doing it
+        if: ${{ !cancelled() }}
+        run: tools/smoke_teach.sh smoke
       - name: Move from the last release
         if: ${{ !cancelled() }}
         env:
