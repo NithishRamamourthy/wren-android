@@ -7,8 +7,9 @@
 #   libwrenpty.so                    the terminal's pty helper (pty.c)
 #   libwrenstt.so                    on-phone speech to text (stt.c), a program that runs sherpa-onnx downloaded at runtime
 #   libwrenwake.so                   "Hey Wren" on the phone (wake.c), a program that runs the same sherpa-onnx
+#   libwrentts.so                    George's voice on the phone (tts.c), a program that runs the same sherpa-onnx
 #   libwrenopencl.so                 a stand-in libOpenCL.so for the on-phone engine on older graphics drivers (clshim.c)
-# `native/build.sh stt`, `native/build.sh wake` or `native/build.sh clshim` builds only that one (a checkout that already has the others).
+# `native/build.sh stt`, `native/build.sh wake`, `native/build.sh tts` or `native/build.sh clshim` builds only that one (a checkout that already has the others).
 # With ANDROID_NDK_HOME set it uses that NDK (CI); otherwise Termux's clang on the phone
 # (pkg install clang make readelf). Sources: third_party/proot and third_party/libandroid-shmem (git submodules:
 # git submodule update --init) and talloc's three files in third_party/talloc. They're copied into build/ first, so
@@ -56,6 +57,11 @@ wake() {
   $CC -O2 -Wall -fPIE -pie $LDPAGE -I"$TP/sherpa-onnx" -o "$WORK/wake" "$HERE/wake.c" -ldl -lm
   finish "$WORK/wake" libwrenwake.so
 }
+# George: a program like stt's, with sherpa-onnx's text to speech
+tts() {
+  $CC -O2 -Wall -fPIE -pie $LDPAGE -I"$TP/sherpa-onnx" -o "$WORK/tts" "$HERE/tts.c" -ldl
+  finish "$WORK/tts" libwrentts.so
+}
 # the on-phone engine's stand-in libOpenCL.so: forwards to the phone's own, and lets llama.cpp's Snapdragon build load on
 # a graphics driver older than OpenCL 3.0 (issue #108); copied into the engine's lib folder as libOpenCL.so
 clshim() {
@@ -69,6 +75,10 @@ if [[ ${1:-} == stt ]]; then
 fi
 if [[ ${1:-} == wake ]]; then
   wake
+  exit 0
+fi
+if [[ ${1:-} == tts ]]; then
+  tts
   exit 0
 fi
 if [[ ${1:-} == clshim ]]; then
@@ -126,4 +136,5 @@ $CC -shared -fPIC -O2 -Wall $LDPAGE "${JNI[@]}" -o pty.so "$HERE/pty.c"
 finish pty.so libwrenpty.so
 stt
 wake
+tts
 clshim

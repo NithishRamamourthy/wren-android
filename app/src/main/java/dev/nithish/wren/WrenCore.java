@@ -726,6 +726,7 @@ final class WrenCore extends ContextWrapper implements McpServer.Handler {
         cardsOpen(chat, 1);
         if (Edition.ON_DEMAND_SERVICE) CoreService.need(this, CoreService.Why.CARD, "" + card.id, getString(R.string.core_why_card));
         String ended = null;
+        final long asked = android.os.SystemClock.elapsedRealtime();
         try {
             java.util.function.BooleanSupplier gone = McpServer.CALLER_GONE.get();
             long end = System.currentTimeMillis() + waitMs;
@@ -735,6 +736,7 @@ final class WrenCore extends ContextWrapper implements McpServer.Handler {
             }
             if (ended == null && McpServer.over(run)) ended = TIMED_OUT; // (answered just as it was stopped)
         } finally {
+            Speed.carded(asked);
             if (done.getCount() != 0) main.post(() -> cards().cancelConfirm(cb));
             if (phoneOnly) main.post(() -> WebDevices.cardGone(text));
             if (Edition.ON_DEMAND_SERVICE) CoreService.release(this, CoreService.Why.CARD, "" + card.id);
@@ -788,10 +790,12 @@ final class WrenCore extends ContextWrapper implements McpServer.Handler {
         main.post(() -> inline.showFrom(card, key, from));
         if (Edition.ON_DEMAND_SERVICE) CoreService.need(this, CoreService.Why.CARD, "" + card.id, getString(R.string.core_why_card));
         final TapWait.End end;
+        final long asked = android.os.SystemClock.elapsedRealtime();
         try {
             end = job.tap.await(rule ? 60_000L : 5 * 60_000L,
                     () -> McpServer.over(run) || gone != null && gone.getAsBoolean());
         } finally {
+            Speed.carded(asked);
             main.post(() -> inline.cancelConfirm(cb));
             if (Edition.ON_DEMAND_SERVICE) CoreService.release(this, CoreService.Why.CARD, "" + card.id);
             if (layer != null) layer.control(ScreenLayer.CARD_CLOSED, null);

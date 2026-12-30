@@ -51,6 +51,11 @@ final class EndOfSpeech {
         return spoke;
     }
 
+    /** When the user was last heard, or 0. */
+    long heardAt() {
+        return heardAt;
+    }
+
     /** New words came: they count as heard also where the level says nothing (a quiet voice). */
     void words(long now) {
         spoke = true;

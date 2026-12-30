@@ -23,4 +23,81 @@
     <string name="wren_update_key" translatable="false">This update is signed with another key, so Android won\'t install it over this Wren. Make a backup in Settings → Backup and about, uninstall Wren, then install the new file.</string>
     <!-- %1$s = what went wrong; %2$s = the web address of the latest release -->
     <string name="wren_update_failed" translatable="false">%1$s You can also get wren.apk at %2$s.</string>
+    <!-- Settings → Voice: George, a voice that runs on the phone -->
+    <string name="setup_voice_output_george" translatable="false">A British voice that runs on this phone: free, with no account, and what he reads isn\'t sent anywhere. English only: replies in other languages are read by the phone\'s voice.</string>
+    <string name="george_short" translatable="false">Runs on this phone, in English</string>
+    <string name="george_source" translatable="false">Kokoro 1.0 by hexgrad (Apache-2.0), from Hugging Face. Wren checks the download before using it. While loaded he uses about 0.6 GB of memory, until 5 minutes after his last word.</string>
+    <string name="george_until" translatable="false">Until he\'s downloaded, the phone\'s voice reads your replies.</string>
+    <string name="george_delete_text" translatable="false">He\'s deleted from the phone, and the phone\'s voice reads your replies. You can download him again any time.</string>
+    <string name="george_hear" translatable="false">Hear George</string>
+    <string name="george_sample" translatable="false">Hello, I\'m George. This is how I\'ll read your replies.</string>
+    <!-- %1$s = what went wrong -->
+    <string name="george_failed" translatable="false">George couldn\'t read this: %1$s</string>
+    <!-- Settings → Memory: notes about the user that every chat's agent gets -->
+    <string name="memory_title" translatable="false">Memory</string>
+    <string name="memory_row_none" translatable="false">Nothing remembered yet</string>
+    <string name="memory_row_one" translatable="false">1 note</string>
+    <string name="memory_row" translatable="false">%1$d notes</string>
+    <string name="memory_row_off" translatable="false">Off</string>
+    <string name="memory_intro" translatable="false">Short notes about you that every chat gets: people, places, how you like things done. Add them here, or say “remember that…” in a chat and tap Approve on the card.</string>
+    <string name="memory_switch" translatable="false">Use memory in chats</string>
+    <string name="memory_switch_info" translatable="false">Incognito chats and notification rules never get it</string>
+    <string name="memory_none" translatable="false">Nothing yet. For example: “Sam is my brother”, or “I like window seats”.</string>
+    <string name="memory_used" translatable="false">%1$d of %2$d characters used. The notes go along with your messages to the AI you chat with, so keep passwords, codes and card numbers out.</string>
+    <string name="memory_add" translatable="false">Add a note</string>
+    <string name="memory_edit" translatable="false">Edit this note</string>
+    <string name="memory_hint" translatable="false">One short fact</string>
+    <string name="memory_save" translatable="false">Save</string>
+    <string name="memory_delete" translatable="false">Delete</string>
+    <string name="memory_clear" translatable="false">Delete all notes</string>
+    <string name="memory_clear_title" translatable="false">Delete all notes?</string>
+    <string name="memory_clear_text" translatable="false">New chats start without them. What a chat already wrote stays in that chat.</string>
+    <string name="memory_wrong_empty" translatable="false">Write something first</string>
+    <string name="memory_wrong_long" translatable="false">Keep it under %1$d characters</string>
+    <string name="memory_wrong_full" translatable="false">The memory is full. Delete a note first.</string>
+    <string name="memory_wrong_secret" translatable="false">That looks like a password, a code or a card number. Wren doesn\'t keep those.</string>
+    <string name="memory_wrong_twice" translatable="false">That note is there already</string>
+    <!-- On an approval card. %1$s: the note -->
+    <string name="memory_card_save" translatable="false">Remember this in all your chats?\n\n%1$s</string>
+    <string name="memory_card_forget" translatable="false">Forget this note?\n\n%1$s</string>
+    <!-- %1$s: the note as it is, %2$s: the new words -->
+    <string name="memory_card_change" translatable="false">Change this note?\n\nNow: %1$s\nNew: %2$s</string>
+    <string name="hub_tool_memory" translatable="false">Memory</string>
+    <string name="tool_memory" translatable="false">Memory</string>
+    <string name="tool_memory_info" translatable="false">Remembers or forgets a note about you, on your OK</string>
+    <!-- Settings → Routines → Teach a routine -->
+    <string name="teach" translatable="false">Teach a routine</string>
+    <string name="teach_how" translatable="false">Do a task once yourself, and Wren saves the steps.\n\nAfter Start you\'re on the home screen. Open the app and do the task at an easy pace: a tap goes through a moment later than usual, and a page moves once your finger has lifted. A bar with a red dot stays on the screen until you tap Stop.\n\nWhat you type is never kept. It becomes a blank that Wren asks for each time. Password and code fields, banking and payment apps and password managers are left out.\n\nGames, maps, drawing and two-finger gestures can\'t be taught.</string>
+    <string name="teach_start" translatable="false">Start</string>
+    <string name="teach_count" translatable="false">Recording · %1$d</string>
+    <string name="teach_open_app" translatable="false">Open the app to begin</string>
+    <string name="teach_not_here" translatable="false">Not recording in this app</string>
+    <string name="teach_typing" translatable="false">Typing: saved as a blank</string>
+    <string name="teach_two_fingers" translatable="false">Two-finger gestures can\'t be taught</string>
+    <string name="teach_again" translatable="false">That didn\'t go through. Try it again.</string>
+    <string name="teach_busy" translatable="false">An agent or a routine is using the phone. Try again when it\'s done.</string>
+    <string name="teach_talkback" translatable="false">Teaching a routine doesn\'t work together with TalkBack</string>
+    <string name="teach_failed" translatable="false">Wren couldn\'t start recording</string>
+    <string name="teach_nothing" translatable="false">Nothing was recorded, so there is no routine to save</string>
+    <string name="teach_waits" translatable="false">Recording stopped, because Wren needs the screen. Your steps wait in Settings → Routines.</string>
+    <string name="teach_check" translatable="false">Check your routine</string>
+    <string name="teach_check_info" translatable="false">Tap a step to take it out, or to have Wren ask for its text each time you run it. Nothing is saved until you tap Save.</string>
+    <string name="teach_left_secret" translatable="false">Something typed in a password, code or number field was left out.</string>
+    <string name="teach_left_apps" translatable="false">Nothing was recorded in: %1$s.</string>
+    <string name="teach_name" translatable="false">Name, like “Order my usual”</string>
+    <string name="teach_name_first" translatable="false">Give it a name first</string>
+    <string name="teach_save" translatable="false">Save</string>
+    <string name="teach_discard" translatable="false">Discard</string>
+    <string name="teach_discard_title" translatable="false">Discard this recording?</string>
+    <string name="teach_discard_text" translatable="false">Its steps are gone for good.</string>
+    <string name="teach_remove" translatable="false">Remove step</string>
+    <string name="teach_ask" translatable="false">Ask each time</string>
+    <string name="teach_rename" translatable="false">Rename</string>
+    <string name="teach_ask_info" translatable="false">Wren can ask for this text each time you run the routine. Name it for what it asks, like “contact” or “song”.</string>
+    <string name="teach_ask_hint" translatable="false">What to ask for</string>
+    <string name="teach_ask_wrong" translatable="false">Use up to 30 letters, digits, spaces, _ or -</string>
+    <string name="teach_replace" translatable="false">Replace</string>
+    <string name="teach_replace_title" translatable="false">Replace “%1$s”?</string>
+    <string name="teach_replace_text" translatable="false">There is a routine with this name already. Its steps would be gone.</string>
+    <string name="teach_saved" translatable="false">“%1$s” is saved</string>
 </resources>

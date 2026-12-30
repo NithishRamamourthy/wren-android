@@ -413,6 +413,39 @@ check marker-full "$(screen_run off 'my words' | tail -n 4)" $'---\n\nUser messa
 rm -rf "$H/.wren/sessions/runscreen"
 check marker-code "$(WREN_MSG_MARK='User message from Wren:' screen_run off 'my words' | tail -n 4)" $'---\n\nUser message from Wren:\nmy words'
 
+# What Wren remembers (the app writes memory.md before a run that may have it): with Claude Code's instructions on every
+# run; with the others' first message, and again only when it changed. Read once, never left behind, never in a rule's run.
+p=$(command -v sha256sum) && ln -sf "$p" "$H/bin/sha256sum"
+memory_run() { # memory_run <agent> <the notes, "" = none> <Linux tools: 0, 1, rule> <the message>: what the agent is given
+  local s="$H/.wren/sessions/runmemory"
+  mkdir -p "$s"
+  rm -f "$H/muse-got" "$H/claude-got"
+  [ -n "$2" ] && printf '%s\n' "$2" > "$s/memory.md"
+  HOME=$H WREN_TEST_EVENTS="$H/events-memory" bash ../wren-run test ask runmemory "$1" "$3" "$4" >/dev/null 2>&1
+  [ ! -e "$s/memory.md" ] || printf 'LEFT BEHIND '
+  cat "$H/$1-got"
+}
+remembers() { # remembers <the prompt>: the notes in it, or that they are gone
+  case $1 in *'LEFT BEHIND'*) printf 'left ' ;; esac
+  case $1 in *NOTES-A*) printf A ;; *NOTES-B*) printf B ;; *'memory is off or empty'*) printf gone ;; *) printf nothing ;; esac
+}
+rm -rf "$H/.wren/sessions/runmemory"
+check memory-first "$(remembers "$(memory_run muse NOTES-A 0 one)")" A
+check memory-same "$(remembers "$(memory_run muse NOTES-A 0 two)")" nothing
+check memory-changed-failed "$(remembers "$(MUSE_END=failed memory_run muse NOTES-B 0 three)")" B
+got=$(memory_run muse NOTES-B 0 four)
+check memory-changed "$(remembers "$got") $(tail -n 1 <<<"$got")" 'B four'
+check memory-rule "$(remembers "$(memory_run muse NOTES-A rule five)")" nothing
+check memory-after-rule "$(remembers "$(memory_run muse NOTES-B 0 six)")" nothing
+check memory-off "$(remembers "$(memory_run muse '' 0 seven)")" gone
+check memory-off-once "$(remembers "$(memory_run muse '' 0 eight)")" nothing
+rm -rf "$H/.wren/sessions/runmemory"
+check memory-new-without "$(remembers "$(memory_run muse '' 0 nine)")" nothing
+printf '#!%s\nprintf "%%s\\n" "$@" > "%s/claude-got"\necho %s\n' "$H/bin/bash" "$H" "'"'{"type":"system","session_id":"abc"}'"'" > "$H/.local/bin/claude"
+chmod +x "$H/.local/bin/claude"
+check memory-claude "$(remembers "$(memory_run claude NOTES-A 0 one)") $(remembers "$(memory_run claude NOTES-A 0 two)") $(remembers "$(memory_run claude '' 0 three)")" 'A A nothing'
+check memory-claude-rule "$(remembers "$(memory_run claude NOTES-A rule one)")" nothing
+
 # The phone tools an agent is told of are those the app lists for the chat, or its last answer when it doesn't answer:
 # OpenCode's instructions name them, Antigravity may call them. A stand-in for curl gives the list, one for OpenCode 1
 # shows its instructions, one for agy its settings.

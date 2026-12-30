@@ -733,7 +733,87 @@ final class ChatHub {
         if (me != null) // (files in Linux tools: chips on the message, their paths to its agent, as sendTeam gives them)
             return Team.tell(this, lead, me, null, text, files == null ? null : new ArrayList<>(files), linux);
         if (ses.team != null && ses.parent.isEmpty()) return sendTeam(ses, text, files, linux, to);
+        if ((files == null || files.isEmpty()) && (linux == null || linux.isEmpty()) && instant(ses, text)) return null;
         return send(ses, text, files, linux);
+    }
+
+    // ---------------------------------------------------------------- instant commands
+
+    /**
+     * A message that is plainly one small thing the phone can do (Instant): Wren does it itself, at once, and says so in
+     * the chat; no agent runs. False: it isn't, or not now, and it goes to the agent as ever. Main thread.
+     */
+    private boolean instant(final Sessions.Session ses, final String text) {
+        // (while its agent works, or waits for its limit to end, what the user says is for that work)
+        if (ses.running || ses.autoWaitAt != 0 || !ses.parent.isEmpty() || !Prefs.instant(app)) return false;
+        java.util.Calendar now = java.util.Calendar.getInstance();
+        final Instant.Act act = Instant.of(text, now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE));
+        if (act == null || !InstantRun.may(app, ses, act)) return false;
+        final boolean aloud = spoken;
+        Speed.sent(ses, true);
+        ses.archived = false; // (the user writing in an archived chat brings it back, as in send)
+        final Sessions.Msg asked = new Sessions.Msg(Kind.USER, text);
+        asked.instant = true;
+        sessions.add(ses, asked);
+        SpeechPause.sent(app);
+        for (Listener l : new ArrayList<>(listeners)) l.onMessage(ses, asked);
+        changed();
+        new Thread(() -> {
+            final String said = InstantRun.run(app, ses.id, act);
+            main.post(() -> instantDone(ses, asked, said, aloud));
+        }, "instant").start();
+        return true;
+    }
+
+    /** What came of it. said: Wren's line, or null when it couldn't: the agent gets the message after all. */
+    private void instantDone(Sessions.Session ses, Sessions.Msg asked, String said, boolean aloud) {
+        if (sessions.find(ses.id) != ses) return; // (the chat was deleted meanwhile)
+        if (said == null) {
+            Speed.dropped(ses.id);
+            ses.messages.remove(asked); // (send adds it again, as any message)
+            ses.removals++;
+            String err;
+            spoken = aloud;
+            try {
+                err = send(ses, asked.text);
+            } finally {
+                spoken = false;
+            }
+            if (err != null) {
+                ChatActivity.keepUnsent(ses, asked.text);
+                note(ses, Kind.ERROR, err);
+                HandsFree.agentSaid(ses, err);
+            }
+            changed();
+            return;
+        }
+        // (not through add: this is no answer of the agent's, which would end a switch or a fork's hand-over)
+        Sessions.Msg m = new Sessions.Msg(Kind.WREN, said);
+        m.instant = true;
+        sessions.add(ses, m);
+        if (!viewing.contains(ses)) ses.unread = true;
+        Speed.speaking(app, ses.id);
+        Speed.over(ses, null);
+        if (Prefs.speakReplies(app) && !LiveTalk.on()) Voice.speak(app, said);
+        HandsFree.agentSaid(ses, said);
+        SpeechPause.runEnded();
+        for (Listener l : new ArrayList<>(listeners)) l.onMessage(ses, m);
+        flash(ses, said);
+        changed();
+    }
+
+    /** The instant commands since the chat's agent last had word, for its next message: it saw nothing of them. "" for none. */
+    private static String instantNote(Sessions.Session ses) {
+        StringBuilder b = new StringBuilder();
+        int n = 0;
+        for (int i = ses.messages.size() - 1; i >= 0 && n < 20; i--) {
+            Sessions.Msg m = ses.messages.get(i);
+            if (m.kind != Kind.USER && m.kind != Kind.WREN) continue;
+            if (!m.instant) break;
+            n++;
+            b.insert(0, (m.kind == Kind.USER ? "- The user: " : "- Wren: ") + m.text + "\n");
+        }
+        return n == 0 ? "" : "[Since your last turn, the Wren app did these small requests itself, without you:\n" + b + "]\n\n";
     }
 
     /** What the agent is told with a message said in hands-free chat; the chat shows only the user's words. */
@@ -1038,6 +1118,7 @@ final class ChatHub {
         final String ask = forAgent; // (what a lite run is for: Continue tells it again)
         final boolean fresh = ses.handover != null || ses.reseed;
         if (fresh) forAgent = chatSoFar(ses, ses.messages.size()) + forAgent;
+        else if (!lite && !rule) forAgent = instantNote(ses) + forAgent; // (the other two have the chat's words)
         // lite: the chat so far in words, before this message. Continue, and the leader carrying on by itself, go on with
         // the task liteAsk tells again: they get the words its run got, without that task (it isn't one of the earlier,
         // done ones). A rule's run works for someone else's message: none
@@ -1058,6 +1139,7 @@ final class ChatHub {
         if (prompt == null) RunControl.allow();
         if (!sendingOwn) ses.carriedOn = 0; // (the user's word: the leader may carry on by itself again)
         final int[] run = {-1}; // this run's id, once it has started
+        if (prompt == null && !scheduled && !sendingOwn) Speed.sent(ses, false);
         try {
             // a rule's run works for someone else's message: no shell, files or web, even with Linux tools on
             Helper.runFor(app, ses.id, code -> main.postDelayed(() -> helperGone(ses, run[0], code), HELPER_GONE_MS),
@@ -2723,6 +2805,7 @@ final class ChatHub {
                                 Models.tokens(cm.optLong("pre_tokens")), Models.tokens(ses.ctxUsed)));
                     }
                 } else if ("init".equals(ev.optString("subtype"))) {
+                    Speed.ready(ses.id);
                     ses.status = app.getString(R.string.hub_thinking);
                     // the model really in use (Claude Code says it here), shown when the chat is on "Default"
                     String m = ev.optString("model", "");
@@ -2756,6 +2839,7 @@ final class ChatHub {
                             if (!c.optString("text").trim().isEmpty()) ownStepsOver(ses); // (it speaks: it has had their results)
                         }
                         String t = c.optString("text").trim();
+                        if (own && !t.isEmpty()) Speed.words(ses.id);
                         if (t.contains(QUIET)) { // the agent's "no news" for a quiet scheduled run: not shown
                             ses.quietSaid = true;
                             t = t.replace(QUIET, "").trim();
@@ -2935,6 +3019,7 @@ final class ChatHub {
                 foldThought(ses);
                 if (ses.running) {
                     ses.running = false;
+                    Speed.over(ses, ses.outcome);
                     ses.ends.over(ev.optString("wren_run"));
                     ses.status = "";
                     List<String> left0 = savedFiles.remove(ses.id); // saved, but no reply came to show them under
@@ -3972,8 +4057,10 @@ final class ChatHub {
         if (kind == Kind.WREN && !viewing.contains(ses) && ses.parent.isEmpty()) ses.unread = true;
         // not during a live voice call or hands-free chat: they tell the user themselves (nor a helper's report, which is
         // for its parent)
-        if (kind == Kind.WREN && !text.isEmpty() && Prefs.speakReplies(app) && !LiveTalk.on() && ses.parent.isEmpty())
+        if (kind == Kind.WREN && !text.isEmpty() && Prefs.speakReplies(app) && !LiveTalk.on() && ses.parent.isEmpty()) {
+            Speed.speaking(app, ses.id);
             Voice.speak(app, text);
+        }
         Sessions.Msg m = ses.messages.get(ses.messages.size() - 1);
         for (Listener l : new ArrayList<>(listeners)) l.onMessage(ses, m);
     }
@@ -4262,6 +4349,7 @@ final class ChatHub {
             case "team_start": return WrenApp.str(R.string.hub_tool_team_start);
             case "schedule_message": return WrenApp.str(R.string.hub_tool_schedule_message, said(full, in.optString("message"), 40));
             case "add_notification_rule": return WrenApp.str(R.string.hub_tool_add_rule, in.optString("app"));
+            case "memory": return WrenApp.str(R.string.hub_tool_memory);
             case "list_scheduled": return WrenApp.str(R.string.hub_tool_list_scheduled);
             case "cancel_scheduled": return WrenApp.str(R.string.hub_tool_cancel_scheduled);
             case "reply_notification": return WrenApp.str(R.string.hub_tool_reply_notification, said(full, in.optString("text"), 40));

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.concurrent.LinkedBlockingQueue;
 
 /**
- * Reads replies aloud with a voice that comes as sound over the network (ElevenLabs, a speech server of the user's own):
+ * Reads replies aloud with a voice that comes as sound (ElevenLabs, a speech server of the user's own, George on the phone):
  * the queue, the playing, Stop, and the phone's voice when it fails. Each voice is a Source.
  */
 final class CloudSpeech {
@@ -22,6 +22,11 @@ final class CloudSpeech {
 
     /** One of those voices. */
     interface Source {
+        /** Whether this voice reads the text: false leaves it to the fallback, without a word about it. Not the main thread. */
+        default boolean reads(Context c, String text) throws Exception {
+            return true;
+        }
+
         /** The text in the pieces it is asked for, in order: at least one. */
         List<String> pieces(String text);
 
@@ -82,6 +87,11 @@ final class CloudSpeech {
                 List<String> pieces = null;
                 int at = 0;
                 try {
+                    if (!r.source.reads(app, r.text)) {
+                        handOver(r);
+                        continue;
+                    }
+                    if (gen != generation) continue; // (stopped meanwhile)
                     pieces = r.source.pieces(r.text);
                     Fetch next = new Fetch(app, r.source, pieces.get(0));
                     for (; at < pieces.size(); at++) {
@@ -113,6 +123,16 @@ final class CloudSpeech {
             }
         }, "cloud-speech");
         worker.start();
+    }
+
+    /** The fallback reads all of it; back once it has it, so that there's no moment in which nothing speaks. */
+    private static void handOver(Reading r) throws InterruptedException {
+        final java.util.concurrent.CountDownLatch given = new java.util.concurrent.CountDownLatch(1);
+        main.post(() -> {
+            if (r.gen == generation && r.fallback != null) r.fallback.say(r.text);
+            given.countDown();
+        });
+        given.await();
     }
 
     /** A piece on its way, on a thread of its own: Stop doesn't wait for a slow server. */

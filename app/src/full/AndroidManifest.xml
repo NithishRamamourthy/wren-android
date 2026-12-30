@@ -77,6 +77,12 @@
             android:name=".RoutinesActivity"
             android:exported="false" />
 
+        <!-- Settings → Routines → Teach a routine: the steps just shown, to check and save -->
+        <activity
+            android:name=".TeachActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
         <activity
             android:name=".StepsActivity"
             android:exported="false" />

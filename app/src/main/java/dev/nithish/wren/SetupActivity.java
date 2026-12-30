@@ -1511,12 +1511,18 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
                 }));
         String speech = Prefs.speechEngine(this);
         pickRow(g, R.string.setup_voice, "phone".equals(speech) ? getString(R.string.voice_output_phone_short)
-                : "chatgpt".equals(speech) ? getString(R.string.agents_on_chatgpt) : null, null, new String[][]{
+                : "chatgpt".equals(speech) ? getString(R.string.agents_on_chatgpt)
+                : "george".equals(speech) ? getString(R.string.george_short) : null, null, new String[][]{
                 {"phone", getString(R.string.setup_voice_phone), getString(R.string.setup_voice_output_phone)},
+                {"george", George.NAME, getString(R.string.setup_voice_output_george)},
                 {"chatgpt", "ChatGPT", getString(R.string.setup_voice_output_chatgpt)},
                 {"elevenlabs", "ElevenLabs", getString(R.string.setup_voice_output_elevenlabs)},
                 {"server", getString(R.string.setup_voice_server), getString(R.string.setup_voice_output_server)}},
-                speech, v -> Prefs.setSpeechEngine(this, v));
+                speech, v -> {
+                    Prefs.setSpeechEngine(this, v);
+                    if ("george".equals(v)) hearGeorge();
+                });
+        if ("george".equals(speech)) georgeRow(padded(g));
         if ("phone".equals(speech)) {
             // which installed engine reads (Marmalade, Google…): by default the phone's own choice, followed when it changes
             String pkg = Voice.wantedEngine(this); // (drops a pin whose engine is gone)
@@ -1618,12 +1624,17 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         ex.addView(mcpRow(), full());
         if (Edition.PLAY) Edition.toolProviderRow(this, ex);
         ex.addView(skillsRow(), full());
+        int notes = Memory.all(this).size();
+        ex.addView(toolLink(R.drawable.ms_memory, getString(R.string.memory_title), getString(!Memory.on(this) ? R.string.memory_row_off
+                : notes == 0 ? R.string.memory_row_none : notes == 1 ? R.string.memory_row_one : R.string.memory_row, notes), MemoryActivity.class), full());
         // (watches come in over Bluetooth, also with the switch for browsers off)
         int watches = WatchLink.watches(this).size(), paired = watches + (WebDevices.on(this) ? WebDevices.devices(this).size() : 0);
         boolean others = WebDevices.on(this) || watches > 0;
         ex.addView(toolLink(R.drawable.ms_devices, getString(R.string.web_title), !others ? getString(R.string.web_row)
                 : getResources().getQuantityString(R.plurals.web_row_paired, paired, paired), OtherDevicesActivity.class), full());
         addCard(ex);
+        section(null, 16).addView(infoSwitchRow(this, getString(R.string.instant_setting), getString(R.string.instant_setting_short),
+                getString(R.string.instant_setting_info), Prefs.instant(this), on -> Prefs.setInstant(this, on)), full());
     }
 
     /** Backup and about: backup, storage, updates, help, the setup check, the licences and the privacy policy. */
@@ -1642,6 +1653,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         }));
         g.addView(linkRow(this, getString(R.string.check_title), getString(R.string.check_info), null,
                 v -> startActivity(new Intent(this, CheckActivity.class))));
+        speedCheck(section(null, 16));
         LinearLayout legal = section(null, 16);
         legal.addView(linkRow(this, getString(R.string.setup_licences), null, null, v -> licences()));
         legal.addView(linkRow(this, getString(R.string.setup_privacy_policy), null, null, v -> openUrl(Edition.PRIVACY_URL)));
@@ -1650,6 +1662,41 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         ver.setTextIsSelectable(true); // (for a report)
         ver.setPaddingRelative(dp(this, 20), dp(this, 24), dp(this, 20), 0);
         list.addView(ver, full());
+    }
+
+    /** The speed check (Speed): its switch, and what it has timed so far, to copy or send. */
+    private void speedCheck(LinearLayout g) {
+        LinearLayout own = column(this); // (one row: what is under the switch goes with it)
+        own.addView(switchRow(this, getString(R.string.speed_title), getString(R.string.speed_info), Speed.on(), on -> {
+            Speed.set(on);
+            render();
+        }), full());
+        g.addView(own, full());
+        if (!Speed.on()) return;
+        LinearLayout box = column(this);
+        box.setPaddingRelative(dp(this, 16), 0, dp(this, 16), dp(this, 14));
+        own.addView(box, full());
+        if (Speed.count() == 0) {
+            box.addView(text(this, getString(R.string.speed_none), 13, MUTED), full());
+            return;
+        }
+        final String said = Speed.summary();
+        TextView t = monoText(this, said, 12, TEXT);
+        t.setTextIsSelectable(true);
+        box.addView(t, full());
+        LinearLayout b = row(this);
+        android.widget.Button copy = button(this, getString(R.string.speed_copy), true), share = button(this, getString(R.string.speed_share), false);
+        copy.setOnClickListener(v -> {
+            getSystemService(android.content.ClipboardManager.class).setPrimaryClip(android.content.ClipData.newPlainText("Wren", said));
+            Toast.makeText(this, R.string.speed_copied, Toast.LENGTH_SHORT).show();
+        });
+        share.setOnClickListener(v -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, said), null)));
+        b.addView(copy, weight1());
+        LinearLayout.LayoutParams p = weight1();
+        p.setMarginStart(dp(this, 8));
+        b.addView(share, p);
+        box.addView(b, topGap(12));
     }
 
     // ------------------------------------------------------------- setup card
@@ -2385,6 +2432,101 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
             if (err != null && !Parakeet.downloaded(app) && !Parakeet.cancelled) Parakeet.failed = err;
             Parakeet.busy = false;
         }, "parakeet-download").start();
+    }
+
+    // ---------------------------------------------------------------- George (a voice for the replies, on this phone)
+
+    private void hearGeorge() {
+        if (!George.downloaded(this)) return;
+        Voice.stopSpeaking();
+        Voice.speak(this, getString(R.string.george_sample));
+    }
+
+    /** George under Settings → Voice: download (with its progress), cancel, hear him, remove. */
+    private void georgeRow(LinearLayout vc) {
+        final boolean have = George.downloaded(this), going = George.busy;
+        LinearLayout box = column(this);
+        box.setBackground(outlined(this, 0x00000000, 14, OUTLINE, 1));
+        box.setPaddingRelative(dp(this, 16), dp(this, 12), dp(this, 12), dp(this, 12));
+        LinearLayout head = row(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout names = column(this);
+        names.addView(text(this, George.NAME, 15, TEXT));
+        names.addView(monoText(this, getString(R.string.onphone_size_license,
+                android.text.format.Formatter.formatShortFileSize(this, George.size()), George.LICENSE), 12, MUTED));
+        head.addView(names, weight1());
+        Button b = going ? outlinedButton(this, getString(R.string.onphone_cancel), TEXT)
+                : have ? outlinedButton(this, getString(R.string.onphone_delete), ERR)
+                : button(this, getString(R.string.onphone_download), true);
+        b.setOnClickListener(v -> {
+            if (going) George.cancelDownload(this);
+            else if (have) confirmSheet(this, getString(R.string.onphone_delete_title, George.NAME), getString(R.string.george_delete_text),
+                    getString(R.string.onphone_delete), true, () -> George.delete(this, this::render));
+            else georgeStart();
+        });
+        head.addView(b, wrap());
+        box.addView(head, full());
+        if (going) {
+            final android.widget.ProgressBar bar = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            bar.setMax(100);
+            bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(this, 6));
+            bp.topMargin = dp(this, 8);
+            box.addView(bar, bp);
+            final TextView st = text(this, getString(R.string.onphone_downloading, georgePct()), 12, MUTED);
+            bar.setProgress(georgePct());
+            box.addView(st, topGap(6));
+            box.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (isFinishing() || isDestroyed() || !box.isAttachedToWindow()) return; // (the page was drawn again since)
+                    if (!George.busy) { // it ended: the row shows how
+                        render();
+                        return;
+                    }
+                    bar.setProgress(georgePct());
+                    st.setText(getString(R.string.onphone_downloading, georgePct()));
+                    box.postDelayed(this, 1000);
+                }
+            }, 1000);
+        } else if (have) {
+            Button hear = button(this, getString(R.string.george_hear), false);
+            hear.setOnClickListener(v -> hearGeorge());
+            box.addView(hear, topGap(8));
+        } else if (George.failed != null) {
+            box.addView(text(this, getString(R.string.onphone_failed, George.failed), 12, ERR), topGap(6));
+        }
+        vc.addView(box, full());
+        if (!have) vc.addView(text(this, getString(R.string.george_until), 13, MUTED), topGap(8));
+        vc.addView(text(this, downloadNote(this, getString(R.string.george_source)), 13, MUTED), topGap(8));
+    }
+
+    private int georgePct() {
+        return (int) Math.min(100, George.progress(this) * 100 / George.size());
+    }
+
+    /** Before the download: enough room, and a word first when it would go over mobile data. */
+    private void georgeStart() {
+        if (!Linux.installed(this)) {
+            Toast.makeText(this, R.string.helper_linux_missing, Toast.LENGTH_LONG).show();
+            return;
+        }
+        long need = Math.max(0, George.size() - George.progress(this)), room = need + George.copyRoom();
+        long free = Linux.root(this).getUsableSpace();
+        if (free < room + 500L * 1024 * 1024) {
+            Toast.makeText(this, getString(R.string.onphone_no_space, android.text.format.Formatter.formatShortFileSize(this, room),
+                    android.text.format.Formatter.formatShortFileSize(this, free)), Toast.LENGTH_LONG).show();
+            return;
+        }
+        final Runnable go = () -> {
+            George.download(this);
+            render();
+        };
+        android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
+        if (cm != null && cm.isActiveNetworkMetered()) confirmSheet(this, getString(R.string.onphone_metered_title),
+                getString(R.string.onphone_metered_text, George.NAME, android.text.format.Formatter.formatShortFileSize(this, need)),
+                getString(R.string.onphone_download), false, go);
+        else go.run();
     }
 
     // ---------------------------------------------------------------- helpers (FullSettings builds its rows with them too)

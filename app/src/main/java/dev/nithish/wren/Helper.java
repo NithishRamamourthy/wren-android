@@ -103,6 +103,7 @@ final class Helper {
         cmd[0] = "/bin/bash";
         cmd[1] = "/root/bin/wren-run";
         final String runToken = chat == null ? null : McpServer.grant(chat, RunKind.of(args, Triggers.ruleRun(chat)));
+        if (chat != null && "ask".equals(args[0])) Memory.arm(app, chat, RunKind.of(args, Triggers.ruleRun(chat)));
         Untrusted.arm(app, chat); // (the code of the chat's "the user added this" mark: see Untrusted)
         final String shown = runToken != null ? runToken : McpServer.job("/event");
         cmd[2] = "-"; // (the token goes in on its input: every program in the Linux can see a command line)

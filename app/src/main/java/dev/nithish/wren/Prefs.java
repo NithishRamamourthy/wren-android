@@ -595,6 +595,15 @@ final class Prefs {
         sp(c).edit().putBoolean("live_continue", on).apply();
     }
 
+    /** Wren does plain small requests itself, at once (Instant). */
+    static boolean instant(Context c) {
+        return sp(c).getBoolean("instant", true);
+    }
+
+    static void setInstant(Context c, boolean on) {
+        sp(c).edit().putBoolean("instant", on).apply();
+    }
+
     /** Hands-free chat can be started: a spoken conversation that listens again after each reply (HandsFree). */
     static boolean handsFree(Context c) {
         return sp(c).getBoolean("hands_free", false);
@@ -1321,7 +1330,7 @@ final class Prefs {
 
     /**
      * Who reads replies aloud: "phone" (Android's voices), "chatgpt" (ChatGPT's voice through Codex), "elevenlabs"
-     * (an ElevenLabs voice, from the user's ElevenLabs account: issue #98) or "server" (SpeechServer).
+     * (an ElevenLabs voice, from the user's ElevenLabs account: issue #98), "server" (SpeechServer) or "george" (George).
      */
     static String speechEngine(Context c) {
         return sp(c).getString("speech_engine", "phone");

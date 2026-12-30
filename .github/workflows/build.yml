@@ -63,9 +63,10 @@ jobs:
       - name: Restore the signing key
         env:
           KEYSTORE_B64: ${{ secrets.WREN_KEYSTORE_B64 }}
+          WREN_KEYSTORE_PASSWORD: ${{ secrets.WREN_KEYSTORE_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/wren.jks"
+            tools/signing_key.sh "$RUNNER_TEMP/wren.jks"
             echo "WREN_KEYSTORE=$RUNNER_TEMP/wren.jks" >> "$GITHUB_ENV"
             echo "SIGNED=Signed with Wren's own key: it installs over an earlier Wren signed with it." >> "$GITHUB_ENV"
           else
@@ -98,12 +99,17 @@ jobs:
             wren.apk
             wren-watch.apk
           retention-days: 14
-      # the watch app with a made-up phone inside, for the emulator below
+      - name: Keep the preview before this one, to update from it below
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "preview-pr${{ github.event.number }}" --pattern wren.apk --dir testing/before || echo "There is none"
+      # that, and the watch app with a made-up phone inside, for the emulators below
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: github.event_name == 'pull_request'
         with:
           name: wren-watch-debug
-          path: testing/wren-watch-debug.apk
+          path: testing
           retention-days: 3
 
       - name: Publish the preview
@@ -135,7 +141,7 @@ jobs:
     needs: apk
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -152,6 +158,15 @@ jobs:
         run: tools/smoke_test.sh wren.apk smoke
       - name: Hands-free chat and "Hey Wren"
         run: tools/smoke_voice.sh smoke
+      - name: George, the voice on the phone
+        if: ${{ !cancelled() }}
+        run: tools/smoke_george.sh smoke
+      - name: Instant commands and the speed check
+        if: ${{ !cancelled() }}
+        run: tools/smoke_instant.sh smoke
+      - name: Memory, and a routine taught by doing it
+        if: ${{ !cancelled() }}
+        run: tools/smoke_teach.sh smoke
       - name: Move from the last release
         if: ${{ !cancelled() }}
         env:
@@ -159,6 +174,14 @@ jobs:
         run: |
           mkdir -p before && gh release download --repo "$GITHUB_REPOSITORY" --pattern wren.apk --dir before
           tools/smoke_move.sh before/wren.apk wren.apk smoke
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: ${{ !cancelled() }}
+        with:
+          name: wren-watch-debug
+          path: testing
+      - name: Update from the preview before this one
+        if: ${{ !cancelled() }}
+        run: tools/smoke_update.sh testing/before/wren.apk wren.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Cuts a reply into pieces for a speech server: the first is heard while the next is made, and no request is longer than
- * a server takes (OpenAI's format stops at 4,096 characters). Plain Java (tools/speech-text-test.sh runs it).
+ * a server takes (OpenAI's format stops at 4,096 characters); and George's sound as a file. Plain Java (tools/speech-text-test.sh runs it).
  */
 final class SpeechText {
     /** About how long a piece is, and the longest a sentence may make it. */
@@ -25,6 +25,37 @@ final class SpeechText {
             from = to;
         }
         return out;
+    }
+
+    /**
+     * The same in small pieces, the first about a sentence and each next one up to twice as long: for a voice that needs a
+     * moment for each (George), so that it is heard soon and has the next piece ready in time. A long sentence is cut at a
+     * comma.
+     */
+    static List<String> growing(String text) {
+        List<String> out = new ArrayList<>();
+        int about = 60;
+        for (int from = 0; from < text.length(); about = Math.min(240, about * 2)) {
+            int to = near(text, from, about);
+            String piece = text.substring(from, to);
+            if (!piece.trim().isEmpty()) out.add(piece);
+            from = to;
+        }
+        return out;
+    }
+
+    /** Where a piece of about that many characters ends, twice as many at most. */
+    private static int near(String t, int from, int about) {
+        if (t.length() - from <= about) return t.length();
+        int most = Math.min(t.length(), from + 2 * about), sentence = -1, clause = -1, word = -1;
+        for (int i = from; i < most; i++) {
+            int after = afterSentence(t, i);
+            if (after > 0 && after <= most && (sentence < 0 || after <= from + about)) sentence = after;
+            if (!Character.isWhitespace(t.charAt(i))) continue;
+            word = i + 1;
+            if (i > from + about / 3 && ",;:—–)".indexOf(t.charAt(i - 1)) >= 0) clause = i + 1;
+        }
+        return sentence > 0 ? sentence : most == t.length() ? most : clause > 0 ? clause : word > 0 ? word : whole(t, from, most);
     }
 
     /** Where the piece that starts at from ends. */
@@ -81,5 +112,14 @@ final class SpeechText {
 
     private static boolean flag(int codePoint) {
         return codePoint >= 0x1F1E6 && codePoint <= 0x1F1FF;
+    }
+
+    /** 16-bit mono sound as a WAV file. */
+    static byte[] wav(byte[] pcm, int rate) {
+        return java.nio.ByteBuffer.allocate(44 + pcm.length).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                .putInt(0x46464952).putInt(36 + pcm.length).putInt(0x45564157) // RIFF, WAVE
+                .putInt(0x20746d66).putInt(16).putShort((short) 1).putShort((short) 1) // fmt: PCM, one channel
+                .putInt(rate).putInt(rate * 2).putShort((short) 2).putShort((short) 16)
+                .putInt(0x61746164).putInt(pcm.length).put(pcm).array(); // data
     }
 }
