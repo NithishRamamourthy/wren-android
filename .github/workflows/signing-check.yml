@@ -24,7 +24,7 @@ jobs:
           $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine")
           (Get-Command keytool).Source
           cd $HOME
-          "throw-away 1$`nthrow-away 1$" | keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Wren"
+          'throw-away 1$', 'throw-away 1$' | keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Wren"
           Get-Item wren.jks
           [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\wren.jks")) | Set-Clipboard
           $t = Get-Clipboard; "clipboard: $($t.Length) characters"
