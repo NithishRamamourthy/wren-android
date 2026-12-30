@@ -24,7 +24,8 @@ jobs:
           $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine")
           (Get-Command keytool).Source
           cd $HOME
-          'throw-away 1$', 'throw-away 1$' | keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Wren"
+          [IO.File]::WriteAllText("$HOME\pw.txt", "throw-away 1$`r`nthrow-away 1$`r`n")
+          cmd /c 'keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Wren" < pw.txt'
           Get-Item wren.jks
           [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\wren.jks")) | Set-Clipboard
           $t = Get-Clipboard; "clipboard: $($t.Length) characters"
@@ -73,3 +74,22 @@ jobs:
           echo "--- next version over it"; adb install -r wren2.apk
           adb shell cat /data/data/$p/files/marker; adb shell settings get secure enabled_accessibility_services
           adb shell dumpsys package $p | grep -E "versionCode|firstInstallTime|lastUpdateTime"
+  voice:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          for r in kokoro-multi-lang-v1_0 kokoro-int8-multi-lang-v1_0; do
+            echo "== $r"
+            curl -sS "https://huggingface.co/api/models/csukuangfj/$r/commits/main" | jq -r '.[]|[.id,.date,.title]|@tsv' | head -8
+            curl -sS "https://huggingface.co/api/models/csukuangfj/$r/tree/main?recursive=false" | jq -r '.[]|[.path,.size,(.lfs.oid//.oid)]|@tsv'
+          done
+          lscpu | grep -E "Model name|^CPU\(s\)|Flags"
+          python3 -m venv v && v/bin/pip -q install sherpa-onnx==2.0.4
+          B=https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models
+          for r in kokoro-multi-lang-v1_0 kokoro-int8-multi-lang-v1_0; do curl -sSfL $B/$r.tar.bz2 | tar xj & done; wait
+          for t in 1 2 4; do
+            v/bin/python tools/tts_bench.py kokoro-multi-lang-v1_0 model.onnx $t
+            v/bin/python tools/tts_bench.py kokoro-int8-multi-lang-v1_0 model.int8.onnx $t
+          done
