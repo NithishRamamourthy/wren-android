@@ -615,6 +615,7 @@ final class McpServer {
                 // what the user added while the chat's agent works, asked for between its steps by Claude Code's hook
                 // (linux/wren-claude-notes), then said to be handed over (?ack=id). Only the chat's latest run asks:
                 // a token kept from before a restart isn't that run's
+                if ("GET".equals(method)) Speed.hook(chat);
                 String ack = q >= 0 && rawPath.substring(q + 1).startsWith("ack=") ? rawPath.substring(q + 5) : null;
                 boolean current = chat != null && shown != null && shown.equals(LATEST.get(chat));
                 // (409 to any take that isn't this run's to make: the hook then says nothing)

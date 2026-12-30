@@ -1630,6 +1630,8 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         ex.addView(toolLink(R.drawable.ms_devices, getString(R.string.web_title), !others ? getString(R.string.web_row)
                 : getResources().getQuantityString(R.plurals.web_row_paired, paired, paired), OtherDevicesActivity.class), full());
         addCard(ex);
+        section(null, 16).addView(infoSwitchRow(this, getString(R.string.instant_setting), getString(R.string.instant_setting_short),
+                getString(R.string.instant_setting_info), Prefs.instant(this), on -> Prefs.setInstant(this, on)), full());
     }
 
     /** Backup and about: backup, storage, updates, help, the setup check, the licences and the privacy policy. */
@@ -1648,6 +1650,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         }));
         g.addView(linkRow(this, getString(R.string.check_title), getString(R.string.check_info), null,
                 v -> startActivity(new Intent(this, CheckActivity.class))));
+        speedCheck(section(null, 16));
         LinearLayout legal = section(null, 16);
         legal.addView(linkRow(this, getString(R.string.setup_licences), null, null, v -> licences()));
         legal.addView(linkRow(this, getString(R.string.setup_privacy_policy), null, null, v -> openUrl(Edition.PRIVACY_URL)));
@@ -1656,6 +1659,41 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         ver.setTextIsSelectable(true); // (for a report)
         ver.setPaddingRelative(dp(this, 20), dp(this, 24), dp(this, 20), 0);
         list.addView(ver, full());
+    }
+
+    /** The speed check (Speed): its switch, and what it has timed so far, to copy or send. */
+    private void speedCheck(LinearLayout g) {
+        LinearLayout own = column(this); // (one row: what is under the switch goes with it)
+        own.addView(switchRow(this, getString(R.string.speed_title), getString(R.string.speed_info), Speed.on(), on -> {
+            Speed.set(on);
+            render();
+        }), full());
+        g.addView(own, full());
+        if (!Speed.on()) return;
+        LinearLayout box = column(this);
+        box.setPaddingRelative(dp(this, 16), 0, dp(this, 16), dp(this, 14));
+        own.addView(box, full());
+        if (Speed.count() == 0) {
+            box.addView(text(this, getString(R.string.speed_none), 13, MUTED), full());
+            return;
+        }
+        final String said = Speed.summary();
+        TextView t = monoText(this, said, 12, TEXT);
+        t.setTextIsSelectable(true);
+        box.addView(t, full());
+        LinearLayout b = row(this);
+        android.widget.Button copy = button(this, getString(R.string.speed_copy), true), share = button(this, getString(R.string.speed_share), false);
+        copy.setOnClickListener(v -> {
+            getSystemService(android.content.ClipboardManager.class).setPrimaryClip(android.content.ClipData.newPlainText("Wren", said));
+            Toast.makeText(this, R.string.speed_copied, Toast.LENGTH_SHORT).show();
+        });
+        share.setOnClickListener(v -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, said), null)));
+        b.addView(copy, weight1());
+        LinearLayout.LayoutParams p = weight1();
+        p.setMarginStart(dp(this, 8));
+        b.addView(share, p);
+        box.addView(b, topGap(12));
     }
 
     // ------------------------------------------------------------- setup card

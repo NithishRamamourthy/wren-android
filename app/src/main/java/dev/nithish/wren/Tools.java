@@ -469,11 +469,13 @@ final class Tools {
         final ChatHub.Seen seen = new ChatHub.Seen(name); // (what the chat's step of this call gets: a name, a picture)
         try {
             calls(caller0, 1);
+            final long timed = Speed.callBegins(caller0);
             try {
                 r = call0(name, a);
             } catch (Disconnected gone) {
                 r = text(ToolSwitch.screenOff(svc, name)).put("isError", true);
             } finally {
+                Speed.callEnds(caller0, name, timed);
                 calls(caller0, -1);
                 String turn = TURN.get();
                 TURN.remove();

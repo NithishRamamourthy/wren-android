@@ -614,14 +614,17 @@ final class Voice {
 
     /** The listener, telling KeepAwake when the listening ends (with words or without). */
     private static Listener holdingScreen(final Listener l) {
+        final Speed.Ear timed = Speed.ear(); // (null while no speed check is on)
         return new Listener() {
             @Override
             public void onPartial(String text) {
+                if (timed != null) timed.words(text);
                 l.onPartial(text);
             }
 
             @Override
             public void onFinal(String text) {
+                if (timed != null) timed.over();
                 l.onFinal(text);
                 screenHold();
             }
@@ -634,6 +637,7 @@ final class Voice {
 
             @Override
             public void onLevel(float level) {
+                if (timed != null) timed.level(level);
                 l.onLevel(level);
             }
 

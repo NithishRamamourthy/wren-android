@@ -595,6 +595,15 @@ final class Prefs {
         sp(c).edit().putBoolean("live_continue", on).apply();
     }
 
+    /** Wren does plain small requests itself, at once (Instant). */
+    static boolean instant(Context c) {
+        return sp(c).getBoolean("instant", true);
+    }
+
+    static void setInstant(Context c, boolean on) {
+        sp(c).edit().putBoolean("instant", on).apply();
+    }
+
     /** Hands-free chat can be started: a spoken conversation that listens again after each reply (HandsFree). */
     static boolean handsFree(Context c) {
         return sp(c).getBoolean("hands_free", false);
