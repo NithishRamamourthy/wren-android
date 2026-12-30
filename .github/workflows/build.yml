@@ -63,9 +63,10 @@ jobs:
       - name: Restore the signing key
         env:
           KEYSTORE_B64: ${{ secrets.WREN_KEYSTORE_B64 }}
+          WREN_KEYSTORE_PASSWORD: ${{ secrets.WREN_KEYSTORE_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/wren.jks"
+            tools/signing_key.sh "$RUNNER_TEMP/wren.jks"
             echo "WREN_KEYSTORE=$RUNNER_TEMP/wren.jks" >> "$GITHUB_ENV"
             echo "SIGNED=Signed with Wren's own key: it installs over an earlier Wren signed with it." >> "$GITHUB_ENV"
           else
