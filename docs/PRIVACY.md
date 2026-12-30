@@ -73,7 +73,7 @@ If you use the microphone, your voice is turned into text by the engine you choo
 
 Your chats, settings, sign-ins and the agent's files are stored only in Wren's private storage on your phone. Uninstalling Wren deletes them. You can delete a chat at any time in the app.
 
-**Memory** (Settings → Memory) holds the notes you add there or approve on a card in a chat. They go with your messages to the AI service of the chat you use, except in incognito chats and notification rules' runs. Delete them, or switch memory off, on that page. A chat that already had them may still know them.
+**Memory** (Settings → Tools and connections → Memory) holds the notes you add there or approve on a card in a chat. They go with your messages to the AI service of the chat you use, except in incognito chats and notification rules' runs. Delete them, or switch memory off, on that page. A chat that already had them may still know them.
 
 **Teaching a routine** records what you tap, by the text on the button, and which app it was in, only between your Start and Stop. What you type isn't recorded. The steps are held in memory until you save or discard them. A saved routine stays on the phone, and an agent you ask about your routines can read its steps.
 
