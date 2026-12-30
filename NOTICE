@@ -1,5 +1,6 @@
 Wren
 Copyright 2026 Nithish Ramamourthy
+Licensed under the Apache License, Version 2.0: LICENSE
 
 Wren is built on Buddy 3.1.0, by Hamdi Ghorbel
 https://github.com/ghorbelhamdi/buddy-android (commit 744c05febc473918022669442365357217099217)

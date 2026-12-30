@@ -163,6 +163,8 @@ Where things are: `app/src/main` (chats, agents, Linux), `app/src/screen` (using
 
 ## Credits and licences
 
-Wren is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0 by Hamdi Ghorbel, under the [Apache License 2.0](third_party/buddy/LICENSE). [NOTICE](NOTICE) says what was changed, and [the feature list](docs/FEATURES.md) what differs. proot is GPL-2.0, and the other parts have licences of their own: [third-party components](third_party/README.md).
+Wren is under the [Apache License 2.0](LICENSE).
+
+It is built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0 by Hamdi Ghorbel, under the [same licence](third_party/buddy/LICENSE). [NOTICE](NOTICE) says what was changed, and [the feature list](docs/FEATURES.md) what differs. proot is GPL-2.0, and the other parts have licences of their own: [third-party components](third_party/README.md).
 
 Wren is an independent project, not made by or affiliated with Anthropic, OpenAI, Google, xAI, GitHub, Mistral AI, Meta or ElevenLabs.
