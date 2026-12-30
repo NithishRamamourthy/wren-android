@@ -39,7 +39,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 
 You need a 64-bit phone with Android 11 or newer, and Wi-Fi for the first download (about 370 MB with Claude Code).
 
-1. **Have an earlier Wren?** [Back it up and uninstall it](#updating) first.
+1. **Have Wren 0.4.0 or older?** [Back it up and uninstall it](#updating) first.
 2. In the phone's browser, open the [latest release](https://github.com/NithishRamamourthy/wren-android/releases/latest) and download `wren.apk`.
 3. Open the file and let Android install it. If Play Protect stops it, tap **More details → Install anyway**.
 
@@ -92,9 +92,9 @@ Nothing you say in a hands-free chat approves a card. That takes a tap, unless y
 
 ## Updating
 
-Once this repository has [a signing key of its own](#signing), install the new `wren.apk` over the old one, or tap Update in Wren. Nothing is lost.
+From 0.5.0 on, every release is signed with the same key: install the new `wren.apk` over the old one, or tap Update in Wren. Nothing is lost.
 
-Until then every build has a new key, and Android installs an update only over an app signed with the same one. So each update, and the first one with your own key, means:
+Coming from 0.4.0 or older, or from a preview build signed with another key, Android can't install over it. So once, and only once:
 
 1. **Back up:** Settings → Backup and about → **Backup and move** saves your chats, settings, rules and projects to Downloads/Wren.
 2. **Uninstall** Wren, then install the new `wren.apk`.
@@ -104,7 +104,7 @@ Until then every build has a new key, and Android installs an update only over a
 
 ## Limits
 
-- **What has been tried:** 0.2.0 has been used on a Galaxy S25 Ultra. What 0.3.0 and 0.4.0 added was tested on a computer and in emulators before release, not with real voices, a real phone or a real watch. [The details](docs/FEATURES.md#what-was-tested-without-a-phone).
+- **What has been tried:** 0.2.0 has been used on a Galaxy S25 Ultra. What 0.3.0, 0.4.0 and 0.5.0 added was tested on a computer and in emulators before release, not with real voices, a real phone or a real watch. [The details](docs/FEATURES.md#what-was-tested-without-a-phone).
 - **Screens that apps hide**, as many banking and payment apps do, are blank to it too.
 - **Games and maps** without readable text often fail.
 - **The lock screen, captchas and passwords** stay yours.
@@ -115,7 +115,7 @@ Until then every build has a new key, and Android installs an update only over a
 
 ## Signing
 
-Android installs an update only over an app signed with the same key. Without a key of its own, each build here is signed with a new one, and every update means uninstalling Wren and setting it up again. Make a key once, and that ends: previews, releases and the watch app are then all signed with it.
+Wren's releases are signed with a key that only its owner has. If you build a version of your own from a fork, give it a key too: without one, each build is signed with a new key, and every update means uninstalling. This is how, once:
 
 **1. Get Java**, which brings `keytool`. On Windows, in PowerShell; close PowerShell afterwards and open it again:
 
@@ -138,11 +138,11 @@ keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -va
 
 On Linux that is `base64 -w0 wren.jks`, on a Mac `base64 -i wren.jks | pbcopy`.
 
-**4. Add two secrets** in this repository under Settings → Secrets and variables → Actions → **New repository secret**: `WREN_KEYSTORE_B64` (paste) and `WREN_KEYSTORE_PASSWORD` (the password).
+**4. Add two secrets** in your repository under Settings → Secrets and variables → Actions → **New repository secret**: `WREN_KEYSTORE_B64` (paste) and `WREN_KEYSTORE_PASSWORD` (the password).
 
-**5. Keep `wren.jks` and its password** somewhere safe that isn't only this computer. A lost key can't be replaced, and GitHub doesn't show a secret again. Never commit the file or give it to anyone: whoever has both can sign an app that installs over your Wren.
+**5. Keep `wren.jks` and its password** somewhere safe that isn't only this computer. A lost key can't be replaced, and GitHub doesn't show a secret again. Never commit the file or give it to anyone: whoever has both can sign an app that installs over yours.
 
-The first Wren signed with the key still needs [one last uninstall](#updating), on the phone and on the watch. Every one after it installs over the last, and keeps your chats, sign-ins and settings. If a build fails at “Restore the signing key”, its message says which secret is wrong.
+Previews, releases and the watch app are then all signed with your key. If a build fails at “Restore the signing key”, its message says which secret is wrong.
 
 ## Build
 
