@@ -35,8 +35,8 @@ final class Backup {
      * Wren's settings and chats (the services' list and choices stay out, as their keys do). Only the full Wren has
      * routines: the other apps neither save them nor take them from one of its backups.
      */
-    private static final String[] PREFS = Edition.FULL ? new String[]{"wren", "wren_sessions", "routines"}
-            : new String[]{"wren", "wren_sessions"};
+    private static final String[] PREFS = Edition.FULL ? new String[]{"wren", "wren_sessions", "routines", "memory"}
+            : new String[]{"wren", "wren_sessions", "memory"};
     /** OpenCode 2's database: conversations and sign-ins in one file (see the class comment). */
     private static final String OC_DB = "root/.local/share/opencode/opencode.db";
     /** In Wren's Linux, what to keep (no sign-ins): projects without their builds, skills, the agents' conversations. */
@@ -566,7 +566,7 @@ final class Backup {
                         has.put("order", new org.json.JSONArray(before.keySet()).toString());
                     }
                     xml = BackupChats.settings(has, "order", "current");
-                } else xml = BackupChats.settings(has, "all"); // (the routines)
+                } else xml = BackupChats.settings(has, "all"); // (the routines, and the memory's notes: its switch stays this phone's)
                 File to = new File(prefsDir, p + ".xml.new");
                 settings.put(p, to);
                 ChatsSwap.write(to, xml.getBytes("UTF-8"));

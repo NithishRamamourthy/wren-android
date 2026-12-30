@@ -4349,6 +4349,7 @@ final class ChatHub {
             case "team_start": return WrenApp.str(R.string.hub_tool_team_start);
             case "schedule_message": return WrenApp.str(R.string.hub_tool_schedule_message, said(full, in.optString("message"), 40));
             case "add_notification_rule": return WrenApp.str(R.string.hub_tool_add_rule, in.optString("app"));
+            case "memory": return WrenApp.str(R.string.hub_tool_memory);
             case "list_scheduled": return WrenApp.str(R.string.hub_tool_list_scheduled);
             case "cancel_scheduled": return WrenApp.str(R.string.hub_tool_cancel_scheduled);
             case "reply_notification": return WrenApp.str(R.string.hub_tool_reply_notification, said(full, in.optString("text"), 40));
