@@ -92,7 +92,7 @@ Nothing you say in a hands-free chat approves a card. That takes a tap, unless y
 
 ## Updating
 
-From 0.5.0 on, every release is signed with the same key: install the new `wren.apk` over the old one, or tap Update in Wren. Nothing is lost.
+From 0.5.0 on, every release is signed with the same key: install the new `wren.apk` over the old one, or tap Update in Wren. Nothing is lost. Only 0.5.0 can't fetch its update itself, because the repository has moved: install 0.5.1 by hand there.
 
 Coming from 0.4.0 or older, or from a preview build signed with another key, Android can't install over it. So once, and only once:
 

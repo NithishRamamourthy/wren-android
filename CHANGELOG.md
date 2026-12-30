@@ -2,6 +2,11 @@
 
 The APKs are on the [releases page](https://github.com/hawk0x/wren-android/releases). Up to 0.4.0 each one was signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one. From the first one with [this repository's own key](README.md#signing), a new version installs over the old one.
 
+## 0.5.1 (31 December 2026)
+
+- **Updates work again:** this repository moved to [hawk0x](https://github.com/hawk0x/wren-android) on GitHub, and Wren only takes updates from the address it knows. **On 0.5.0, install this one by hand once:** download `wren.apk` and install it over the old one. Nothing is lost, and later versions update from inside Wren again.
+- Links in the app and the guides lead to the new address.
+
 ## 0.5.0 (30 December 2026)
 
 - **George:** a British voice for the replies that runs on the phone itself, free and with no account. Download him under Settings → Voice → When Wren speaks → Voice. He speaks English; other languages stay with the phone's voice. [More](docs/GUIDE.md#george).
