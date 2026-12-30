@@ -1,6 +1,6 @@
 # Wren phone bridge (stdio)
 
-**This needs the [Wren app](https://github.com/NithishRamamourthy/wren-android) on your Android phone.** Wren lets AI agents read your screen, tap and type, and asks before anything risky. No root, no adb.
+**This needs the [Wren app](https://github.com/hawk0x/wren-android) on your Android phone.** Wren lets AI agents read your screen, tap and type, and asks before anything risky. No root, no adb.
 
 Wren's phone tools (read the screen, tap, type, scroll, open apps, screenshots, notifications, the background browser…) are an MCP server inside the Wren app on your Android phone. This bridge speaks MCP over stdio and passes every request on to Wren, for any MCP client that starts servers as a command. It has no dependencies (Node 18+). It isn't published to npm: run it from a clone of this repository, so `/path/to/wren-android` below is where you put that.
 

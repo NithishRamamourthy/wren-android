@@ -1,6 +1,6 @@
 # What's new in Wren
 
-The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases). Up to 0.4.0 each one was signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one. From the first one with [this repository's own key](README.md#signing), a new version installs over the old one.
+The APKs are on the [releases page](https://github.com/hawk0x/wren-android/releases). Up to 0.4.0 each one was signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one. From the first one with [this repository's own key](README.md#signing), a new version installs over the old one.
 
 ## 0.5.0 (30 December 2026)
 

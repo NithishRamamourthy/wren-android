@@ -112,4 +112,4 @@ Wren is not directed at children under 13.
 
 ## Changes and contact
 
-Changes to this policy are published in this file, with their history in the repository. Questions: open an issue at https://github.com/NithishRamamourthy/wren-android/issues.
+Changes to this policy are published in this file, with their history in the repository. Questions: open an issue at https://github.com/hawk0x/wren-android/issues.

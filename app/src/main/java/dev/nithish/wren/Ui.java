@@ -2314,7 +2314,7 @@ final class Ui {
     }
 
     /** Wren's home on GitHub. */
-    static final String REPO = "https://github.com/NithishRamamourthy/wren-android";
+    static final String REPO = "https://github.com/hawk0x/wren-android";
 
     /**
      * A sheet's buttons side by side, each as wide as the others, or one under the other when a label doesn't fit: a

@@ -25,7 +25,7 @@ final class WearTrouble {
         String more = "";
         WearLink.Trouble why = link.at == WearLink.At.NEW ? null : link.trouble;
         if (why == null && !WearLink.debuggable(s) && !s.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH)) {
-            page(s, in, R.drawable.wear_face, s.getText(R.string.wear_for_watch), "github.com/NithishRamamourthy/wren-android");
+            page(s, in, R.drawable.wear_face, s.getText(R.string.wear_for_watch), "github.com/hawk0x/wren-android");
             return;
         }
         if (why == null) {

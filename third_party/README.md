@@ -41,7 +41,7 @@ same libraries, and the keyword model sherpa-onnx-kws-zipformer-gigaspeech-3.3M-
 README), from k2-fsa/sherpa-onnx's GitHub release. Only when the user downloads George (Settings → Voice): the same
 libraries, and hexgrad's Kokoro 1.0 voice model (Apache-2.0) in sherpa-onnx's format, from Hugging Face
 (csukuangfj/kokoro-multi-lang-v1_0). How George says numbers and names (`English.java`) was first written for WingMode
-(https://github.com/NithishRamamourthy/wingmode, MIT or Apache-2.0).
+(https://github.com/hawk0x/wingmode, MIT or Apache-2.0).
 
 Fonts: Geist and Geist Mono (SIL Open Font License, `app/src/main/assets/fonts/OFL-Geist.txt`).
 Icons: Material Symbols (Apache-2.0).

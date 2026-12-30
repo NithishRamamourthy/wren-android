@@ -31,7 +31,7 @@ Install Wren 0.4.0 [on the phone](../README.md#install) first.
 
 ## Install it
 
-The watch app is `wren-watch.apk`, beside `wren.apk` on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases/latest). It isn't on Google Play, so the watch takes it over Wi-Fi debugging, which you turn on once.
+The watch app is `wren-watch.apk`, beside `wren.apk` on the [releases page](https://github.com/hawk0x/wren-android/releases/latest). It isn't on Google Play, so the watch takes it over Wi-Fi debugging, which you turn on once.
 
 ### 1. Prepare the watch
 
@@ -153,4 +153,4 @@ More in [the privacy page](PRIVACY.md).
 
 **It connects, but doesn't understand you?** The watch says why. If the phone's voice engine can't hear the watch, pick another one in Wren on the phone, under **Settings → Voice**: the phone's own recognizer can do it only from Android 13 on, and not on every phone.
 
-**No Add a watch on the phone?** Update Wren there. Something else, or a watch that isn't named here? Open an [issue](https://github.com/NithishRamamourthy/wren-android/issues) with your watch's name, its Wear OS or Android version, and what worked.
+**No Add a watch on the phone?** Update Wren there. Something else, or a watch that isn't named here? Open an [issue](https://github.com/hawk0x/wren-android/issues) with your watch's name, its Wear OS or Android version, and what worked.

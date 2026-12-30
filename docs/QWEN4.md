@@ -60,7 +60,7 @@ On the phone above, it reads about 55 tokens a second (58 at best) and writes 9 
 
 To remove it, tap **Remove** on its card in Models on this phone. A download that was stopped has its own button there.
 
-**Tried it on another phone?** [Write down how it went](https://github.com/NithishRamamourthy/wren-android/issues/new), with the phone, its chip and memory, and the speed the card showed. It helps whether it worked or not.
+**Tried it on another phone?** [Write down how it went](https://github.com/hawk0x/wren-android/issues/new), with the phone, its chip and memory, and the speed the card showed. It helps whether it worked or not.
 
 ## How it works
 

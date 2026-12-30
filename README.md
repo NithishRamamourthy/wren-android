@@ -11,7 +11,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 
 <sub>Screenshots of Wren 0.4.0 in an Android emulator, before an agent was installed. The chats are samples written for the pictures. The approval card is a real one: a test program asked Wren to tap Send.</sub>
 
-**[Download](https://github.com/NithishRamamourthy/wren-android/releases/latest)** · [Install](#install) · [Watch](docs/WATCH.md) · [Guide](docs/GUIDE.md) · [All features](docs/FEATURES.md) · [What's new](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · Built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0)
+**[Download](https://github.com/hawk0x/wren-android/releases/latest)** · [Install](#install) · [Watch](docs/WATCH.md) · [Guide](docs/GUIDE.md) · [All features](docs/FEATURES.md) · [What's new](CHANGELOG.md) · [Privacy](docs/PRIVACY.md) · Built on [Buddy](https://github.com/ghorbelhamdi/buddy-android) by Hamdi Ghorbel (Apache-2.0)
 
 ## What it does
 
@@ -40,7 +40,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 You need a 64-bit phone with Android 11 or newer, and Wi-Fi for the first download (about 370 MB with Claude Code).
 
 1. **Have Wren 0.4.0 or older?** [Back it up and uninstall it](#updating) first.
-2. In the phone's browser, open the [latest release](https://github.com/NithishRamamourthy/wren-android/releases/latest) and download `wren.apk`.
+2. In the phone's browser, open the [latest release](https://github.com/hawk0x/wren-android/releases/latest) and download `wren.apk`.
 3. Open the file and let Android install it. If Play Protect stops it, tap **More details → Install anyway**.
 
 ### First set-up
