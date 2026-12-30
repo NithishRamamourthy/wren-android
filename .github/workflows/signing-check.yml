@@ -1,0 +1,75 @@
+# Temporary, never for main: the README's signing steps with a throwaway key, made on Windows and used by the real build.
+name: Signing check
+on:
+  push:
+    branches: [signing-check]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install Java as in the steps
+        shell: powershell
+        run: |
+          winget --version
+          winget install -e --id EclipseAdoptium.Temurin.21.JDK --accept-source-agreements --accept-package-agreements --disable-interactivity
+          echo "exit $LASTEXITCODE"
+          echo "--- machine PATH"; [Environment]::GetEnvironmentVariable("Path","Machine") -split ";" | Select-String -Pattern "Adoptium|jdk"
+          Get-ChildItem "C:\Program Files\Eclipse Adoptium" -ErrorAction SilentlyContinue
+      - name: Make the key as in the steps
+        shell: powershell
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine")
+          (Get-Command keytool).Source
+          cd $HOME
+          "throw-away 1$`nthrow-away 1$" | keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Wren"
+          Get-Item wren.jks
+          [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\wren.jks")) | Set-Clipboard
+          $t = Get-Clipboard; "clipboard: $($t.Length) characters"
+          [IO.File]::WriteAllText("$env:GITHUB_WORKSPACE\key.txt", $t)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: throwaway-key, path: key.txt, retention-days: 1 }
+  build:
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with: { distribution: temurin, java-version: "21", cache: gradle }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with: { name: throwaway-key, path: key }
+      - name: Two versions, each with the key restored afresh
+        env:
+          WREN_KEYSTORE_PASSWORD: throw-away 1$
+        run: |
+          KEYSTORE_B64=$(cat key/key.txt); export KEYSTORE_B64
+          for n in 1 2; do
+            tools/signing_key.sh "$RUNNER_TEMP/wren$n.jks"
+            WREN_KEYSTORE=$RUNNER_TEMP/wren$n.jks ./gradlew --no-daemon -q :app:assembleRelease :watch:assembleRelease
+            cp app/build/outputs/apk/full/release/app-full-release.apk wren$n.apk
+            cp watch-app/build/outputs/apk/release/watch-release.apk watch$n.apk
+            sed -i 's/VERSION_CODE = 400/VERSION_CODE = 499/' app/src/main/java/dev/nithish/wren/BuildInfo.java
+          done
+          t=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for a in *.apk; do echo "$a"; "$t/apksigner" verify --print-certs $a | grep -E "DN|SHA-256"; done
+      - name: Install one over the other
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd" PATH="$ANDROID_HOME/platform-tools:$PATH"
+          tools/emulator.sh phone 5554 "system-images;android-34;google_apis;x86_64" pixel_6 4096
+          gh release download v0.4.0 --repo "$GITHUB_REPOSITORY" --pattern wren.apk --output old.apk
+          p=dev.nithish.wren
+          adb root; adb wait-for-device
+          adb install -g old.apk; echo "--- own key over 0.4.0 (has to fail)"; adb install -r wren1.apk || true
+          adb uninstall $p; adb install -g wren1.apk
+          adb shell "mkdir -p /data/data/$p/files && echo kept > /data/data/$p/files/marker"
+          adb shell settings put secure enabled_accessibility_services $p/$p.WrenService; adb shell settings put secure accessibility_enabled 1
+          echo "--- next version over it"; adb install -r wren2.apk
+          adb shell cat /data/data/$p/files/marker; adb shell settings get secure enabled_accessibility_services
+          adb shell dumpsys package $p | grep -E "versionCode|firstInstallTime|lastUpdateTime"
