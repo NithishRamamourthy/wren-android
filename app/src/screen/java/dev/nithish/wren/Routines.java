@@ -29,7 +29,7 @@ import org.json.JSONObject;
  * just did into a routine.
  */
 final class Routines {
-    static final int MAX_STEPS = 60;
+    static final int MAX_STEPS = TeachSteps.MAX;
     /** Actions a routine's step can be. */
     static final Set<String> ACTIONS = new java.util.HashSet<>(java.util.Arrays.asList(
             "open_app", "open_url", "tap", "long_press", "type", "scroll", "swipe", "press", "wait", "wait_for", "find"));
@@ -123,6 +123,9 @@ final class Routines {
                 return n + "element ids change with every read_screen. Name the target by its \"text\" instead.";
             if (st.has("until") && st.optJSONObject("until") == null)
                 return n + "\"until\" is an object, as in wait_for: {\"text\": \"Sent\"}.";
+            if (st.has("ask") && !(BLANK.matcher("{" + st.optString("ask") + "}").matches()
+                    && ("tap".equals(action) || "long_press".equals(action) || "find".equals(action))))
+                return n + "\"ask\" is a blank's short name, for the text to tap, long-press or find.";
             for (String k : new String[]{"x", "y", "x1", "y1", "x2", "y2", "ms", "nth", "of", "duration_ms"})
                 if (st.has(k) && !(st.opt(k) instanceof Number)) return n + "\"" + k + "\" is a number.";
             switch (action) {
@@ -158,14 +161,13 @@ final class Routines {
         return null;
     }
 
-    /** The blanks a routine's steps type into, in order (without the braces). */
+    /** The blanks a routine's steps type into or look for, in order (without the braces). */
     static List<String> blanks(JSONArray steps) {
         LinkedHashSet<String> out = new LinkedHashSet<>();
         for (int i = 0; steps != null && i < steps.length(); i++) {
             JSONObject st = steps.optJSONObject(i);
-            if (st == null || !"type".equals(st.optString("action"))) continue;
-            Matcher m = BLANK.matcher(st.optString("text"));
-            if (m.matches()) out.add(m.group(1));
+            String blank = st == null ? null : blankOf(st);
+            if (blank != null) out.add(blank);
         }
         return new ArrayList<>(out);
     }
@@ -174,6 +176,11 @@ final class Routines {
     static String blank(String text) {
         Matcher m = BLANK.matcher(text == null ? "" : text);
         return m.matches() ? m.group(1) : null;
+    }
+
+    /** The blank this step needs filled: what it types, or (in one the user taught, see TeachSteps.ask) what it touches. */
+    static String blankOf(JSONObject st) {
+        return "type".equals(st.optString("action")) ? blank(st.optString("text")) : st.optString("ask", null);
     }
 
     /** For the agent's tool description: the routines there are, by name. */

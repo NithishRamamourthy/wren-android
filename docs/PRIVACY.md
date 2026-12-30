@@ -73,6 +73,10 @@ If you use the microphone, your voice is turned into text by the engine you choo
 
 Your chats, settings, sign-ins and the agent's files are stored only in Wren's private storage on your phone. Uninstalling Wren deletes them. You can delete a chat at any time in the app.
 
+**Memory** (Settings → Memory) holds the notes you add there or approve on a card in a chat. They go with your messages to the AI service of the chat you use, except in incognito chats and notification rules' runs. Delete them, or switch memory off, on that page. A chat that already had them may still know them.
+
+**Teaching a routine** records what you tap, by the text on the button, and which app it was in, only between your Start and Stop. What you type isn't recorded. The steps are held in memory until you save or discard them. A saved routine stays on the phone, and an agent you ask about your routines can read its steps.
+
 ## Downloads
 
 To set up an agent, Wren downloads a small Linux system from Alpine Linux (dl-cdn.alpinelinux.org) and the agent from its official source (Anthropic, OpenAI, Google, xAI, Meta, GitHub, PyPI or npm); for Antigravity also a system library from Debian (deb.debian.org or snapshot.debian.org). When you download a model on this phone, Parakeet for voice input or George's voice, Wren fetches it from Hugging Face (huggingface.co) and the program that runs it from GitHub (llama.cpp's or sherpa-onnx's release). “Hey Wren”'s keyword model comes from sherpa-onnx's GitHub releases too, when you switch it on. These downloads don't include any of your personal data. Wren also asks GitHub (api.github.com) about once a day whether a newer version is out, through your own GitHub sign-in when its repository is private. About once a day, on a network that isn't metered, Wren also asks npm (registry.npmjs.org) and GitHub (github.com) for the newest version of some of the agents you installed, to tell you about updates. They see your IP address and which agent is asked about.
