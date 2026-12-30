@@ -42,6 +42,13 @@ address() { # of the phone or the watch
 at=$(address p)
 echo "The phone's Bluetooth: $at, the watch's: $(address w)"
 
+bonded() { # what the phone's Bluetooth said last about it, given some seconds
+  for _ in 1 2 3 4 5 6 7 8; do
+    p adb logcat -d -s BluetoothBondStateMachine | grep "Bond State Change Intent" | tail -1 | grep -q "=> BOND_BONDED" && return 0
+    sleep 1
+  done
+  return 1
+}
 echo "Bluetooth pairing, by the two systems"
 p ui tap "=Wait" 1 >/dev/null
 p adb shell am start -W -a android.settings.BLUETOOTH_SETTINGS >/dev/null # (visible while that page is open)
@@ -51,12 +58,10 @@ sleep 6; shots p1-bonding
 for _ in 1 2 3 4 5; do
   echo "  phone: $(p ui texts | cut -c1-300)"; echo "  watch: $(w ui texts | cut -c1-300)"
   w ui tap "=Pair" 3 || w ui tap "=OK" 1 || w ui tap "=Yes" 1 || w ui tap "Confirm" 1; p ui tap "=Pair" 8
-  sleep 3
-  w adb shell dumpsys bluetooth_manager | grep -A6 -i "bonded devices" | grep -q "[0-9A-F][0-9A-F]:" && break
+  bonded && break
   w adb shell am start -W -n $pkg.watch/$pkg.WearBond --es phone "$at" >/dev/null; sleep 4
 done
-sleep 3
-w adb shell dumpsys bluetooth_manager | grep -A3 -i "bonded devices" | grep "[0-9A-F][0-9A-F]:" || bad "the two emulators aren't paired"
+if bonded; then ok "the two emulators are paired"; else bad "the two emulators aren't paired"; fi
 w adb logcat -d -s WearBond | tail -3
 w adb uninstall $pkg.watch >/dev/null; w adb install -g "$watch_apk" || exit 1
 
