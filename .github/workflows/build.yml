@@ -136,7 +136,7 @@ jobs:
     needs: apk
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -156,6 +156,9 @@ jobs:
       - name: George, the voice on the phone
         if: ${{ !cancelled() }}
         run: tools/smoke_george.sh smoke
+      - name: Instant commands and the speed check
+        if: ${{ !cancelled() }}
+        run: tools/smoke_instant.sh smoke
       - name: Move from the last release
         if: ${{ !cancelled() }}
         env:

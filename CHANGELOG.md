@@ -5,6 +5,8 @@ The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-a
 ## 0.5.0
 
 - **George:** a British voice for the replies that runs on the phone itself, free and with no account. Download him under Settings → Voice → When Wren speaks → Voice. He speaks English; other languages stay with the phone's voice. [More](docs/GUIDE.md#george).
+- **Instant commands:** Wren does timers, alarms, the torch, the volume, Wi-Fi and Bluetooth itself, at once, without your agent. Wi-Fi and Bluetooth need background mode, or your tap on Android's own switch. [More](docs/GUIDE.md#instant).
+- **Speed check:** times each part of your requests and gives a summary to send on, without your words in it. [More](docs/GUIDE.md#speed-check).
 - **Updates without uninstalling:** [how to give the repository a signing key](README.md#signing), tried out step by step on Windows. A build says which part is wrong when the key doesn't fit.
 
 ## 0.4.0 (27 December 2026)

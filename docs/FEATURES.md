@@ -48,6 +48,8 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0, a
 | Routines and scheduled tasks, also on events and beside other chats | In | |
 | Voice in and out, Parakeet on the phone, live voice | In | Buddy's choice of the pause that ends voice input is in too. In a hands-free chat a pause always ends your turn |
 | Hands-free chat: listens again after each reply, with any agent and voice | Added | Wren 0.3. Off until switched on: [guide](GUIDE.md#hands-free) |
+| Instant commands: timers, alarms, torch, volume, Wi-Fi and Bluetooth without the agent | Added | Wren 0.5. In English: [guide](GUIDE.md#instant) |
+| Speed check: where the time of a request goes | Added | Wren 0.5. Off until switched on: [guide](GUIDE.md#speed-check) |
 | George, a voice for the replies that runs on the phone | Added | Wren 0.5. English only, after a download: [guide](GUIDE.md#george) |
 | “Hey Wren”, heard on the phone itself | Added | Wren 0.3. Off until switched on. English only |
 | Skills and MCP servers, also ones that run on the phone as a command | In | |
