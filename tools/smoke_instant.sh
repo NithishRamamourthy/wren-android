@@ -97,9 +97,18 @@ r=$(say "Turn on Bluetooth"); is "and on" "Bluetooth on." "$r"; is "Android agre
 shot 103-switched
 
 echo "The speed check"
-adb shell am start -W -f 0x10008000 -n $pkg/.SetupActivity --es page about | grep -E "Error|Exception"
-adb shell input swipe 540 1700 540 700 300; sleep 1
-tap "=Speed check"; ui see "It’s on" 10 >/dev/null && ok "it is on" || bad "it isn't on"
+# (a while after Wi-Fi is back, Android asks about wireless debugging, over whatever is open: answered, and the page again)
+on=no
+for go in 1 2 3; do
+  adb shell am start -W -f 0x10008000 -n $pkg/.SetupActivity --es page about | grep -E "Error|Exception"
+  adb shell input swipe 540 1700 540 700 300; sleep 1
+  ui see "It’s on" 1 >/dev/null && { on=yes; break; }
+  tap "=Speed check"
+  ui see "It’s on" 10 >/dev/null && { on=yes; break; }
+  echo "     try $go, in front: $(front). It says: $(ui texts | cut -c1-300)"
+  ui see "wireless debugging" 1 >/dev/null && ui tap "=Allow" 3 >/dev/null
+done
+is "it is on" yes $on
 say "volume 40%" >/dev/null
 before=$(count)
 r=$(say "What is the battery at?"); echo "     without an agent here, a question ends as before: $r"
