@@ -99,12 +99,17 @@ jobs:
             wren.apk
             wren-watch.apk
           retention-days: 14
-      # the watch app with a made-up phone inside, for the emulator below
+      - name: Keep the preview before this one, to update from it below
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "preview-pr${{ github.event.number }}" --pattern wren.apk --dir testing/before || echo "There is none"
+      # that, and the watch app with a made-up phone inside, for the emulators below
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: github.event_name == 'pull_request'
         with:
           name: wren-watch-debug
-          path: testing/wren-watch-debug.apk
+          path: testing
           retention-days: 3
 
       - name: Publish the preview
@@ -169,6 +174,14 @@ jobs:
         run: |
           mkdir -p before && gh release download --repo "$GITHUB_REPOSITORY" --pattern wren.apk --dir before
           tools/smoke_move.sh before/wren.apk wren.apk smoke
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: ${{ !cancelled() }}
+        with:
+          name: wren-watch-debug
+          path: testing
+      - name: Update from the preview before this one
+        if: ${{ !cancelled() }}
+        run: tools/smoke_update.sh testing/before/wren.apk wren.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
