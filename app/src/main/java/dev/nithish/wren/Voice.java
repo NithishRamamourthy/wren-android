@@ -204,6 +204,7 @@ final class Voice {
         pauseMs = open ? pause : Math.max(0, pause);
         final Listener e = endpoint(c, given), l = holdingScreen(e); // (e: what endpoint() watches, for unwatchOnError)
         screenHold(); // On while it listens, off when it's done (see KeepAwake)
+        if (Prefs.speakReplies(c) || HandsFree.on()) George.prepare(c); // (his voice loads while the user talks)
         SpeechPause.listen(c); // before the microphone starts, so it hears the user and not the video (#56)
         return begin(c, e, l, given, audio);
     }
@@ -878,27 +879,21 @@ final class Voice {
         if (clean.isEmpty()) return;
         if (Edition.ON_DEMAND_SERVICE) ReadAloud.begin(c.getApplicationContext());
         SpeechPause.begin(c);
-        if ("elevenlabs".equals(Prefs.speechEngine(c)) && ElevenLabs.signedIn(c)) {
+        String engine = Prefs.speechEngine(c);
+        CloudSpeech.Source voice = "elevenlabs".equals(engine) && ElevenLabs.signedIn(c) ? ElevenLabs.VOICE
+                : "server".equals(engine) && SpeechServer.ready(c) ? SpeechServer.VOICE
+                : "george".equals(engine) && George.downloaded(c) ? George.VOICE : null;
+        if (voice != null) {
             final Context app = c.getApplicationContext();
             final int said = sayGen; // (stopped since: the phone's voice doesn't read it instead)
-            CloudSpeech.speak(app, ElevenLabs.VOICE, clean, t -> { // the phone's voice if ElevenLabs' fails (its error shows)
+            CloudSpeech.speak(app, voice, clean, t -> { // the phone's voice reads what that one couldn't (its error shows)
                 if (said != sayGen) return;
                 SpeechPause.begin(app);
                 phoneSpeak(app, t);
             });
             return;
         }
-        if ("server".equals(Prefs.speechEngine(c)) && SpeechServer.ready(c)) {
-            final Context app = c.getApplicationContext();
-            final int said = sayGen; // (stopped since: the phone's voice doesn't read it instead)
-            CloudSpeech.speak(app, SpeechServer.VOICE, clean, t -> { // the phone's voice reads what the server couldn't
-                if (said != sayGen) return;
-                SpeechPause.begin(app);
-                phoneSpeak(app, t);
-            });
-            return;
-        }
-        if ("chatgpt".equals(Prefs.speechEngine(c)) && SetupState.planSignedIn(c, "codex")) {
+        if ("chatgpt".equals(engine) && SetupState.planSignedIn(c, "codex")) {
             final Context app = c.getApplicationContext();
             final int said = sayGen; // (stopped since: the phone's voice doesn't read it instead)
             CodexSpeech.speak(app, clean, t -> { // the phone's voice if ChatGPT's fails
@@ -1151,7 +1146,8 @@ final class Voice {
         return lastSaid;
     }
 
-    private static java.util.Locale detectLanguage(Context c, String text) {
+    /** The language of a text, or null when it's hard to tell. Not the main thread. */
+    static java.util.Locale detectLanguage(Context c, String text) {
         try {
             android.view.textclassifier.TextClassificationManager m =
                     c.getSystemService(android.view.textclassifier.TextClassificationManager.class);
@@ -1165,10 +1161,14 @@ final class Voice {
         return null;
     }
 
-    /** Wren is reading something aloud (the phone's voice, ChatGPT's, ElevenLabs' or a speech server's). */
+    /** Wren is reading something aloud (the phone's voice, ChatGPT's, ElevenLabs', a speech server's or George's). */
     static boolean isSpeaking() {
-        return CodexSpeech.active() || CloudSpeech.active() || !pending.isEmpty() || sayPending > 0
-                || (tts != null && ttsReady && tts.isSpeaking());
+        return CodexSpeech.active() || CloudSpeech.active() || phoneSpeaking();
+    }
+
+    /** The phone's own voice is reading, or about to. */
+    static boolean phoneSpeaking() {
+        return !pending.isEmpty() || sayPending > 0 || (tts != null && ttsReady && tts.isSpeaking());
     }
 
     static void stopSpeaking() {

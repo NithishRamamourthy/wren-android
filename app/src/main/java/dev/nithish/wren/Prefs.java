@@ -1321,7 +1321,7 @@ final class Prefs {
 
     /**
      * Who reads replies aloud: "phone" (Android's voices), "chatgpt" (ChatGPT's voice through Codex), "elevenlabs"
-     * (an ElevenLabs voice, from the user's ElevenLabs account: issue #98) or "server" (SpeechServer).
+     * (an ElevenLabs voice, from the user's ElevenLabs account: issue #98), "server" (SpeechServer) or "george" (George).
      */
     static String speechEngine(Context c) {
         return sp(c).getString("speech_engine", "phone");

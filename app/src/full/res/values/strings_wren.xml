@@ -23,4 +23,14 @@
     <string name="wren_update_key" translatable="false">This update is signed with another key, so Android won\'t install it over this Wren. Make a backup in Settings → Backup and about, uninstall Wren, then install the new file.</string>
     <!-- %1$s = what went wrong; %2$s = the web address of the latest release -->
     <string name="wren_update_failed" translatable="false">%1$s You can also get wren.apk at %2$s.</string>
+    <!-- Settings → Voice: George, a voice that runs on the phone -->
+    <string name="setup_voice_output_george" translatable="false">A British voice that runs on this phone: free, with no account, and what he reads isn\'t sent anywhere. English only: replies in other languages are read by the phone\'s voice.</string>
+    <string name="george_short" translatable="false">Runs on this phone, in English</string>
+    <string name="george_source" translatable="false">Kokoro 1.0 by hexgrad (Apache-2.0), from Hugging Face. Wren checks the download before using it. While loaded he uses about 0.6 GB of memory, until 5 minutes after his last word.</string>
+    <string name="george_until" translatable="false">Until he\'s downloaded, the phone\'s voice reads your replies.</string>
+    <string name="george_delete_text" translatable="false">He\'s deleted from the phone, and the phone\'s voice reads your replies. You can download him again any time.</string>
+    <string name="george_hear" translatable="false">Hear George</string>
+    <string name="george_sample" translatable="false">Hello, I\'m George. This is how I\'ll read your replies.</string>
+    <!-- %1$s = what went wrong -->
+    <string name="george_failed" translatable="false">George couldn\'t read this: %1$s</string>
 </resources>

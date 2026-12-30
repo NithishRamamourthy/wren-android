@@ -8,6 +8,7 @@
 #   onphone-get stt-lib <url> <sha256> <version>   sherpa-onnx's Android libraries → $D/stt/lib (+ VERSION)
 #   onphone-get stt-model <url> <sha256> <file>    a file of the speech model → $D/stt/model/<file>
 #   onphone-get wake-model <url> <sha256>          "Hey Wren"'s keyword model → $D/wake/model
+#   onphone-get george <url> <sha256> <file>       a file of George's voice → $D/george/<file>
 # A download that stopped goes on where it left off. Prints the reason on failure. Every download goes to an absolute
 # path (Wren's Cancel finds each one's curl by it) and has an error file of its own.
 set -u
@@ -62,6 +63,12 @@ case "${1:-}" in
     fetch "$2" "$3" "$D/stt/model/$4.part" || exit 1
     mv "$D/stt/model/$4.part" "$D/stt/model/$4" && echo "OK"
     ;;
+  george) # a file of George's voice
+    [[ "${4:-}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*\.(onnx|txt|bin)$ ]] || { echo "Bad file name."; exit 2; }
+    mkdir -p "$D/george"
+    fetch "$2" "$3" "$D/george/$4.part" || exit 1
+    mv "$D/george/$4.part" "$D/george/$4" && echo "OK"
+    ;;
   wake-model) # only the small (int8) files, under the names Wren's helper loads
     mkdir -p "$D/wake" && cd "$D/wake" || exit 1
     fetch "$2" "$3" "$D/wake/model.tar.bz2" || exit 1
@@ -75,5 +82,5 @@ case "${1:-}" in
     rm -rf x model.tar.bz2
     echo "OK"
     ;;
-  *) echo "usage: onphone-get engine|model|stt-lib|stt-model|wake-model ..." >&2; exit 2 ;;
+  *) echo "usage: onphone-get engine|model|stt-lib|stt-model|wake-model|george ..." >&2; exit 2 ;;
 esac

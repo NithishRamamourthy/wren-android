@@ -20,7 +20,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 | **Uses your apps** | Reads the screen, taps, types and scrolls, or points at each step so you can do it yourself |
 | **Asks first** | Approve, Deny or Change, before anything is sent, posted, bought or deleted |
 | **Ten agents** | Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot, Pi, Mistral Vibe, Muse Code and Hermes, alone or as a team in one chat |
-| **Voice** | Talk to it and hear the replies, [hands-free](#hands-free-chat-and-hey-wren) if you like, in the phone's voice, ElevenLabs or others |
+| **Voice** | Talk to it and hear the replies, [hands-free](#hands-free-chat-and-hey-wren) if you like, in the phone's voice, in George's, which runs on the phone, ElevenLabs or others |
 | **Background mode** | Works on a hidden screen while you use the phone |
 | **Automation** | Notification rules, scheduled tasks, and routines that repeat a task without the agent |
 | **Models on the phone** | Gemma 4 or Qwen3.5, which work offline once downloaded, or a server of your own |
@@ -52,7 +52,7 @@ Wren's own guide leads you through it:
 4. **Let Wren run in the background** (battery: unrestricted).
 5. **Try it** with something small.
 
-Optional: an ElevenLabs voice for the replies, under Settings → Voice → **Voice output**, with your own ElevenLabs account.
+Optional: a better voice for the replies, under Settings → Voice → When Wren speaks → **Voice**. [George](docs/GUIDE.md#george) runs on the phone, free and in English; ElevenLabs needs your own ElevenLabs account.
 
 More in [Setup in detail](docs/GUIDE.md#setup-in-detail).
 
@@ -91,12 +91,14 @@ Nothing you say in a hands-free chat approves a card. That takes a tap, unless y
 
 ## Updating
 
-Android installs an update only over an app signed with the same key. Until this repository has [a key of its own](#signing), every build has a new one, so each update means:
+Once this repository has [a signing key of its own](#signing), install the new `wren.apk` over the old one, or tap Update in Wren. Nothing is lost.
+
+Until then every build has a new key, and Android installs an update only over an app signed with the same one. So each update, and the first one with your own key, means:
 
 1. **Back up:** Settings → Backup and about → **Backup and move** saves your chats, settings, rules and projects to Downloads/Wren.
 2. **Uninstall** Wren, then install the new `wren.apk`.
 3. **Restore** the backup in the same place.
-4. **Sign in again.** Sign-ins, API keys, the ElevenLabs key, the accessibility switch, the “Hey Wren” switch and your watch aren't in the backup.
+4. **Sign in again.** Sign-ins, API keys, the ElevenLabs key, the accessibility switch, the “Hey Wren” switch and your watch aren't in the backup, nor are downloads such as George.
 5. **Have a watch?** Remove Wren there, install the new `wren-watch.apk` and add the watch again.
 
 ## Limits
@@ -112,16 +114,34 @@ Android installs an update only over an app signed with the same key. Until this
 
 ## Signing
 
-Android installs an update only over an app signed with the same key. Without a key of its own, each build here is signed with a new one, and every update means uninstalling Wren and setting it up again.
+Android installs an update only over an app signed with the same key. Without a key of its own, each build here is signed with a new one, and every update means uninstalling Wren and setting it up again. Make a key once, and that ends: previews, releases and the watch app are then all signed with it.
 
-To fix that for good, make a key once on a computer with Java, and keep the file and its password somewhere safe (a lost key can't be replaced):
+**1. Get Java**, which brings `keytool`. On Windows, in PowerShell; close PowerShell afterwards and open it again:
 
-```bash
-keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Wren"
-base64 -w0 wren.jks > wren.b64    # on a Mac: base64 -i wren.jks -o wren.b64
+```powershell
+winget install -e --id EclipseAdoptium.Temurin.21.JDK
 ```
 
-Then add two secrets under the repository's Settings → Secrets and variables → Actions: `WREN_KEYSTORE_B64` with the text of `wren.b64`, and `WREN_KEYSTORE_PASSWORD`. Never commit either file.
+**2. Make the key.** It asks for a new password twice (letters and digits, and nothing shows while you type):
+
+```powershell
+cd $HOME
+keytool -genkeypair -keystore wren.jks -alias wren -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Wren"
+```
+
+**3. Copy it as text:**
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\wren.jks")) | Set-Clipboard
+```
+
+On Linux that is `base64 -w0 wren.jks`, on a Mac `base64 -i wren.jks | pbcopy`.
+
+**4. Add two secrets** in this repository under Settings → Secrets and variables → Actions → **New repository secret**: `WREN_KEYSTORE_B64` (paste) and `WREN_KEYSTORE_PASSWORD` (the password).
+
+**5. Keep `wren.jks` and its password** somewhere safe that isn't only this computer. A lost key can't be replaced, and GitHub doesn't show a secret again. Never commit the file or give it to anyone: whoever has both can sign an app that installs over your Wren.
+
+The first Wren signed with the key still needs [one last uninstall](#updating), on the phone and on the watch. Every one after it installs over the last, and keeps your chats, sign-ins and settings. If a build fails at “Restore the signing key”, its message says which secret is wrong.
 
 ## Build
 
