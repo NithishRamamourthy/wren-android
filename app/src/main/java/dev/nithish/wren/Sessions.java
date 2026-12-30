@@ -39,6 +39,8 @@ final class Sessions {
         boolean rule;
         /** A message the agent had scheduled for itself (schedule_message), not the user's words. Saved. */
         boolean byAgent;
+        /** An instant command of the user's, or Wren's line on it (ChatHub.instant): the chat's agent had no part in it. Saved. */
+        boolean instant;
         /**
          * An error that ended the agent's run (its engine's, or Wren giving up on it): what the agent said just before
          * it narrated a step it never got to, not an answer (a lite chat's history leaves it out). Saved.
@@ -763,6 +765,7 @@ final class Sessions {
             if (m.scheduled) mo.put("s", true);
             if (m.rule) mo.put("r", true);
             if (m.byAgent) mo.put("ag", true);
+            if (m.instant) mo.put("in", true);
             if (m.cut) mo.put("ct", true);
             if (m.edited) mo.put("e", true);
             if (m.notDone) mo.put("nd", true);
@@ -919,6 +922,7 @@ final class Sessions {
             msg.scheduled = m.optBoolean("s");
             msg.rule = m.optBoolean("r");
             msg.byAgent = m.optBoolean("ag");
+            msg.instant = m.optBoolean("in");
             msg.cut = m.optBoolean("ct");
             msg.edited = m.optBoolean("e");
             msg.notDone = m.optBoolean("nd");

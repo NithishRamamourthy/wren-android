@@ -254,6 +254,7 @@ final class HandsFree {
         if (ear == null && !toSay.isEmpty() && !Voice.listening()) {
             List<String> now = new ArrayList<>(toSay);
             toSay.clear();
+            Speed.speaking(app, ses.id);
             for (String s : now) Voice.speak(app, s);
             lastSound = lastActive = t;
         }
