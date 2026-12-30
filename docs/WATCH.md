@@ -31,7 +31,7 @@ Install Wren 0.4.0 [on the phone](../README.md#install) first.
 
 ## Install it
 
-The watch app is `wren-watch.apk`, beside `wren.apk` on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases/latest). Download it signed in to GitHub, as this repository is private. It isn't on Google Play, so the watch takes it over Wi-Fi debugging, which you turn on once.
+The watch app is `wren-watch.apk`, beside `wren.apk` on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases/latest). It isn't on Google Play, so the watch takes it over Wi-Fi debugging, which you turn on once.
 
 ### 1. Prepare the watch
 

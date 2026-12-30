@@ -25,9 +25,7 @@ The short version is in the [README](../README.md). This page has the details.
 
 **Ask Wren:** *"Is there a Wren update?"* or *"Update yourself."* The agent checks the latest release, tells you what's new, and with your OK downloads `wren.apk` from this repo's releases and opens Android's installer; you tap **Update**.
 
-**Private repository:** Wren's repository is private, so GitHub shows its releases only to people it knows. Sign in once under **Settings → Agents and models → GitHub**, and Wren's own update check and download go through that sign-in.
-
-**By hand:** signed in to GitHub in the phone's browser, open the [latest release](https://github.com/NithishRamamourthy/wren-android/releases/latest), download `wren.apk` and install it over the current one.
+**By hand:** in the phone's browser, open the [latest release](https://github.com/NithishRamamourthy/wren-android/releases/latest), download `wren.apk` and install it over the current one.
 
 **"Signed with another key":** Android installs an update only over an app signed with the same key. Builds made before the repository had a signing key of its own (0.1.2, and any made without it) each have a different one. Make a backup in **Settings → Backup and about**, uninstall Wren, install the new file and restore the backup.
 

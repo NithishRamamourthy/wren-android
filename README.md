@@ -39,7 +39,7 @@ The agent runs inside the app, on your own account: Claude Code with your Claude
 You need a 64-bit phone with Android 11 or newer, and Wi-Fi for the first download (about 370 MB with Claude Code).
 
 1. **Have an earlier Wren?** [Back it up and uninstall it](#updating) first.
-2. Signed in to GitHub in the phone's browser, open the [latest release](https://github.com/NithishRamamourthy/wren-android/releases/latest) and download `wren.apk`. This repository is private, so the link works only for people who have access to it.
+2. In the phone's browser, open the [latest release](https://github.com/NithishRamamourthy/wren-android/releases/latest) and download `wren.apk`.
 3. Open the file and let Android install it. If Play Protect stops it, tap **More details → Install anyway**.
 
 ### First set-up

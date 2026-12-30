@@ -86,7 +86,7 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0, a
 
 | Feature | Wren | Notes |
 |---|---|---|
-| Checks for updates and updates itself | Differently | From this repository. While it is private, through the GitHub sign-in in Wren. It needs one signing key for all versions: see the [README](../README.md#signing) |
+| Checks for updates and updates itself | Differently | From this repository. It needs one signing key for all versions: see the [README](../README.md#signing) |
 
 ## Left out
 
