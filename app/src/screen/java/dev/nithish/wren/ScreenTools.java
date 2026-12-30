@@ -1585,6 +1585,8 @@ final class ScreenTools implements ToolProvider {
         AccessibilityNodeInfo n = ScreenGuard.nodeAt(windows(), x, y);
         String pkg = n == null ? null : String.valueOf(n.getPackageName());
         if (pkg != null && (Ids.ours(pkg) || "com.android.systemui".equals(pkg))) return null;
+        AccessibilityWindowInfo in = n == null ? null : n.getWindow();
+        if (in != null && in.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD) return null; // (a key of the keyboard: typing)
         if (pkg != null && Teach.closed(ctx, pkg)) {
             left.add(appLabel(pkg));
             return null;
