@@ -1511,12 +1511,18 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
                 }));
         String speech = Prefs.speechEngine(this);
         pickRow(g, R.string.setup_voice, "phone".equals(speech) ? getString(R.string.voice_output_phone_short)
-                : "chatgpt".equals(speech) ? getString(R.string.agents_on_chatgpt) : null, null, new String[][]{
+                : "chatgpt".equals(speech) ? getString(R.string.agents_on_chatgpt)
+                : "george".equals(speech) ? getString(R.string.george_short) : null, null, new String[][]{
                 {"phone", getString(R.string.setup_voice_phone), getString(R.string.setup_voice_output_phone)},
+                {"george", George.NAME, getString(R.string.setup_voice_output_george)},
                 {"chatgpt", "ChatGPT", getString(R.string.setup_voice_output_chatgpt)},
                 {"elevenlabs", "ElevenLabs", getString(R.string.setup_voice_output_elevenlabs)},
                 {"server", getString(R.string.setup_voice_server), getString(R.string.setup_voice_output_server)}},
-                speech, v -> Prefs.setSpeechEngine(this, v));
+                speech, v -> {
+                    Prefs.setSpeechEngine(this, v);
+                    if ("george".equals(v)) hearGeorge();
+                });
+        if ("george".equals(speech)) georgeRow(padded(g));
         if ("phone".equals(speech)) {
             // which installed engine reads (Marmalade, Google…): by default the phone's own choice, followed when it changes
             String pkg = Voice.wantedEngine(this); // (drops a pin whose engine is gone)
@@ -2385,6 +2391,101 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
             if (err != null && !Parakeet.downloaded(app) && !Parakeet.cancelled) Parakeet.failed = err;
             Parakeet.busy = false;
         }, "parakeet-download").start();
+    }
+
+    // ---------------------------------------------------------------- George (a voice for the replies, on this phone)
+
+    private void hearGeorge() {
+        if (!George.downloaded(this)) return;
+        Voice.stopSpeaking();
+        Voice.speak(this, getString(R.string.george_sample));
+    }
+
+    /** George under Settings → Voice: download (with its progress), cancel, hear him, remove. */
+    private void georgeRow(LinearLayout vc) {
+        final boolean have = George.downloaded(this), going = George.busy;
+        LinearLayout box = column(this);
+        box.setBackground(outlined(this, 0x00000000, 14, OUTLINE, 1));
+        box.setPaddingRelative(dp(this, 16), dp(this, 12), dp(this, 12), dp(this, 12));
+        LinearLayout head = row(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout names = column(this);
+        names.addView(text(this, George.NAME, 15, TEXT));
+        names.addView(monoText(this, getString(R.string.onphone_size_license,
+                android.text.format.Formatter.formatShortFileSize(this, George.size()), George.LICENSE), 12, MUTED));
+        head.addView(names, weight1());
+        Button b = going ? outlinedButton(this, getString(R.string.onphone_cancel), TEXT)
+                : have ? outlinedButton(this, getString(R.string.onphone_delete), ERR)
+                : button(this, getString(R.string.onphone_download), true);
+        b.setOnClickListener(v -> {
+            if (going) George.cancelDownload(this);
+            else if (have) confirmSheet(this, getString(R.string.onphone_delete_title, George.NAME), getString(R.string.george_delete_text),
+                    getString(R.string.onphone_delete), true, () -> George.delete(this, this::render));
+            else georgeStart();
+        });
+        head.addView(b, wrap());
+        box.addView(head, full());
+        if (going) {
+            final android.widget.ProgressBar bar = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            bar.setMax(100);
+            bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(this, 6));
+            bp.topMargin = dp(this, 8);
+            box.addView(bar, bp);
+            final TextView st = text(this, getString(R.string.onphone_downloading, georgePct()), 12, MUTED);
+            bar.setProgress(georgePct());
+            box.addView(st, topGap(6));
+            box.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (isFinishing() || isDestroyed() || !box.isAttachedToWindow()) return; // (the page was drawn again since)
+                    if (!George.busy) { // it ended: the row shows how
+                        render();
+                        return;
+                    }
+                    bar.setProgress(georgePct());
+                    st.setText(getString(R.string.onphone_downloading, georgePct()));
+                    box.postDelayed(this, 1000);
+                }
+            }, 1000);
+        } else if (have) {
+            Button hear = button(this, getString(R.string.george_hear), false);
+            hear.setOnClickListener(v -> hearGeorge());
+            box.addView(hear, topGap(8));
+        } else if (George.failed != null) {
+            box.addView(text(this, getString(R.string.onphone_failed, George.failed), 12, ERR), topGap(6));
+        }
+        vc.addView(box, full());
+        if (!have) vc.addView(text(this, getString(R.string.george_until), 13, MUTED), topGap(8));
+        vc.addView(text(this, downloadNote(this, getString(R.string.george_source)), 13, MUTED), topGap(8));
+    }
+
+    private int georgePct() {
+        return (int) Math.min(100, George.progress(this) * 100 / George.size());
+    }
+
+    /** Before the download: enough room, and a word first when it would go over mobile data. */
+    private void georgeStart() {
+        if (!Linux.installed(this)) {
+            Toast.makeText(this, R.string.helper_linux_missing, Toast.LENGTH_LONG).show();
+            return;
+        }
+        long need = Math.max(0, George.size() - George.progress(this)), room = need + George.copyRoom();
+        long free = Linux.root(this).getUsableSpace();
+        if (free < room + 500L * 1024 * 1024) {
+            Toast.makeText(this, getString(R.string.onphone_no_space, android.text.format.Formatter.formatShortFileSize(this, room),
+                    android.text.format.Formatter.formatShortFileSize(this, free)), Toast.LENGTH_LONG).show();
+            return;
+        }
+        final Runnable go = () -> {
+            George.download(this);
+            render();
+        };
+        android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
+        if (cm != null && cm.isActiveNetworkMetered()) confirmSheet(this, getString(R.string.onphone_metered_title),
+                getString(R.string.onphone_metered_text, George.NAME, android.text.format.Formatter.formatShortFileSize(this, need)),
+                getString(R.string.onphone_download), false, go);
+        else go.run();
     }
 
     // ---------------------------------------------------------------- helpers (FullSettings builds its rows with them too)

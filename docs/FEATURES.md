@@ -48,6 +48,7 @@ Every feature of [Buddy](https://github.com/ghorbelhamdi/buddy-android) 3.1.0, a
 | Routines and scheduled tasks, also on events and beside other chats | In | |
 | Voice in and out, Parakeet on the phone, live voice | In | Buddy's choice of the pause that ends voice input is in too. In a hands-free chat a pause always ends your turn |
 | Hands-free chat: listens again after each reply, with any agent and voice | Added | Wren 0.3. Off until switched on: [guide](GUIDE.md#hands-free) |
+| George, a voice for the replies that runs on the phone | Added | Wren 0.5. English only, after a download: [guide](GUIDE.md#george) |
 | “Hey Wren”, heard on the phone itself | Added | Wren 0.3. Off until switched on. English only |
 | Skills and MCP servers, also ones that run on the phone as a command | In | |
 | Cost of a run | Added | From Wren 0.1, for Claude Code on your own Anthropic API key |
@@ -110,7 +111,8 @@ With no Claude plan either, OpenCode's free models work with no account.
 - The workflow builds both APKs. It checks that the phone app's native programs, assets and licences are inside, and that the watch app has no permission beyond its five, none of them for the internet.
 - In GitHub's Android 14 emulator, the APK installs, the setup guide opens, the accessibility service starts, and all 36 screens and the Quick Settings tile open without a crash (`tools/smoke_test.sh`). The pictures it takes are kept with the workflow run. No agent was installed or signed in there.
 - There too, `tools/smoke_voice.sh`: with both voice features off Wren doesn't touch the microphone; with them on, the keyword helper runs, hears words in recordings and rests with the screen off, and a hands-free chat starts, listens and ends, also after phone control was switched off and on. The emulator has no sound, and runs the helper as an x86_64 program: the phone's arm64 one was run on a computer with qemu.
-- There too, `tools/smoke_move.sh`: a chat, its look and the hands-free switch, made in Wren 0.3.0, open in this version, both from 0.3.0's backup and from its own files.
+- There too, `tools/smoke_george.sh`: George's files come from where Wren fetches them and match their checksums, “Hear George” plays sound and ends, and Remove brings the phone's voice back. The emulator runs his helper as an x86_64 program too. On a computer, a speech recognizer wrote down what he said word for word, but for the spelling of one name; how soon he starts on a phone isn't known.
+- There too, `tools/smoke_move.sh`: a chat, its look and the hands-free switch, made in the last release, open in this version, both from its backup and from its own files.
 - In a Wear OS 5 emulator with a round screen, `tools/smoke_watch.sh`: the watch app asks for the phone and for its permission, and with a made-up phone inside it lists chats, shows one at work and a finished one, takes a message and answers a question.
 - With a phone emulator beside it, over a Bluetooth the two share, `tools/pair_test.sh`: the watch is added on the phone, both show the same six digits, the watch reads a chat, says so when the phone is out of reach, and connects again.
 - “Hey Wren” on a computer, with 200 computer-made American and British voices: 83% heard when clear, 77 to 78% when quiet or noisy, 7% of sound-alikes such as “Hey rent” and “Hey Renee” taken for it, and no false alarm in an hour of other speech. Real voices and rooms will differ.

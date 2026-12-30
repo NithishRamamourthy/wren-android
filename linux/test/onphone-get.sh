@@ -70,6 +70,12 @@ check stt-lib-bad-version '[ $code = 2 ] && [ "$out" = "Bad version." ]'
 get stt-model "$T/encoder.int8.onnx" "$ENC_SHA" encoder.int8.onnx
 check stt-model '[ $code = 0 ] && [ "$out" = OK ] && cmp -s "$T/encoder.int8.onnx" "$T/op/stt/model/encoder.int8.onnx" && [ -z "$(leftovers "$T/op")" ]'
 
+# a file of George's voice
+get george "$T/encoder.int8.onnx" "$ENC_SHA" voices.bin
+check george '[ $code = 0 ] && [ "$out" = OK ] && cmp -s "$T/encoder.int8.onnx" "$T/op/george/voices.bin" && [ -z "$(leftovers "$T/op")" ]'
+get george "$T/encoder.int8.onnx" "$ENC_SHA" ../voices.bin
+check george-bad-name '[ $code = 2 ] && [ "$out" = "Bad file name." ]'
+
 # "Hey Wren"'s model: the four files its helper loads, under its names, and nothing else of the archive
 mkdir -p "$T/kws/sherpa-kws/test_wavs"
 for p in encoder decoder joiner; do

@@ -1,6 +1,11 @@
 # What's new in Wren
 
-The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases). Each one so far is signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one.
+The APKs are on the [releases page](https://github.com/NithishRamamourthy/wren-android/releases). Up to 0.4.0 each one was signed with a key of its own, so [back up and uninstall](README.md#updating) the old Wren before installing a newer one. From the first one with [this repository's own key](README.md#signing), a new version installs over the old one.
+
+## 0.5.0
+
+- **George:** a British voice for the replies that runs on the phone itself, free and with no account. Download him under Settings → Voice → When Wren speaks → Voice. He speaks English; other languages stay with the phone's voice. [More](docs/GUIDE.md#george).
+- **Updates without uninstalling:** [how to give the repository a signing key](README.md#signing), tried out step by step on Windows. A build says which part is wrong when the key doesn't fit.
 
 ## 0.4.0 (27 December 2026)
 
