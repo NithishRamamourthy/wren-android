@@ -53,10 +53,10 @@ ask() { curl -s -m 60 -H "Authorization: Bearer $run" -H 'Content-Type: applicat
 ask '{"save":"Kim lives in Perth"}' > "$T/yes" & asked=$!
 sees "a card shows the words" "Kim lives in Perth"; shot 111-memory-card
 prefs memory | grep -q Perth && bad "it was kept before the OK" || ok "nothing is kept before the OK"
-tap "=Approve"; wait $asked
+tap "=Approve"; wait $asked; sleep 1 # (Android writes it a moment later)
 prefs memory | grep -q "Kim lives in Perth" && ok "approved, it is kept" || bad "not kept: $(head -c 300 "$T/yes")"
 ask '{"save":"Kim lives in Darwin"}' > "$T/no" & asked=$!
-sees "another card" "Kim lives in Darwin"; tap "=Deny"; wait $asked
+sees "another card" "Kim lives in Darwin"; tap "=Deny"; wait $asked; sleep 1
 prefs memory | grep -q Darwin && bad "denied, it was kept" || ok "denied, it isn't"
 ask '{"list":true}' | grep -q "Sam is my brother" && ok "the agent can read the notes" || bad "it can't read the notes"
 
