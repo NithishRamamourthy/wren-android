@@ -27,7 +27,7 @@ A small app for your Galaxy Watch, or another watch with Wear OS. Tap Wren's fac
 | **Phone** | Wren 0.4.0 or newer. The watch must be paired with this phone in the usual way (Galaxy Wearable) |
 | **To install it** | A computer with [adb](https://developer.android.com/tools/releases/platform-tools), or [the phone alone](#without-a-computer) |
 
-Install Wren 0.4.0 [on the phone](../README.md#install) first.
+Install Wren 0.4.0 or newer [on the phone](../README.md#install) first.
 
 ## Install it
 
